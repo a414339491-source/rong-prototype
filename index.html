@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 原型 v6 · 设计稿/示例数据 —— 七端全量实现：登录页 + 七端首页 + 全部二级页（交互全真，演示数据） -->
+<!-- 原型 v7 · 设计稿/示例数据 —— 七端全量实现：登录页 + 七端首页 + 全部二级页（交互全真，演示数据） -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>荣小助手 · 七端原型 v6</title>
+<title>荣小助手 · 七端原型 v7</title>
 <style>
 :root{
   --bg:#F6EDDD; --sf:#FFFDF8; --sf2:#F7EDDA; --ink:#2B1C10; --sub:#9A8A76;
@@ -364,7 +364,7 @@ h2.sec small{font-weight:400;font-size:12px;color:var(--sub)}
 .toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink);color:#FFE9C4;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.3s;z-index:99;white-space:nowrap;max-width:92vw}
 .toast.s{opacity:1;transform:translate(-50%,0)}
 /* ---------- v6 动效统一（素材仓 design-style：kit/motion.js spring freq≈3Hz·ζ≈0.3 的 cubic-bezier 近似；003 tokens ease-hit；DESIGN_NOTES 落地过冲≈5%、附属晚 3–6 帧） ---------- */
-:root{--mo-spring:cubic-bezier(.22,1.24,.36,1);--mo-hit:cubic-bezier(.2,.9,.1,1);--mo-out:cubic-bezier(.22,.8,.24,1)}
+:root{--mo-spring:cubic-bezier(.22,1.24,.36,1);--mo-hit:cubic-bezier(.2,.9,.1,1);--mo-out:cubic-bezier(.22,.8,.24,1);--mo-jelly:cubic-bezier(.3,1.45,.5,1);--mo-ease:cubic-bezier(.16,1,.3,1)}
 .press{transition:transform .16s var(--mo-spring)}
 .panel{transition:transform .38s var(--mo-spring)}
 .panel:has(.cs-t){max-height:88dvh}
@@ -408,6 +408,47 @@ h2.sec small{font-weight:400;font-size:12px;color:var(--sub)}
 .st.rej{background:#FDECE9;color:var(--red)}
 .tag.rej{background:#FDECE9;color:var(--red)}
 .p.njump{cursor:pointer}
+
+/* ---------- v7 微交互（UI Moments 对照，缓动取自素材仓 ui-moments-originals：果冻回弹 cubic-bezier(.3,1.45,.5,1) ×6 处用例、顺滑 cubic-bezier(.16,1,.3,1) ×6 处用例） ---------- */
+.press{transition:transform .22s var(--mo-jelly)}
+.bigbtn:active,.addbtn:active{transform:scale(.965)}
+.ghostbtn:active{transform:scale(.97)}
+.rcard.press:active{transform:scale(.985)}
+.nav{position:relative}
+.navind{position:absolute;top:6px;bottom:6px;left:0;width:60px;border-radius:99px;background:linear-gradient(135deg,#F09A3E,#E07F24);box-shadow:0 8px 16px -8px rgba(224,127,36,.85);transition:transform .45s var(--mo-jelly),width .45s var(--mo-jelly);z-index:0;pointer-events:none}
+.nav .ntab{z-index:1}
+.nav.gooey .ntab.on{background:transparent;box-shadow:none;color:#fff}
+.chk{position:relative;transition:color .25s var(--mo-out)}
+.chk.on{color:var(--sub)}
+.chk .chtxt{position:relative}
+.chk .chtxt:after{content:'';position:absolute;left:0;right:0;top:52%;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .32s var(--mo-out)}
+.chk.on .chtxt:after{transform:scaleX(1)}
+.bell em{animation:bellPop .55s var(--mo-jelly) .35s both}
+@keyframes bellPop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.bell:active .i{animation:bellWig .45s var(--mo-ease)}
+@keyframes bellWig{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}55%{transform:rotate(-10deg)}80%{transform:rotate(5deg)}}
+.upth .upring{position:absolute;inset:0;display:grid;place-items:center;background:rgba(30,16,2,.28);transition:opacity .3s}
+.upth .upring svg{width:40px;height:40px;transform:rotate(-90deg)}
+.upth .upring circle{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .85s var(--mo-ease)}
+.upth.updone .upring{opacity:0}
+.plane{position:fixed;left:50%;bottom:120px;width:44px;height:44px;margin-left:-22px;z-index:120;color:var(--golddeep);pointer-events:none;filter:drop-shadow(0 8px 12px rgba(160,90,10,.35))}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:4px}
+.calwh{font-size:11px;color:var(--sub);text-align:center;padding:2px 0;font-weight:600}
+.calday{position:relative;border:1.5px solid transparent;background:#FFFBF2;border-radius:12px;padding:6px 2px 5px;text-align:center;font-size:13px;font-weight:700;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .16s var(--mo-spring),border-color .2s,background .2s}
+.calday small{font-size:10px;font-weight:600;color:var(--sub);line-height:1.25}
+.calday.off{color:var(--sub);background:transparent}
+.calday.off small{color:#C4B294}
+.calday.miss{border-color:rgba(210,69,58,.4)}
+.calday.miss small{color:var(--red)}
+.calday .mdot{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.calday.today{box-shadow:inset 0 0 0 2px var(--gold)}
+.calday.sel{background:#FFF1DC;border-color:var(--gold)}
+.caldet{margin-top:10px;background:#FFFBF2;border:1px solid var(--ln);border-radius:14px;padding:11px 12px;font-size:13.5px;line-height:1.6}
+.mealline{display:flex;gap:8px;align-items:center;margin-top:8px}
+.mealline input[type=text]{flex:1;min-width:0;border:1.5px solid var(--ln);background:#FFFBF2;border-radius:12px;padding:10px 12px;font-size:14px;outline:none}
+.mealline input[type=number]{width:66px;flex:none;border:1.5px solid var(--ln);background:#FFFBF2;border-radius:12px;padding:10px 8px;font-size:14px;outline:none}
+.mealline select{flex:none;width:74px;border:1.5px solid var(--ln);background:#FFFBF2;border-radius:12px;padding:10px 6px;font-size:14px;outline:none}
+.mealdel{flex:none;width:34px;height:40px;border-radius:10px;background:#FDECE9;color:var(--red);font-size:16px;display:grid;place-items:center;padding:0}
 
 @media (min-width:700px){ .stage{box-shadow:0 0 0 1px var(--ln),0 30px 60px -40px rgba(90,50,10,.4);background:rgba(255,253,248,.25)} }
 </style>
@@ -1283,6 +1324,10 @@ h2.sec small{font-weight:400;font-size:12px;color:var(--sub)}
       <span class="tag appr">审批</span><span class="tx">员工入职申请（张三）</span><span class="tm">10:00</span>
       <button class="act" data-act="hire">审批</button>
     </div>
+    <div class="todo" data-todo="claim">
+      <span class="tag appr">审批</span><span class="tx">报账审批 · 食材自采 ¥1,260（超额度流转）</span><span class="tm">15:20</span>
+      <button class="act" data-act="claim">审批</button>
+    </div>
     <div class="todo" data-todo="patrol">
       <span class="tag task">任务</span><span class="tx">今日巡店检查</span><span class="tm">10:30</span>
       <button class="act" data-act="patrol">查看</button>
@@ -1557,7 +1602,7 @@ h2.sec small{font-weight:400;font-size:12px;color:var(--sub)}
 <!-- ======== 视图：全部待办 ======== -->
 <section class="view" id="v-todos">
   <div class="subhead"><button class="bk press" data-back id="todosBack"><svg class="i"><use href="#arr"/></svg></button>
-    <div><b>全部待办</b><small id="todoCount">3 项待处理（演示数据）</small></div></div>
+    <div><b>全部待办</b><small id="todoCount">4 项待处理（演示数据）</small></div></div>
   <div class="subbody">
     <div class="card" style="margin-top:2px" id="todoList">
       <div class="todo" data-todo="stock">
@@ -1567,6 +1612,10 @@ h2.sec small{font-weight:400;font-size:12px;color:var(--sub)}
       <div class="todo" data-todo="hire">
         <span class="tag appr">审批</span><span class="tx">员工入职申请（张三）</span><span class="tm">10:00</span>
         <button class="act" data-act="hire">审批</button>
+      </div>
+      <div class="todo" data-todo="claim">
+        <span class="tag appr">审批</span><span class="tx">报账审批 · 食材自采 ¥1,260（超额度流转）</span><span class="tm">15:20</span>
+        <button class="act" data-act="claim">审批</button>
       </div>
       <div class="todo" data-todo="patrol">
         <span class="tag task">任务</span><span class="tx">今日巡店检查</span><span class="tm">10:30</span>
@@ -1650,7 +1699,7 @@ h2.sec small{font-weight:400;font-size:12px;color:var(--sub)}
       <button class="mrow press" data-me="gear"><svg class="i"><use href="#gear"/></svg>系统设置<small></small><svg class="i ar"><use href="#arrR"/></svg></button>
       <button class="mrow press" data-me="logout"><svg class="i"><use href="#out"/></svg>退出登录<small>回登录页</small><svg class="i ar"><use href="#arrR"/></svg></button>
     </div>
-    <p class="note" style="margin-top:12px">荣小助手 · 门店移动工作台（原型 v4，示例数据）</p>
+    <p class="note" style="margin-top:12px">荣小助手 · 门店移动工作台（原型 v7，示例数据）</p>
   </div>
 </section>
 
@@ -1686,6 +1735,17 @@ h2.sec small{font-weight:400;font-size:12px;color:var(--sub)}
 const el=id=>document.getElementById(id);
 const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 let tt; const toast=m=>{const t=el('toast');t.textContent=m;t.classList.add('s');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('s'),1800)};
+/* ---------- v7 Paper Plane：提交成功纸飞机反馈（UI Moments 对照） ---------- */
+function flyPlane(){
+  try{
+    const p=document.createElement('div'); p.className='plane';
+    p.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>';
+    document.body.appendChild(p);
+    const an=p.animate([{transform:'translate(0,0) rotate(0deg) scale(.7)',opacity:0},{transform:'translate(10px,-30px) rotate(6deg) scale(1)',opacity:1,offset:.25},{transform:'translate(130px,-46vh) rotate(18deg) scale(.92)',opacity:0}],{duration:950,easing:'cubic-bezier(.16,1,.3,1)'});
+    an.onfinish=()=>p.remove(); setTimeout(()=>p.remove(),1300);
+  }catch(e){}
+}
+window.__flyPlane=flyPlane;
 const fmt=s=>[s/3600|0,(s%3600)/60|0,s%60].map(v=>String(v).padStart(2,'0')).join(':');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
@@ -1757,7 +1817,7 @@ kitchen:{label:'厨师长',place:'中央厨房 · 厨师长',hello:'你好，周
   next:{icon:'truck',label:'下一件事 · 出货管理',title:'花柯店出货单待确认',sec:2400,page:'truck'},
   cols:[['待出货','6'],['待领用确认','4'],['今日盘点差','−¥126','red']],
   prog:{label:'今日出货进度',right:'9 / 15 单',pct:60,left:'花柯 4 · 车立方 3 · 小满 2 已出',rightNote:'发车 09:00',page:'truck'},
-  entries:[['truck','出货管理','truck','#D9703E','当班优先'],['clipcheck','领用确认','clipcheck','#5B7DB1','当班优先'],['box','盘点','box','#8A6DA8'],['cart','采购建议','cart','#5E9456'],['search','库存查询','search','#3E9A8E'],['list','加工任务','list','#B8841F'],['receipt','报账','receipt','#C9677A'],['cal','员工排班','cal','#8C7B66']],
+  entries:[['truck','出货管理','truck','#D9703E','当班优先'],['clipcheck','领用确认','clipcheck','#5B7DB1','当班优先'],['box','盘点','box','#8A6DA8'],['cart','采购建议','cart','#5E9456'],['search','库存查询','search','#3E9A8E'],['list','加工任务','list','#B8841F'],['cal','员工排班','cal','#8C7B66'],['users','员工管理','users','#3E9A8E']],
   entriesSub:'厨房高频',
   week:[['一','14','单'],['二','12','单'],['三','15','单'],['四','15','今日'],['五','—','单'],['六','—','单'],['日','—','单']],
   wkTitle:'本周出货',wkSub:'单位：单',
@@ -1773,8 +1833,7 @@ prep:{label:'切配',place:'中央厨房 · 切配岗',hello:'你好，何师傅
   wkSubs:[['我的排休','周三、周日排休','cal'],['调班申请','暂无','cal']],
   next:{icon:'cut',label:'下一件事 · 切配任务',title:'花柯店土豆丝 12kg',sec:5400,page:'cut'},
   cols:[['待切配单','5'],['待称量','3'],['待报损确认','1']],
-  prog:{label:'今日切配进度',right:'14 / 22 单',pct:64,left:'已出 53 kg · 剩 8 单',rightNote:'首批 08:00 已发',page:'cut'},
-  entries:[['cut','切配任务','cut','#D9703E','当班优先'],['cart','领料申请','cart','#5E9456','当班优先'],['scale','称量登记','scale','#5B7DB1'],['pct','出成率记录','pct','#B8841F'],['loss','报损登记','loss','#C9677A'],['shield','卫生消毒','shield','#4D9B86'],['search','库存查询','search','#3E9A8E'],['cal','我的排班','cal','#8C7B66']],
+  entries:[['cut','切配任务','cut','#D9703E','当班优先'],['cart','门店下单','cart','#5E9456','当班优先'],['scale','称量登记','scale','#5B7DB1'],['pct','出成率记录','pct','#B8841F'],['loss','报损登记','loss','#C9677A'],['shield','卫生消毒','shield','#4D9B86'],['search','库存查询','search','#3E9A8E'],['cal','我的排班','cal','#8C7B66']],
   entriesSub:'切配高频',
   week:[['一','22','早'],['二','23','早'],['三','24','休'],['四','25','早'],['五','26','早'],['六','27','早'],['日','28','休']],
   wkTitle:'本周排班',wkSub:'今日早班',
@@ -1791,7 +1850,7 @@ leader:{label:'领班',place:'车立方店 · 前厅领班',hello:'你好，林�
   next:{icon:'eye',label:'下一件事 · 巡台检查',title:'B 区巡台',sec:1800,page:'eye'},
   cols:[['待巡台','4'],['待处理事项','2'],['待我确认','3']],
   prog:{label:'今日巡台进度',right:'5 / 8 次',pct:63,left:'A 区已巡 3 次 · B 区待巡',rightNote:'高峰前完成一轮',page:'eye'},
-  entries:[['eye','巡台检查','eye','#D9703E','当班优先'],['swap','交接班','swap','#5B7DB1','当班优先'],['msg','客诉处理','msg','#C9677A'],['cam','收台检查','cam','#5E9456'],['cam2','收台拍照','cam','#2F8C7A'],['lock','闭店检查','lock','#8A6DA8'],['fix','维修申请','fix','#7A6C4F'],['cal','排班查看','cal','#B8841F'],['ok','考勤确认','ok','#3E9A8E'],['users','新人带训','users','#8C7B66'],['bill','工资条','bill','#5B7DB1']],
+  entries:[['eye','巡台检查','eye','#D9703E','当班优先'],['swap','交接班','swap','#5B7DB1','当班优先'],['msg','客诉处理','msg','#C9677A'],['cam','收台检查','cam','#5E9456'],['cam2','收台拍照','cam','#2F8C7A'],['lock','闭店检查','lock','#8A6DA8'],['photomeal','员工餐拍照','cam','#B8841F'],['fix','维修申请','fix','#7A6C4F'],['cal','排班查看','cal','#B8841F'],['users','新人带训','users','#8C7B66'],['bill','工资条','bill','#5B7DB1']],
   entriesSub:'领班高频',
   week:[['一','22','休'],['二','23','晚'],['三','24','晚'],['四','25','晚'],['五','26','晚'],['六','27','早'],['日','28','休']],
   wkTitle:'本周排班',wkSub:'今日晚班',
@@ -1808,7 +1867,7 @@ waiter:{label:'服务员',place:'车立方店 · 服务员',hello:'你好，麦�
   next:{icon:'cam',label:'下一件事 · 今日 22:30 前',title:'收台拍照',sec:1754,page:'photocam'},
   cols:[['我的待办','7'],['今日截止','2'],['待我确认','3']],
   prog:{label:'今日任务进度',right:'2 / 9 已完成',pct:22,left:'<span class="red">超时 1 项</span> · 今日截止 2 项',rightNote:'',page:'tasks'},
-  entries:[['clock','打卡','clock','#5B7DB1','当班优先'],['photocam','收台拍照','cam','#5E9456','当班优先'],['photolock','闭店拍照','lock','#8A6DA8'],['cart','门店下单','cart','#D9703E'],['cal','排休/调班','cal','#C9677A'],['fix','维修申请','fix','#B8841F'],['bill','工资条','bill','#3E9A8E'],['book','员工手册','book','#8C7B66']],
+  entries:[['clock','打卡','clock','#5B7DB1','当班优先'],['photocam','收台拍照','cam','#5E9456','当班优先'],['photolock','闭店拍照','lock','#8A6DA8'],['photomeal','员工餐拍照','cam','#B8841F'],['cart','门店下单','cart','#D9703E'],['cal','排休/调班','cal','#C9677A'],['fix','维修申请','fix','#B8841F'],['bill','工资条','bill','#3E9A8E'],['book','员工手册','book','#8C7B66']],
   entriesSub:'按班次智能排序',
   week:[['一','22','休'],['二','23','早'],['三','24','中'],['四','25','晚'],['五','26','晚'],['六','27','早'],['日','28','休']],
   wkTitle:'本周排班',wkSub:'今日 晚班',
@@ -1867,10 +1926,10 @@ function homeHTML(role,cfg){
     <span class="go"><svg class="i" style="width:19px;height:19px"><use href="#arrF"/></svg></span>
   </button>
   <section class="rcard sum rise" style="animation-delay:.15s">
-    <div class="cols">${cfg.cols.map(c=>`<div><small>${c[0]}</small><b class="${c[2]||''}">${c[1]}</b></div>`).join('')}</div>
-    <button class="pg2 press" data-prog><div class="pt"><span>${cfg.prog.label}</span><span>${cfg.prog.right}</span></div>
+    <div class="cols">${cfg.cols.map(c=>`<div><small>${c[0]}</small><b class="${c[2]||''}" data-odo>${c[1]}</b></div>`).join('')}</div>
+    ${cfg.prog?`<button class="pg2 press" data-prog><div class="pt"><span>${cfg.prog.label}</span><span>${cfg.prog.right}</span></div>
     <div class="bar"><i style="width:${cfg.prog.pct}%"></i></div>
-    <div class="ph"><span>${cfg.prog.left}</span><span>${cfg.prog.rightNote||''}</span></div></button>
+    <div class="ph"><span>${cfg.prog.left}</span><span>${cfg.prog.rightNote||''}</span></div></button>`:''}
   </section>
   <h2 class="sec">常用入口<small>${cfg.entriesSub}</small></h2>
   <div class="rgrid">${cfg.entries.map((e,i)=> i<2
@@ -1892,9 +1951,16 @@ function homeHTML(role,cfg){
       <button class="mrow press" data-bell><svg class="i"><use href="#bell"/></svg>消息通知<small data-menotif>${cfg.bell} 条未读</small><svg class="i ar"><use href="#arrR"/></svg></button>
       <button class="mrow press" data-logout><svg class="i"><use href="#swap"/></svg>切换身份 / 退出<small>回登录页</small><svg class="i ar"><use href="#arrR"/></svg></button>
     </div>
-    <p class="note" style="margin-top:12px">荣小助手 · 门店移动工作台（原型 v4，示例数据）</p>
+    <p class="note" style="margin-top:12px">荣小助手 · 门店移动工作台（原型 v7，示例数据）</p>
   </div></section>
-  <div class="navw"><nav class="nav">${cfg.nav.map((n,i)=>`<button class="ntab ${i===0?'on':''}" data-navtab="${n[0]}"><svg class="i"><use href="#${n[2]}"/></svg>${n[1]}${n[3]?`<em>${n[3]}</em>`:''}</button>`).join('')}</nav></div>`;
+  <div class="navw"><nav class="nav gooey"><span class="navind" data-navind></span>${cfg.nav.map((n,i)=>`<button class="ntab ${i===0?'on':''}" data-navtab="${n[0]}"><svg class="i"><use href="#${n[2]}"/></svg>${n[1]}${n[3]?`<em>${n[3]}</em>`:''}</button>`).join('')}</nav></div>`;
+}
+function odoAnim(elm){
+  const txt=elm.textContent; const m=txt.match(/-?\d[\d,]*(\.\d+)?/); if(!m) return;
+  const val=Math.abs(parseFloat(m[0].replace(/,/g,''))); if(!isFinite(val)||val===0) return;
+  const pre=txt.slice(0,m.index), post=txt.slice(m.index+m[0].length);
+  const t0=performance.now(), dur=750;
+  const iv=setInterval(()=>{ const p=Math.min(1,(performance.now()-t0)/dur); const e=1-Math.pow(1-p,3); const cur=Math.round(val*e); elm.textContent=pre+cur.toLocaleString('en-US')+post; if(p>=1){ clearInterval(iv); elm.textContent=txt; } },30);
 }
 function renderRole(role){
   if(rendered[role]) return;
@@ -1904,6 +1970,9 @@ function renderRole(role){
   c.innerHTML=homeHTML(role,cfg);
   const hold=c.querySelector('[data-hold]');
   if(hold) bindHold(hold);
+  const ind=c.querySelector('[data-navind]');
+  if(ind){ const pos=()=>{ const on=c.querySelector('.nav .ntab.on'); if(on){ ind.style.width=on.offsetWidth+'px'; ind.style.transform=`translateX(${on.offsetLeft}px)`; } }; setTimeout(pos,40); }
+  c.querySelectorAll('[data-odo]').forEach(odoAnim);
   const sl=c.querySelector('[data-hslider]');
   if(sl){
     const dots=[...c.querySelectorAll('[data-hdots] i')];
@@ -1934,6 +2003,8 @@ function rShow(role,view){
   s.cur=view;
   c.querySelectorAll('[data-navtab]').forEach(t=>{ const k=t.dataset.navtab;
     t.classList.toggle('on',(view==='home'&&k==='home')||(view==='me'&&k==='me')||(view==='page'&&s.page===k)); });
+  const ind=c.querySelector('[data-navind]');
+  if(ind){ const on=c.querySelector('.nav .ntab.on'); if(on){ ind.style.width=on.offsetWidth+'px'; ind.style.transform=`translateX(${on.offsetLeft}px)`; } }
   window.scrollTo(0,0);
 }
 function rGo(role,view){ const s=RSTATE[role]; if(s.cur!==view){ s.stack.push(s.cur); rShow(role,view); } }
@@ -1945,7 +2016,10 @@ function navTo(role,key){
 }
 
 /* ---------- 二级页渲染引擎 ---------- */
-function fldHTML(f){
+function fldHTML(f,key){
+  if(f.type==='attach'){
+    return `<div class="fld" data-attachfld><label>${f.l}</label><div class="upbox" style="margin-top:2px"><div class="upgrid" data-upgrid="${key}"><button class="upadd press" type="button" data-upadd="${key}">＋<span>加附件</span></button></div><input type="file" accept="image/*" multiple hidden data-upfile="${key}"><p class="note">附件必传：发票 / 票据照片，没附件提交不了（演示：仅本地预览，可点 × 删除）。</p></div></div>`;
+  }
   if(f.type==='picker'){
     const m=(window.PKREG||{})[f.reg]||{}; const cats=Object.keys(m);
     const chips=(m[cats[0]]||[]).map(n=>`<button type="button" class="pkitem" data-pkitem>${n}</button>`).join('');
@@ -1965,6 +2039,18 @@ function listRowHTML(role,pk,bi,ii,it){
   if(it.d) return `<div class="lrow" data-rdetail="${bi}:${ii}" style="cursor:pointer">${inner}</div>`;
   return `<div class="lrow">${inner}</div>`;
 }
+function calDetHTML(cv,d){
+  const wd='一二三四五六日'[((cv.blanks||0)+d-1)%7];
+  const det=(cv.det||{})[d];
+  if(det) return `<b>11 月 ${d} 日（周${wd}）</b><br>${det}`;
+  const off=(cv.off||[]).includes(d);
+  return `<b>11 月 ${d} 日（周${wd}）</b><br>${off?'排休 · 无班次':(cv.defDetail||'按默认班次执行')}`;
+}
+function mealLineHTML(d){
+  d=d||['','荤',''];
+  return `<div class="mealline"><input type="text" data-mealname placeholder="菜名，如：回锅肉" value="${d[0]||''}"><select data-mealtype><option ${d[1]==='荤'?'selected':''}>荤</option><option ${d[1]==='素'?'selected':''}>素</option></select><input type="number" data-mealqty placeholder="份数" min="1" value="${d[2]||''}"><button type="button" class="mealdel" data-mealdel aria-label="删除这道菜">×</button></div>`;
+}
+function mealCntUpd(kv){ const n=kv.querySelectorAll('.mealline').length; const c=kv.querySelector('[data-mealcnt]'); if(c) c.textContent=`已登记 ${n} 道菜`; }
 function renderBlocks(role,pk,blocks){
   return blocks.map((b,bi)=>{
     const type=b[0];
@@ -1977,14 +2063,22 @@ function renderBlocks(role,pk,blocks){
     if(type==='list') return `<div class="kv">${b[2]?`<h4>${b[2]}</h4>`:''}<div data-rows>${b[1].map((it,ii)=>listRowHTML(role,pk,bi,ii,it)).join('')}</div></div>`;
     if(type==='check'){ const items=b[1]; const n=items.filter((_,ii)=>DONE.has(ck(role,pk,bi,ii))).length;
       const up=(b[5]&&b[5].photo)?`<div class="upbox"><div class="upgrid" data-upgrid="${bi}"><button class="upadd press" type="button" data-upadd="${bi}">＋<span>加照片</span></button></div><input type="file" accept="image/*" multiple hidden data-upfile="${bi}"><p class="note">拍照类任务须上传照片后才能提交（演示：仅本地预览，可点 × 删除）。</p></div>`:'';
-      return `<div class="kv"><h4>${b[4]||'清单'} <span class="note" data-chkcnt>已完成 ${n} / ${items.length}</span></h4>${items.map((t,ii)=>`<button class="chk ${DONE.has(ck(role,pk,bi,ii))?'on':''}" data-chk="${bi}:${ii}"><span class="box"><svg class="i"><use href="#chk"/></svg></span>${t}</button>`).join('')}${up}<button class="bigbtn press" data-chksubmit="${bi}" ${n<items.length?'disabled':''}>${b[2]}</button></div>`; }
+      return `<div class="kv"><h4>${b[4]||'清单'} <span class="note" data-chkcnt>已完成 ${n} / ${items.length}</span></h4>${items.map((t,ii)=>`<button class="chk ${DONE.has(ck(role,pk,bi,ii))?'on':''}" data-chk="${bi}:${ii}"><span class="box"><svg class="i"><use href="#chk"/></svg></span><span class="chtxt">${t}</span></button>`).join('')}${up}<button class="bigbtn press" data-chksubmit="${bi}" ${n<items.length?'disabled':''}>${b[2]}</button></div>`; }
     if(type==='clock') return `<div class="kv"><h4>按住圆环打卡 <span class="note">定位围栏＋本人账号</span></h4><div style="display:flex;justify-content:center;padding:10px 0 2px"><button class="ring hold" data-hold style="--hi:#33261A;width:106px;height:106px"><svg class="r" viewBox="0 0 80 80"><circle class="tr" cx="40" cy="40" r="36"/><circle class="pg" cx="40" cy="40" r="36"/></svg><svg class="i"><use href="#clock"/></svg><em>按住打卡</em></button></div><p class="note" style="text-align:center">已定位在门店围栏内（演示）；晚到申请与请假入口在打卡页下方考勤记录里办理。</p></div>`;
     if(type==='form'){
       if(b[6]==='order'){ const fs=b[1];
         return `<div class="kv">${b[3]?`<h4>${b[3]}</h4>`:''}<form data-form="${bi}" novalidate><div data-lines><div class="ordline">${fldHTML(fs[0])}${fldHTML(fs[1])}</div></div><button type="button" class="ghostbtn press" data-addline style="margin-top:0">＋ 新增一行</button>${fs.slice(2).map(fldHTML).join('')}<button type="submit" class="bigbtn press">${b[2]}</button></form></div>`; }
-      return `<div class="kv">${b[3]?`<h4>${b[3]}</h4>`:''}<form data-form="${bi}" novalidate>${b[1].map(fldHTML).join('')}<button type="submit" class="bigbtn press">${b[2]}</button></form></div>`;
+      return `<div class="kv">${b[3]?`<h4>${b[3]}</h4>`:''}<form data-form="${bi}" novalidate>${b[1].map((f,fi)=>fldHTML(f,bi+'f'+fi)).join('')}<button type="submit" class="bigbtn press">${b[2]}</button></form></div>`;
     }
     if(type==='prog') return `<div class="kv"><div class="pt"><span>${b[1]}</span><span>${b[2]}</span></div><div class="bar"><i style="width:${b[3]}%"></i></div><div class="ph"><span>${b[4]||''}</span><span>${b[5]||''}</span></div></div>`;
+    if(type==='calview'){ const cv=b[1]; const D=window.__CALDET||(window.__CALDET={}); D[role+'|'+pk]=cv;
+      const heads=['一','二','三','四','五','六','日'].map(w=>`<span class="calwh">周${w}</span>`).join('');
+      const cells=[]; for(let i=0;i<(cv.blanks||0);i++) cells.push('<span></span>');
+      for(let d=1;d<=cv.days;d++){ const off=(cv.off||[]).includes(d); const miss=(cv.miss||[]).includes(d); const sh=(cv.shifts||{})[d]||(off?'排休':cv.defShort); cells.push(`<button type="button" class="calday ${off?'off':''} ${miss?'miss':''} ${d===cv.today?'today sel':''}" data-calday="${d}">${d}<small>${miss?'缺人':sh}</small>${miss?'<span class="mdot"></span>':''}</button>`); }
+      return `<div class="kv">${b[2]?`<h4>${b[2]}</h4>`:''}<div class="calgrid">${heads}${cells.join('')}</div><div class="caldet" data-caldet>${calDetHTML(cv,cv.today)}</div></div>`; }
+    if(type==='meal'){ const items=b[1];
+      const up=`<div class="upbox"><div class="upgrid" data-upgrid="${bi}"><button class="upadd press" type="button" data-upadd="${bi}">＋<span>加照片</span></button></div><input type="file" accept="image/*" multiple hidden data-upfile="${bi}"><p class="note">员工餐照片必传；明细里每道菜都要有菜名＋荤/素＋份数，缺一样提交不了（演示：照片仅本地预览，可点 × 删除）。</p></div>`;
+      return `<div class="kv"><h4>${b[4]||'员工餐登记'} <span class="note" data-mealcnt>已登记 ${items.length} 道菜</span></h4>${up}<div data-meallines>${items.map(d=>mealLineHTML(d)).join('')}</div><button type="button" class="ghostbtn press" data-mealadd style="margin-top:8px">＋ 加一道菜</button><button class="bigbtn press" data-mealsubmit="${bi}">${b[2]}</button><div data-mealrec></div></div>`; }
     return '';
   }).join('');
 }
@@ -2017,7 +2111,8 @@ hr:{
   ['list',[
    {t:'王 · 车立方服务员',s:'试岗 · 资料已齐',tag:['待发码','warn'],act:'发码',hot:true,ok:'已给王生成入职码',d:{t:'王 · 入职资料',s:'车立方店 · 服务员（试岗）',b:[['table',['项目','内容'],[['岗位','服务员 · 车立方店'],['试岗期','3 天'],['带训人','林晚晴（领班）'],['资料','身份证 / 健康证 已收齐']],'员工档案'],['note','发码后员工凭码在小程序首登并绑定微信，初始码随即作废。']]}},
    {t:'刘 · 花柯后厨',s:'试岗 · 资料已齐',tag:['待发码','warn'],act:'发码',hot:true,ok:'已给刘生成入职码',d:{t:'刘 · 入职资料',s:'花柯店 · 后厨（试岗）',b:[['table',['项目','内容'],[['岗位','后厨帮工 · 花柯店'],['试岗期','3 天'],['带训人','何师傅（切配）'],['资料','身份证 / 健康证 已收齐']],'员工档案'],['note','发码后员工凭码在小程序首登并绑定微信，初始码随即作废。']]}},
-   {t:'赵 · 小满服务员',s:'试岗 · 健康证待补',tag:['待发码','warn'],act:'发码',hot:true,ok:'已给赵生成入职码',d:{t:'赵 · 入职资料',s:'小满餐厅 · 服务员（试岗）',b:[['table',['项目','内容'],[['岗位','服务员 · 小满餐厅'],['试岗期','3 天'],['带训人','小满店长'],['资料','健康证办理中 · 3 日内补齐']],'员工档案'],['note','健康证未补齐前不得安排接触直接入口食品岗位。']]}}
+   {t:'赵 · 小满服务员',s:'试岗 · 健康证待补',tag:['待发码','warn'],act:'发码',hot:true,ok:'已给赵生成入职码',d:{t:'赵 · 入职资料',s:'小满餐厅 · 服务员（试岗）',b:[['table',['项目','内容'],[['岗位','服务员 · 小满餐厅'],['试岗期','3 天'],['带训人','小满店长'],['资料','健康证办理中 · 3 日内补齐']],'员工档案'],['note','健康证未补齐前不得安排接触直接入口食品岗位。']] }},
+   {t:'郑 · 车立方服务员',s:'店长入职登记 · 资料待 HR 核对',tag:['待办理','info'],act:'发码',hot:true,ok:'已给郑生成入职码',d:{t:'郑 · 入职登记',s:'车立方店 · 服务员（店长提交）',b:[['table',['项目','内容'],[['登记来源','店长 丁一 · 员工管理页提交'],['岗位','服务员 · 车立方店'],['入职日期','11-28'],['资料','身份证已收 · 健康证办理中']],'入职登记'],['note','单位负责人发起入职登记后进 HR 待办，HR 核对资料后发码。']]}}
   ],'待发码名单'],
   ['note','发码即生成一次性初始码；员工首登绑微信成功后初始码立即作废，此后只能用绑定微信登录。']]},
  clockalert:{t:'考勤异常',s:'今日 6 条待处理',b:[
@@ -2043,7 +2138,7 @@ hr:{
   ['note','离职到期后系统全自动转受限、再转停用（甲案），遇特殊情况可翻留痕记录还原经过。']]},
  cal:{t:'排班管理',s:'三店 ＋ 中央厨房 · 本周',b:[
   ['addbtn','＋ 新增排班','caladd'],
-  ['table',['单位','早班','晚班','缺口'],[['花柯店','6 人','7 人','0'],['车立方店','5 人','6 人','晚市缺 1'],['小满餐厅','4 人','4 人','0'],['中央厨房','9 人','—','0']],'本周排班概览'],
+  ['calview',{days:30,blanks:6,today:27,defShort:'双班',defDetail:'花柯 6/7 · 车立方 5/6 · 小满 4/4 · 中央厨房 9 人（早班制）',off:[],miss:[27],det:{27:'<b>车立方店晚市缺 1 人</b>：服务员晚班 麦 / 禾 / 缺 1；其余单位满编。花柯 6/7、小满 4/4、中央厨房 9 人早班。',23:'四单位满编：花柯 6/7 · 车立方 5/6 · 小满 4/4 · 中央厨房 9 人。',30:'四单位满编（预排）：花柯 6/7 · 车立方 5/6 · 小满 4/4 · 中央厨房 9 人。'}},'11 月排班总览（点日期看当天明细）'],
   ['list',[
    {t:'车立方晚市调班申请',s:'麦 申请周五晚班与禾对调',tag:['待批准','info'],act:'批准',ok:'已批准调班，排班表已更新'},
    {t:'花柯店排休封锁',s:'周六排休日交班无人接 · 按上班日处理',tag:['待确认','warn'],act:'确认',ok:'已确认：该排休日按上班日算'}
@@ -2060,7 +2155,7 @@ hr:{
   ['form',[
    {l:'姓名',ph:'如：小赵',req:1},
    {l:'门店',type:'select',opts:['花柯店','车立方店','小满餐厅','中央厨房']},
-   {l:'岗位',type:'select',opts:['服务员','后厨','收银','保洁','迎宾','切配']},
+   {l:'岗位',type:'select',opts:['店长','厨师长','领班','服务员','切配','后厨','收银','保洁','迎宾']},
    {l:'电话',ph:'如：138****0000',req:1}
   ],'保存员工','新增员工','已新增员工，已回到员工档案',{fx:'staffadd'}],
   ['note','新增先落档案，再到「入职办理」发码；员工首登绑微信成功后初始码立即作废。']]},
@@ -2095,7 +2190,8 @@ hr:{
    {t:'禾的转正考察周五到期',s:'考察转正',tag:['待处理','info'],act:'去确认',go:'usercheck'},
    {t:'请假审批 3 单',s:'请假审批',tag:['待审批','info'],act:'去审批',go:'leave'},
    {t:'陈的离职流转',s:'离职流转 · 11-30 到期',tag:['流转中','info'],act:'查看',go:'userminus'},
-   {t:'11 月工资核算复核',s:'工资核算',tag:['待复核','info'],act:'去复核',go:'bill'}
+   {t:'11 月工资核算复核',s:'工资核算',tag:['待复核','info'],act:'去复核',go:'bill'},
+   {t:'入职登记待办 · 郑',s:'员工管理 · 店长提交，待 HR 办理',tag:['待处理','info'],act:'去办理',go:'userplus'}
   ],'全部待办']]},
  appr:{t:'审批',s:'待我审批 4 单',b:[
   ['list',[
@@ -2107,8 +2203,7 @@ hr:{
 },
 manager:{
  cal:{t:'排班管理',s:'车立方店 · 本周',b:[
-  ['prog','今日晚班到岗','11 / 12 人',92,'缺 1 人：晚市服务员','待确认'],
-  ['table',['岗位','早班','晚班'],[['收银','林','林'],['后厨','何','何'],['服务员','麦 / 禾','麦 / 禾 / 缺 1'],['保洁','周','周']],'今日排班'],
+  ['calview',{days:30,blanks:6,today:27,defShort:'双班',defDetail:'收银 林 · 后厨 何 · 服务员 麦 / 禾 · 保洁 周（早晚双班）',off:[],miss:[27],det:{27:'早班：收银 林 · 后厨 何 · 服务员 麦 / 禾 · 保洁 周<br>晚班：收银 林 · 后厨 何 · 服务员 麦 / 禾 / <span class=red>缺 1 人</span>（待确认支援）',23:'早班：林 / 何 / 麦 / 禾 / 周 · 晚班：林 / 何 / 麦 / 禾 / 周，满编。',28:'预排：早晚双班满编（服务员晚班 麦 / 禾 / 罗）。'}},'11 月排班（点日期看当天明细）'],
   ['list',[
    {t:'晚市缺 1 人 · 待确认支援',s:'可从花柯店借调或领班顶岗',tag:['待确认','warn'],act:'确认调班',ok:'已确认：领班晚市顶岗 1 小时'},
    {t:'麦 申请周五与禾对调',s:'晚班对调 · HR 已同步',tag:['待确认','info'],act:'同意',ok:'已同意对调'}
@@ -2159,6 +2254,12 @@ manager:{
   ],'保存录入','新增盘点录入','已录入，已回到盘点页',{fx:'listadd',page:'box',mk:v=>({t:v[0]+' · 实盘 '+v[1],s:v[2]||'已录入 · 待复核',tag:['已录入','info']})}],
   ['note','录入后计入本周盘点差异，复核前不影响库存账。']]},
  receipt:{t:'报账审批',s:'≤¥500 店长可批',b:[
+  ['form',[
+   {l:'报账类别',type:'select',opts:['食材自采','设备维修','耗材','其他']},
+   {l:'金额（元）',ph:'如：320',req:1,type:'number'},
+   {l:'说明',type:'textarea',ph:'选填'},
+   {l:'附件（发票 / 票据照片）',type:'attach'}
+  ],'提交报账','新建报账（店长自提）','报账已提交，等待审批'],
   ['list',[
    {t:'维修水电零星支出 ¥186',s:'报账人：林 · 车立方店',tag:['待审批','info'],act:'审批',ok:'已审批通过 ¥186'},
    {t:'保洁用品采购 ¥240',s:'报账人：周 · 车立方店',tag:['待审批','info'],act:'审批',ok:'已审批通过 ¥240'},
@@ -2173,6 +2274,7 @@ manager:{
   ],'维修单'],
   ['note','服务员可自发维修申请；确认完工后维修单自动归档。']]},
  users:{t:'员工管理',s:'车立方店 · 12 人',b:[
+  ['addbtn','＋ 新员工入职','hireadd'],
   ['list',[
    {t:'林 · 收银',s:'在职 · 本月全勤',ava:['林','#5B7DB1'],d:{t:'林 · 员工信息',s:'车立方店 · 收银',b:[['table',['项目','内容'],[['状态','在职'],['本月考勤','全勤'],['本月工资条','已生成']],'信息摘要']]}},
    {t:'何 · 后厨',s:'在职 · 本月全勤',ava:['何','#5E9456'],d:{t:'何 · 员工信息',s:'车立方店 · 后厨',b:[['table',['项目','内容'],[['状态','在职'],['本月考勤','全勤'],['本月工资条','已生成']],'信息摘要']]}},
@@ -2181,6 +2283,15 @@ manager:{
    {t:'周 · 保洁',s:'在职 · 今日未到岗',ava:['周','#3E9A8E'],d:{t:'周 · 员工信息',s:'车立方店 · 保洁',b:[['table',['项目','内容'],[['状态','在职'],['今日考勤','未打卡'],['本月工资条','已生成']],'信息摘要']]}}
   ],'本店员工'],
   ['note','店长可查看本店员工状态；人事变动（入职/转正/离职）由 HR 办理。']]},
+ hireadd:{t:'新员工入职登记',s:'本店发起 · 提交后进 HR 待办',b:[
+  ['form',[
+   {l:'姓名',ph:'如：小郑',req:1},
+   {l:'岗位',type:'select',opts:['店长','厨师长','领班','服务员','切配','后厨','收银','保洁','迎宾']},
+   {l:'入职日期',type:'select',opts:['今日','明日','下周一']},
+   {l:'试岗期',type:'select',opts:['3 天','7 天','无试岗']},
+   {l:'备注',type:'textarea',ph:'选填，如：晚市缺人，优先排晚班'}
+  ],'提交入职登记','入职登记','已提交入职登记，HR 待办已生成',{fx:'hireadd'}],
+  ['note','入职登记由单位负责人（店长/厨师长）发起，提交后进入 HR 待办，由 HR 核对资料、办理发码后闭环。']]},
  file:{t:'日报填报',s:'车立方店 · 今日',b:[
   ['form',[
    {l:'今日营业额（元）',ph:'如：16840',req:1,type:'number'},
@@ -2279,20 +2390,28 @@ kitchen:{
    {l:'负责组',type:'select',opts:['热菜组','切配组','冷菜组']}
   ],'创建任务','新建加工任务','已创建，已回到加工任务',{fx:'listadd',page:'list',mk:v=>({t:v[0],s:v[1]+' · 待开始',tag:['待开始','warn'],act:'开始',start:1,okStart:'已开始加工'})}],
   ['note','新建任务默认待开始，点「开始」后进入进行中。']]},
- receipt:{t:'报账',s:'中央厨房 · 独立核算',b:[
-  ['form',[
-   {l:'报账类别',type:'select',opts:['食材自采','设备维修','耗材','其他']},
-   {l:'金额（元）',ph:'如：320',req:1,type:'number'},
-   {l:'说明',type:'textarea',ph:'选填'}
-  ],'提交报账','新建报账','报账已提交，等待审批'],
+ cal:{t:'员工排班',s:'中央厨房 · 11 月',b:[
+  ['calview',{days:30,blanks:6,today:27,defShort:'早班',defDetail:'热菜 何 · 配菜 丁 · 切配 何师傅 · 洗消 禾 · 打包 林 · 冷菜 麦（早班制 05:30–14:00）',off:[],miss:[],det:{27:'热菜 何 · 配菜 丁 · 切配 何师傅 · 洗消 禾 · 打包 林 · 冷菜 麦，全员早班。'}},'11 月排班（点日期看当天明细）'],
+  ['note','中央厨房负责人按店长口径开放调动；排班如需调整由厨师长提交、HR 备案。']]},
+ users:{t:'员工管理',s:'中央厨房 · 9 人',b:[
+  ['addbtn','＋ 新员工入职','hireadd'],
   ['list',[
-   {t:'燃气费补缴 ¥480',s:'昨日提交 · 店长额度内待厨师长确认',tag:['审批中','info']},
-   {t:'刀具更换 ¥260',s:'已通过 · 待老板统一付款',tag:['已通过','ok']}
-  ],'我的报账'],
-  ['note','中央厨房报账 ≤¥500 归厨师长审批；月末汇总只是付款不是审批。']]},
- cal:{t:'员工排班',s:'中央厨房 · 本周',b:[
-  ['table',['岗位','早班','晚班'],[['热菜','何','—'],['配菜','丁','—'],['切配','何师傅','—'],['洗消','禾','—'],['打包','林','—'],['冷菜','麦','—']],'今日排班（早班制）'],
-  ['note','中央厨房负责人按店长口径开放调动；排班如需调整由厨师长提交、HR 备案。']]}
+   {t:'何师傅 · 切配',s:'在职 · 本月全勤',ava:['何','#5E9456'],d:{t:'何师傅 · 员工信息',s:'中央厨房 · 切配',b:[['table',['项目','内容'],[['状态','在职'],['本月考勤','全勤'],['本月工资条','已生成']],'信息摘要']]}},
+   {t:'丁 · 配菜',s:'在职 · 本月全勤',ava:['丁','#D9703E'],d:{t:'丁 · 员工信息',s:'中央厨房 · 配菜',b:[['table',['项目','内容'],[['状态','在职'],['本月考勤','全勤'],['本月工资条','已生成']],'信息摘要']]}},
+   {t:'禾 · 洗消',s:'在职 · 本月全勤',ava:['禾','#8A6DA8'],d:{t:'禾 · 员工信息',s:'中央厨房 · 洗消',b:[['table',['项目','内容'],[['状态','在职'],['本月考勤','全勤'],['本月工资条','已生成']],'信息摘要']]}},
+   {t:'林 · 打包',s:'在职 · 本月全勤',ava:['林','#5B7DB1'],d:{t:'林 · 员工信息',s:'中央厨房 · 打包',b:[['table',['项目','内容'],[['状态','在职'],['本月考勤','全勤'],['本月工资条','已生成']],'信息摘要']]}},
+   {t:'麦 · 冷菜',s:'在职 · 今日未到岗',ava:['麦','#3E9A8E'],d:{t:'麦 · 员工信息',s:'中央厨房 · 冷菜',b:[['table',['项目','内容'],[['状态','在职'],['今日考勤','未打卡'],['本月工资条','已生成']],'信息摘要']]}}
+  ],'厨房员工'],
+  ['note','厨师长可查看本厨房员工状态；人事变动（入职/转正/离职）由 HR 办理，入职可由厨师长在本页发起登记。']]},
+ hireadd:{t:'新员工入职登记',s:'中央厨房发起 · 提交后进 HR 待办',b:[
+  ['form',[
+   {l:'姓名',ph:'如：小郑',req:1},
+   {l:'岗位',type:'select',opts:['店长','厨师长','领班','服务员','切配','后厨','收银','保洁','迎宾']},
+   {l:'入职日期',type:'select',opts:['今日','明日','下周一']},
+   {l:'试岗期',type:'select',opts:['3 天','7 天','无试岗']},
+   {l:'备注',type:'textarea',ph:'选填，如：晚市缺人，优先排晚班'}
+  ],'提交入职登记','入职登记','已提交入职登记，HR 待办已生成',{fx:'hireadd'}],
+  ['note','入职登记由单位负责人（店长/厨师长）发起，提交后进入 HR 待办，由 HR 核对资料、办理发码后闭环。']]}
 },
 prep:{
  cut:{t:'切配任务',s:'今日 5 单 · 已完成 14/22',b:[
@@ -2311,15 +2430,17 @@ prep:{
    {l:'规格要求',ph:'如：粗丝 3mm'}
   ],'创建切配单','新增切配单','已创建，已回到切配任务',{fx:'listadd',page:'cut',mk:v=>({t:v[0],s:v[1]||'按标准规格',tag:['待切配','warn'],act:'完成切配',task:1,ok:'已完成切配'})}],
   ['note','切配单按出货时间排队，急单请在规格里注明。']]},
- cart:{t:'领料申请',s:'向中央厨房库房领料',b:[
+ cart:{t:'门店下单',s:'向中央厨房库房下单',b:[
   ['form',[
    {l:'选择品项（先选品类，再点名称）',type:'picker',reg:'prep'},
-   {l:'数量',ph:'如：20 kg',req:1}
-  ],'提交领料','新建领料','领料申请已提交，待库房确认'],
+   {l:'数量',ph:'如：20 kg',req:1},
+   {l:'备注',type:'textarea',ph:'选填，如：明早切配用'}
+  ],'提交订单','新建下单','下单成功，已发送库房',null,'order'],
   ['list',[
-   {t:'土豆 20 kg',s:'今早已领 · 已签收',tag:['已签收','ok']},
+   {t:'土豆 20 kg',s:'今早已下单 · 已出库',tag:['已出库','ok']},
    {t:'青椒 8 kg',s:'申请中 · 待库房确认',tag:['申请中','info']}
-  ],'我的领料']]},
+  ],'近期订单'],
+  ['note','下单先选品类再点名称，只显示品项名称，编码在后台；与店长、服务员下单同一套样式。']]},
  scale:{t:'称量登记',s:'今日待称量 3 单',b:[
   ['form',[
    {l:'品名',type:'select',opts:['土豆丝','牛肉片','藕片','青椒丝','葱段']},
@@ -2358,8 +2479,8 @@ prep:{
   ['addbtn','＋ 添加品项','invadd'],
   ['table',['品项','库存','可售天数'],[['土豆','86 kg','3 天'],['牛肉','62 kg','5 天'],['藕','24 kg','2 天'],['青椒','31 kg','3 天'],['大葱','18 kg','2 天']],'库存清单'],
   ['note','库存不足时可从「领料申请」直接发起领料。']]},
- cal:{t:'我的排班',s:'何师傅 · 本周',b:[
-  ['table',['日期','班次','时间'],[['周一 22','早班','06:00–14:30'],['周二 23','早班','06:00–14:30'],['周三 24','排休','—'],['周四 25','早班','06:00–14:30'],['周五 26','早班','06:00–14:30'],['周六 27','早班','06:00–14:30'],['周日 28','排休','—']],'本周排班'],
+ cal:{t:'我的排班',s:'何师傅 · 11 月',b:[
+  ['calview',{days:30,blanks:6,today:27,defShort:'早班',defDetail:'早班 06:00–14:30 · 切配岗',off:[1,4,8,11,15,18,22,25,29],miss:[],det:{27:'早班 06:00–14:30 · 切配岗（今日）',25:'排休（周三） · 无班次'}},'11 月排班（点日期看当天明细）'],
   ['note','月度排班通知带本人排班内容；排休日被封锁时按上班日算。']]}
 },
 leader:{
@@ -2397,6 +2518,9 @@ leader:{
  cam2:{t:'收台拍照',s:'翻台后逐桌拍照留档',b:[
   ['check',['A 区桌台收台拍照','B 区桌台收台拍照','桌面清洁与摆台复位','遗留物品登记'],'提交收台记录','收台拍照已提交，店长可抽查','收台清单',{photo:1}],
   ['note','收台拍照是前厅全员必备项，与「收台检查」分开：拍照管留档、检查管逐项核对。']]},
+ photomeal:{t:'员工餐拍照',s:'照片 ＋ 消耗明细（菜名 · 荤/素 · 份数）',b:[
+  ['meal',[['红烧肉','荤',7],['蒜蓉青菜','素',9],['紫菜蛋汤','荤',6]],'提交员工餐记录','员工餐已提交：照片与消耗明细已留档','员工餐登记'],
+  ['note','员工餐按实际消耗登记：荤菜按份数到货，盘点对账＝到货份数 − 卖出份数 − 员工餐份数；缺份数提交不了。提交后可在本页记录区回看每道菜份数。']]},
  fix:{t:'维修申请',s:'领班可自发申请',b:[
   ['form',[
    {l:'设备 / 位置',type:'select',opts:['空调','水管','灯光','收银机','其他']},
@@ -2406,16 +2530,9 @@ leader:{
    {t:'大厅空调异响',s:'已提交 · 店长处理中',tag:['处理中','info']}
   ],'我的申请'],
   ['note','维修完工后由店长确认关闭，进度会在任务里提醒。']]},
- cal:{t:'排班查看',s:'林晚晴 · 本周',b:[
-  ['table',['日期','班次','时间'],[['周一 22','排休','—'],['周二 23','晚班','16:30–23:00'],['周三 24','晚班','16:30–23:00'],['周四 25','晚班','16:30–23:00'],['周五 26','晚班','16:30–23:00'],['周六 27','早班','09:00–16:00'],['周日 28','排休','—']],'本周排班'],
+ cal:{t:'排班查看',s:'林晚晴 · 11 月',b:[
+  ['calview',{days:30,blanks:6,today:27,defShort:'晚班',defDetail:'晚班 16:30–23:00 · 前厅领班',off:[1,4,8,11,15,18,22,25,29],miss:[],shifts:{7:'早班',14:'早班',21:'早班',28:'早班'},det:{27:'晚班 16:30–23:00 · 前厅领班（今日）',28:'早班 09:00–16:00 · 前厅领班'}},'11 月排班（点日期看当天明细）'],
   ['note','如需调班，向店长提交申请，HR 同步备案。']]},
- ok:{t:'考勤确认',s:'前厅 · 今日待确认 3 人',b:[
-  ['list',[
-   {t:'麦 · 服务员',s:'16:29 打卡 · 正常',ava:['麦','#D9703E'],tag:['待确认','info'],act:'确认',ok:'已确认麦的考勤'},
-   {t:'禾 · 服务员',s:'16:26 打卡 · 正常',ava:['禾','#8A6DA8'],tag:['待确认','info'],act:'确认',ok:'已确认禾的考勤'},
-   {t:'丁 · 吧台',s:'16:33 打卡 · 正常',ava:['丁','#B8841F'],tag:['待确认','info'],act:'确认',ok:'已确认丁的考勤'},
-   {t:'周 · 迎宾',s:'未打卡',ava:['周','#3E9A8E'],tag:['未到岗','warn']}
-  ],'今日考勤']]},
  users:{t:'新人带训',s:'在带 2 人',b:[
   ['list',[
    {t:'小罗 · 服务员（第 5 天）',s:'带训：迎宾与点单流程',ava:['罗','#5B7DB1'],d:{t:'小罗 · 带训进度',s:'车立方店 · 服务员',b:[['prog','带训完成度','已完成 9 / 12 项',75,'还差：结账流程、客诉应对',''],['note','带训评价将同步 HR 考察记录。']]}},
@@ -2425,7 +2542,6 @@ leader:{
   ['list',[
    {t:'B 区巡台',s:'巡台检查 · 高峰前完成',tag:['待处理','warn'],act:'去巡台',go:'eye'},
    {t:'客诉处理 2 条',s:'客诉处理',tag:['待处理','info'],act:'去处理',go:'msg'},
-   {t:'考勤确认 3 人',s:'考勤确认',tag:['待处理','info'],act:'去确认',go:'ok'},
    {t:'闭店检查',s:'23:00 打烊后 · 须拍照留档',tag:['待处理','info'],act:'去完成',task:1,photo:1,ok:'闭店检查已完成'}
   ],'今日任务']]},
  appr:{t:'审批',s:'待我确认 3 项',b:[
@@ -2449,6 +2565,9 @@ waiter:{
  photolock:{t:'闭店拍照',s:'打烊后闭店留档',b:[
   ['check',['大厅全景拍照','后厨断电拍照','门窗落锁确认','收银机与备用金入柜'],'提交闭店记录','闭店拍照已提交','闭店清单',{photo:1}],
   ['note','闭店拍照未提交会一直挂在领班与店长的待办里并标超时。']]},
+ photomeal:{t:'员工餐拍照',s:'照片 ＋ 消耗明细（菜名 · 荤/素 · 份数）',b:[
+  ['meal',[['回锅肉','荤',6],['清炒时蔬','素',8],['番茄蛋汤','荤',5]],'提交员工餐记录','员工餐已提交：照片与消耗明细已留档','员工餐登记'],
+  ['note','员工餐按实际消耗登记：荤菜按份数到货，盘点对账＝到货份数 − 卖出份数 − 员工餐份数；缺份数提交不了。提交后可在本页记录区回看每道菜份数。']]},
  cart:{t:'门店下单',s:'向中央厨房下单',b:[
   ['form',[
    {l:'选择品项（先选品类，再点名称）',type:'picker',reg:'waiter'},
@@ -2461,7 +2580,7 @@ waiter:{
   ],'近期订单'],
   ['note','加品项先选品类再选名称；物品编码只在后台显示。']]},
  cal:{t:'排休/调班',s:'麦秋 · 本周排班与申请',b:[
-  ['table',['日期','班次','时间'],[['周一 22','排休','—'],['周二 23','早班','08:00–16:30'],['周三 24','中班','11:00–19:30'],['周四 25','晚班','16:30–23:00'],['周五 26','晚班','16:30–23:00'],['周六 27','早班','08:00–16:30'],['周日 28','排休','—']],'本周排班'],
+  ['calview',{days:30,blanks:6,today:27,defShort:'晚班',defDetail:'晚班 16:30–23:00 · 服务员',off:[1,8,15,22,29],miss:[],shifts:{3:'早班',7:'早班',10:'早班',14:'早班',17:'早班',21:'早班',24:'早班',28:'早班',5:'中班',12:'中班',19:'中班',26:'中班'},det:{27:'晚班 16:30–23:00 · 服务员（今日）',24:'早班 08:00–16:30 · 服务员'}},'11 月排班（点日期看当天明细）'],
   ['form',[
    {l:'申请类型',type:'select',opts:['排休申请','调班申请']},
    {l:'日期',type:'select',opts:['周六 27','周日 28','下周一']},
@@ -2496,6 +2615,7 @@ waiter:{
   ['list',[
    {t:'收台拍照',s:'22:30 前完成',tag:['待处理','warn'],act:'去拍照',go:'photocam'},
    {t:'闭店拍照',s:'23:00 打烊后',tag:['待处理','info'],act:'去拍照',go:'photolock'},
+   {t:'员工餐拍照',s:'开餐前登记 · 照片＋消耗明细',tag:['待处理','info'],act:'去登记',go:'photomeal'},
    {t:'门店下单确认',s:'今日下单已提交中央厨房',tag:['待确认','info'],act:'完成',task:1,ok:'下单确认已提交'},
    {t:'交接班签到',s:'晚班交接 · 备用金已核对',tag:['待处理','info'],act:'完成',task:1,ok:'交接签到已完成'}
   ],'今日任务']]},
@@ -2573,7 +2693,7 @@ document.addEventListener('click',e=>{
     markRowDone(taskCtx.role,taskCtx.bi,taskCtx.ii);
     const msg=taskCtx.it.ok||'任务已完成';
     taskCtx=null;
-    closeSheet(); vib(20); toast(msg);
+    closeSheet(); vib(20); toast(msg); flyPlane();
     return;
   }
 });
@@ -2593,6 +2713,11 @@ document.addEventListener('change',e=>{
       th.innerHTML=`<img alt="附件预览"><button class="updel" type="button" data-updel aria-label="删除">×</button>`;
       th.querySelector('img').src=rd.result;
       grid.insertBefore(th,addBtn);
+      th.insertAdjacentHTML('beforeend','<span class="upring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" pathLength="100"/></svg></span>');
+      const circ=th.querySelector('.upring circle');
+      requestAnimationFrame(()=>{ if(circ) circ.style.strokeDashoffset='0'; });
+      setTimeout(()=>th.classList.add('updone'),900);
+      setTimeout(()=>{ const r=th.querySelector('.upring'); if(r) r.remove(); },1250);
     };
     rd.readAsDataURL(f);
   });
@@ -2679,7 +2804,7 @@ document.addEventListener('click',e=>{
       if(!grid||grid.querySelectorAll('.upth').length===0){ toast('请先上传照片再提交'); return; }
     }
     cs.disabled=true; cs.textContent='已提交';
-    vib(20); toast(b&&b[3]?b[3]:'已提交');
+    vib(20); toast(b&&b[3]?b[3]:'已提交'); flyPlane();
     setTimeout(()=>rBack(role),650);
     return;
   }
@@ -2687,9 +2812,53 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-mates]')){ openMates(role); return; }
   const mp=e.target.closest('[data-mepage]');
   if(mp){ openPage(role,mp.dataset.mepage); return; }
-  if(e.target.closest('[data-prog]')){ const p=ROLECFG[role].prog.page; if(p) openPage(role,p); return; }
+  if(e.target.closest('[data-prog]')){ const pg2=ROLECFG[role].prog; if(pg2&&pg2.page) openPage(role,pg2.page); return; }
   const rp=e.target.closest('[data-ringpage]');
   if(rp&&rp.dataset.ringpage){ openPage(role,rp.dataset.ringpage); return; }
+});
+/* ---------- v7：排班日历点日明细 + 员工餐明细行/提交（照片必传 + 菜名/荤素/份数必填） ---------- */
+document.addEventListener('click',e=>{
+  const cd=e.target.closest('[data-calday]');
+  if(cd){
+    const wrap=cd.closest('.rolewrap'); if(!wrap) return;
+    const role=wrap.id.slice(5); const {pk}=curBlocks(role);
+    const cv=(window.__CALDET||{})[role+'|'+pk]; if(!cv) return;
+    const kv=cd.closest('.kv');
+    kv.querySelectorAll('.calday').forEach(x=>x.classList.toggle('sel',x===cd));
+    const det=kv.querySelector('[data-caldet]'); if(det) det.innerHTML=calDetHTML(cv,Number(cd.dataset.calday));
+    vib(10); return;
+  }
+  const ma=e.target.closest('[data-mealadd]');
+  if(ma){ const box=ma.closest('.kv').querySelector('[data-meallines]'); if(box){ box.insertAdjacentHTML('beforeend',mealLineHTML(['','荤',''])); mealCntUpd(ma.closest('.kv')); } return; }
+  const md=e.target.closest('[data-mealdel]');
+  if(md){ const kv=md.closest('.kv'); const ln=md.closest('.mealline'); if(ln) ln.remove(); if(kv) mealCntUpd(kv); return; }
+  const ms=e.target.closest('[data-mealsubmit]');
+  if(ms&&!ms.disabled){
+    const wrap=ms.closest('.rolewrap'); if(!wrap) return;
+    const role=wrap.id.slice(5);
+    const kv=ms.closest('.kv');
+    const grid=kv.querySelector('[data-upgrid]');
+    if(!grid||grid.querySelectorAll('.upth').length===0){ toast('请先上传员工餐照片再提交'); return; }
+    const lines=[...kv.querySelectorAll('.mealline')];
+    if(!lines.length){ toast('请先登记员工餐菜品明细'); return; }
+    const rows=[];
+    for(const ln of lines){
+      const nm=ln.querySelector('[data-mealname]').value.trim();
+      const tp=ln.querySelector('[data-mealtype]').value;
+      const q=ln.querySelector('[data-mealqty]').value.trim();
+      if(!nm){ toast('明细里有菜还没写菜名'); ln.querySelector('[data-mealname]').focus(); return; }
+      if(!q||Number(q)<=0){ toast('「'+nm+'」还没填份数：份数必填，缺份数不能提交'); ln.querySelector('[data-mealqty]').focus(); return; }
+      rows.push([nm,tp,q]);
+    }
+    const {blocks}=curBlocks(role);
+    const b=blocks&&blocks[Number(ms.dataset.mealsubmit)];
+    ms.disabled=true; ms.textContent='已提交';
+    const rec=kv.querySelector('[data-mealrec]');
+    if(rec) rec.innerHTML=`<div class="caldet"><b>今日员工餐记录（刚提交 · 可回看）</b><br>照片 ${grid.querySelectorAll('.upth').length} 张 · 明细 ${rows.length} 道菜：<br>${rows.map(r=>`${r[0]}（${r[1]}）× ${r[2]} 份`).join('<br>')}</div>`;
+    vib(20); toast(b&&b[3]?b[3]:'员工餐已提交'); flyPlane();
+    setTimeout(()=>rBack(role),900);
+    return;
+  }
 });
 /* ---------- v5：新增类入口的效果回写（提交后数据真变、回目标页可见） ---------- */
 function findBlk(P,page,type){ const bs=(P[page]||{}).b||[]; for(const b of bs){ if(b[0]===type) return b; } return null; }
@@ -2699,6 +2868,13 @@ function handleFx(role,fx,vals){
     const lb=findBlk(P,'folder','list');
     if(lb) lb[1].push({t:vals[0]+' · '+vals[2],s:vals[1]+' · 电话 '+vals[3],ava:[(vals[0]||'新').charAt(0),'#8C7B66'],tag:['待发码','warn']});
     openPage(role,'folder'); return;
+  }
+  if(fx.fx==='hireadd'){
+    const store=role==='kitchen'?'中央厨房':'车立方店';
+    const HRP=window.__PAGES.hr;
+    const al=findBlk(HRP,'appr','list'); if(al) al[1].push({t:'入职登记 · '+vals[0]+'（'+store+'）',s:vals[1]+' · '+store+'负责人提交 · 入职 '+vals[2],tag:['待审批','info'],act:'批准',ok:'已批准入职登记，转入职办理发码'});
+    const tl=findBlk(HRP,'todos','list'); if(tl) tl[1].push({t:'入职登记待办 · '+vals[0],s:'员工管理 · '+store+'提交',tag:['待处理','info'],act:'去办理',go:'userplus'});
+    openPage(role,'users'); return;
   }
   if(fx.fx==='listadd'){
     const lb=findBlk(P,fx.page,'list');
@@ -2767,16 +2943,18 @@ document.addEventListener('submit',e=>{
     toast('请先填写：'+req.closest('.fld').querySelector('label').textContent);
     req.focus(); return;
   }
+  const af=f.querySelector('[data-attachfld]');
+  if(af){ const g=af.querySelector('[data-upgrid]'); if(!g||g.querySelectorAll('.upth').length===0){ toast('请先上传附件（没附件不能提交）'); const ab=af.querySelector('[data-upadd]'); if(ab){ ab.classList.remove('shake'); void ab.offsetWidth; ab.classList.add('shake'); } return; } }
   const {blocks}=curBlocks(role);
   const b=blocks&&blocks[Number(f.dataset.form)];
   const fx=b&&b[5];
   if(fx){
     const vals=[...f.querySelectorAll('select,input:not([type="hidden"]),textarea')].map(x=>x.value.trim());
     handleFx(role,fx,vals);
-    vib(20); toast(b[4]||'提交成功');
+    vib(20); toast(b[4]||'提交成功'); flyPlane();
     return;
   }
-  vib(20); toast(b&&b[4]?b[4]:'提交成功');
+  vib(20); toast(b&&b[4]?b[4]:'提交成功'); flyPlane();
   setTimeout(()=>rBack(role),650);
 });
 
@@ -2939,6 +3117,7 @@ function finishCase(res){
   const btn=c.querySelector(`.view.on [data-ract="${bi}:${ii}"]`);
   if(btn){ const row=btn.closest('.lrow'); if(row){ const st=row.querySelector('.st'); if(st){ st.className='st '+(res==='reject'?'rej':'ok'); st.textContent=res==='reject'?'已驳回':'已完成'; } } btn.disabled=true; btn.textContent=res==='reject'?'已驳回':'已完成'; btn.classList.remove('hot'); }
   caseCtx=null; closeSheet(); vib(20);
+  if(res!=='reject') flyPlane();
   toast(res==='reject'?'已驳回，已通知申请人':(it.ok||'已处理'));
 }
 const NOTIFMAP={
@@ -3054,7 +3233,7 @@ $('#staffAdd').onclick=()=>{
   openSheet(`<b style="font-size:18px;display:block;margin-bottom:10px">新增员工（演示）</b>
     <div class="fld"><label>姓名</label><input id="saName" placeholder="如：小赵"></div>
     <div class="fld"><label>门店</label><select id="saStore"><option>花柯店</option><option>车立方店</option><option>小满 · 汇泰</option><option>中央厨房</option></select></div>
-    <div class="fld"><label>岗位</label><input id="saJob" placeholder="如：服务员"></div>
+    <div class="fld"><label>岗位</label><select id="saJob"><option>店长</option><option>厨师长</option><option>领班</option><option selected>服务员</option><option>切配</option><option>后厨</option><option>收银</option><option>保洁</option><option>迎宾</option></select></div>
     <button class="bigbtn press" id="saSubmit">保存员工</button>
     <button class="ghostbtn press" id="saClose">取消</button>`);
   $('#saClose').onclick=closeSheet;
@@ -3104,7 +3283,7 @@ $('#invAddItem').onclick=()=>{
 /* ---------- 待办处理（状态真变） ---------- */
 const doneSet=new Set();
 function refreshBadges(){
-  const n=3-doneSet.size, badge=$('#navBadge');
+  const n=4-doneSet.size, badge=$('#navBadge');
   badge.textContent=n; badge.style.display=n?'grid':'none';
   $('#todoCount').textContent = n? `${n} 项待处理（演示数据）` : '全部处理完毕';
 }
@@ -3120,6 +3299,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('#role-super [data-act]'); if(!b||b.disabled) return;
   if(b.dataset.act==='stock') go('v-risk');
   else if(b.dataset.act==='hire'){ openHireCase(); }
+  else if(b.dataset.act==='claim'){ openClaimCase(); }
   else if(b.dataset.act==='patrol') go('v-patrol');
 });
 $('#allTodos').onclick=()=>go('v-todos');
@@ -3243,6 +3423,7 @@ function finishCaseS(res){
   if(res==='reject'&&!op){ toast2('驳回必须填写批复意见'); if(opEl){ opEl.classList.remove('shake'); void opEl.offsetWidth; opEl.classList.add('shake'); opEl.focus(); } return; }
   if(o.kind==='attend'&&!document.querySelector('input[name="csattS"]:checked')){ toast2('请先选择处理方式'); return; }
   csCtxS=null; closeSheet(); vib2(20);
+  if(res!=='reject'&&window.__flyPlane) window.__flyPlane();
   if(o.onDone){ o.onDone(res,op); return; }
   if(o.btn) csRowDone(o.btn,res);
   toast2(res==='reject'?'已驳回，已通知申请人':(o.okMsg||'已处理'));
@@ -3252,6 +3433,17 @@ function attMetaS(title){
   if(title.indexOf('未打卡')>=0) return [['应打卡','06:00（早班）'],['实际打卡','未打卡'],['打卡定位','—']];
   if(title.indexOf('缺卡')>=0) return [['应打卡','晚班 16:30 / 23:00'],['实际打卡','上班卡已打 · 缺下班卡'],['打卡定位','车立方店围栏内']];
   return [['事项',title]];
+}
+function openClaimCase(){
+  openCaseS({kind:'approval',title:'报账审批 · 食材自采 ¥1,260',
+    meta:[['报账金额','¥1,260'],['报账人','何（后厨）'],['归属','车立方店 · 食材自采'],['流转','单笔超 ¥500、店长额度外，流转超级端审批']],
+    ops:[['门店意见 · 丁一（店长）','今日 15:20','晚市临时缺货自采，票据齐全，超额度转超级审批。']],
+    att:'发票照片 × 1（已上传）',
+    recs:[['今日 15:05','何提交报账'],['今日 15:20','店长核对后流转超级端']],
+    onDone:(res)=>{
+      markDone('claim',res==='reject'?'已驳回报账：食材自采 ¥1,260':'已批准报账 ¥1,260，待老板统一付款');
+      if(res==='reject'){ $$('[data-todo="claim"]').forEach(row=>{ const tag=row.querySelector('.tag'); if(tag){ tag.className='tag rej'; tag.textContent='已驳回'; } const btn=row.querySelector('[data-act]'); if(btn) btn.textContent='已驳回'; }); }
+    }});
 }
 function openHireCase(){
   openCaseS({kind:'approval',title:'入职申请 · 张三',
