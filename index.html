@@ -1,0 +1,3331 @@
+<!DOCTYPE html>
+<!-- 原型 v6 · 设计稿/示例数据 —— 七端全量实现：登录页 + 七端首页 + 全部二级页（交互全真，演示数据） -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>荣小助手 · 七端原型 v6</title>
+<style>
+:root{
+  --bg:#F6EDDD; --sf:#FFFDF8; --sf2:#F7EDDA; --ink:#2B1C10; --sub:#9A8A76;
+  --ln:rgba(70,42,12,.09); --gold:#E8933A; --gold2:#F4C87E; --golddeep:#C96F1B;
+  --coffee1:#54331A; --coffee2:#2A1809; --nav:#2A1809; --navt:#B8A88F;
+  --red:#D2453A; --redbg:#FDECE9; --ok:#3E9A6E; --blue:#5B7DB1;
+  --sd:0 16px 34px -22px rgba(90,50,10,.45);
+  box-sizing:border-box;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  color:var(--ink);
+  font-family:ui-rounded,system-ui,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(120% 340px at 85% -60px, rgba(244,190,110,.55), rgba(244,190,110,0) 70%),
+    radial-gradient(90% 300px at 8% -80px, rgba(238,150,60,.28), rgba(238,150,60,0) 70%),
+    linear-gradient(180deg,#F9F1E1 0%, #F6EDDD 340px, #F6EDDD 100%);
+  background-color:var(--bg);
+  min-height:100dvh;
+}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+input,select,textarea{font:inherit;color:inherit}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.press{transition:transform .18s cubic-bezier(.3,1.5,.5,1)}.press:active{transform:scale(.96)}
+.rise{animation:rise .55s both cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.shake{animation:shake .4s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- 七端切换条 ---------- */
+.switchbar{position:sticky;top:0;z-index:80;background:rgba(250,244,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.switchbar .in{max-width:430px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.switchbar .brand{font-size:12px;font-weight:800;color:var(--golddeep);white-space:nowrap;letter-spacing:.5px}
+.switchbar .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.switchbar .row::-webkit-scrollbar{display:none}
+.sw{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:6px 13px;border-radius:99px;font-size:13px;font-weight:600;color:var(--sub);background:#fff;border:1px solid var(--ln);transition:.2s}
+.sw.on{background:var(--ink);color:#FFE9C4;border-color:var(--ink)}
+.sw.out{color:var(--red);border-color:rgba(210,69,58,.35)}
+
+/* ---------- 框架 ---------- */
+.stage{max-width:430px;margin:0 auto;position:relative}
+.view{display:none}
+.view.on{display:block}
+.app{padding:12px 16px 118px}
+.subhead{display:flex;align-items:center;gap:10px;padding:14px 16px 4px}
+.subhead .bk{width:38px;height:38px;border-radius:50%;background:var(--sf);box-shadow:var(--sd);display:grid;place-items:center;flex:none}
+.subhead b{font-size:19px}
+.subhead small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+.subbody{padding:10px 16px 118px}
+
+/* ---------- 登录页 ---------- */
+.login{max-width:430px;margin:0 auto;padding:26px 22px 40px;min-height:100dvh;display:flex;flex-direction:column}
+.lbrand{display:flex;align-items:center;gap:12px;margin-top:6px}
+.lbrand .logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#F6B25C,#E07F24);display:grid;place-items:center;color:#fff;box-shadow:0 12px 24px -10px rgba(224,127,36,.8)}
+.lbrand b{font-size:26px;letter-spacing:2px;display:block;line-height:1.1}
+.lbrand small{font-size:11.5px;color:var(--sub);letter-spacing:3px}
+.lscene{margin-top:20px;border-radius:28px;overflow:hidden;box-shadow:var(--sd);background:#F1DDBB}
+.lcard{background:var(--sf);border-radius:26px;box-shadow:var(--sd);padding:20px 18px 16px;margin-top:16px}
+.lfld{margin-bottom:14px}
+.lfld label{display:block;font-size:13px;font-weight:700;color:var(--golddeep);margin-bottom:7px}
+.lfld input{width:100%;border:1.5px solid var(--ln);background:#FFFBF2;border-radius:14px;padding:13px 15px;font-size:15px;outline:none;transition:border-color .2s}
+.lfld input:focus{border-color:var(--gold)}
+.lbtn{display:flex;align-items:center;justify-content:center;width:100%;padding:14px;border-radius:99px;background:linear-gradient(135deg,#F09A3E,#E07F24);color:#fff;font-weight:800;font-size:16px;letter-spacing:4px;text-align:center;box-shadow:0 12px 22px -10px rgba(224,127,36,.8);margin-top:4px}
+.wxbtn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:99px;background:#EAF6EE;color:#2E7D4F;font-weight:700;font-size:15px;margin-top:10px;border:1.5px solid rgba(62,154,110,.3)}
+.wxbtn .i{width:20px;height:20px}
+.lroles{margin-top:18px}
+.lroles>span{font-size:12.5px;color:var(--sub);font-weight:600;letter-spacing:1px}
+.rrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.rchip{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--sub);background:#fff;border:1.5px solid var(--ln);transition:.2s}
+.rchip.on{background:var(--ink);color:#FFE9C4;border-color:var(--ink)}
+.lfoot{margin-top:auto;padding-top:22px;text-align:center;font-size:12px;color:var(--sub);line-height:1.7}
+
+/* ---------- 品牌区 / 问候（超级端） ---------- */
+.brand{display:flex;justify-content:space-between;align-items:center;margin:2px 0 14px}
+.brand .l{display:flex;align-items:center;gap:10px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#F6B25C,#E07F24);display:grid;place-items:center;color:#fff;box-shadow:0 10px 20px -10px rgba(224,127,36,.8)}
+.brand b{font-size:19px;letter-spacing:1px;display:block;line-height:1.15}
+.brand small{font-size:11px;color:var(--sub);letter-spacing:2px}
+.brand .r{display:flex;gap:10px}
+.icobtn{position:relative;width:42px;height:42px;border-radius:50%;background:var(--sf);display:grid;place-items:center;box-shadow:var(--sd);color:var(--ink)}
+.icobtn em{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-style:normal;font-weight:700;display:grid;place-items:center;border:2px solid #FAF3E3;padding:0 4px}
+.hello h1{margin:0;font-size:27px;font-weight:800;letter-spacing:.5px}
+.hello p{margin:6px 0 0;font-size:13.5px;color:var(--sub)}
+
+/* ---------- 营业额大卡（超级端） ---------- */
+.rev{margin-top:16px;border-radius:26px;padding:20px 20px 16px;color:#FBF3E4;position:relative;overflow:hidden;
+  background:radial-gradient(130% 150% at 88% -10%, #7A4A20 0%, rgba(122,74,32,0) 55%),linear-gradient(140deg,var(--coffee1) 0%,#3A2110 52%,var(--coffee2) 100%);
+  box-shadow:0 24px 44px -22px rgba(60,30,5,.65);cursor:pointer}
+.rev .lab{display:flex;align-items:center;gap:7px;font-size:14px;color:#EBD9B8;font-weight:600}
+.rev .lab .i{width:18px;height:18px;color:var(--gold2)}
+.rev .amt{font-size:47px;font-weight:800;letter-spacing:.5px;line-height:1.12;margin-top:4px;font-variant-numeric:tabular-nums}
+.rev .amt .yen{font-size:26px;font-weight:700;margin-right:2px}
+.rev .delta{font-size:13.5px;color:#D9C39A}
+.rev .delta b{color:#FFB35C;font-size:15px}
+.rev .spark{position:absolute;right:130px;bottom:88px;opacity:.95}
+.rev .goal{position:absolute;top:18px;right:18px;width:104px;height:104px;text-align:center}
+.rev .goal svg{transform:rotate(-90deg)}
+.rev .goal .gv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rev .goal .gv b{font-size:25px;line-height:1;color:#FFF6E3}
+.rev .goal .gv span{font-size:11.5px;color:#D9C39A;margin-top:3px}
+.rev .div{height:1px;background:rgba(255,235,200,.16);margin:14px 0 12px}
+.stores{display:grid;grid-template-columns:repeat(3,1fr)}
+.store{padding:2px 10px;border-left:1px solid rgba(255,235,200,.14);text-align:left;color:inherit}
+.store:first-child{border:0;padding-left:2px}
+.store small{display:block;font-size:12px;color:#CDBB97}
+.store b{display:block;font-size:19.5px;margin:3px 0 2px;color:#FFF8EA;font-variant-numeric:tabular-nums}
+.store span{font-size:12px;color:#FFB35C;font-weight:600}
+
+/* ---------- 风险预警 ---------- */
+.risk{margin-top:14px;border-radius:22px;padding:15px 16px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(120deg,#FDECE9,#FDE3DC);box-shadow:0 14px 28px -20px rgba(210,69,58,.5);cursor:pointer}
+.risk .wic{width:42px;height:42px;flex:none;display:grid;place-items:center;color:var(--red)}
+.risk .wic .i{width:34px;height:34px}
+.risk b{color:var(--red);font-size:16.5px;display:block}
+.risk p{margin:2px 0 0;font-size:12.5px;color:#8A5A52}
+.risk .more{margin-left:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border-radius:99px;border:1.5px solid rgba(210,69,58,.45);color:var(--red);font-size:13px;font-weight:700;background:rgba(255,255,255,.5)}
+.risk.ok{background:linear-gradient(120deg,#E7F4EC,#DFF0E6);cursor:default}
+.risk.ok .wic{color:var(--ok)} .risk.ok b{color:var(--ok)} .risk.ok p{color:#5F7A6A}
+
+/* ---------- 通用卡片 ---------- */
+.card{background:var(--sf);border-radius:24px;box-shadow:var(--sd);margin-top:14px;padding:16px 16px 8px}
+.card h3{margin:0 0 6px;font-size:16.5px;display:flex;align-items:center;gap:8px}
+.card h3 .i{width:20px;height:20px;color:var(--gold)}
+.card h3 .all{margin-left:auto;font-size:12.5px;color:var(--sub);font-weight:500;display:flex;align-items:center;gap:2px}
+.card h3 .all .i{width:15px;height:15px;color:var(--sub)}
+
+/* 待办 */
+.todo{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--ln)}
+.todo:first-of-type{border-top:0}
+.tag{flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px}
+.tag.urgent{background:#FDE3DF;color:var(--red)}
+.tag.appr{background:#E1EAF6;color:#41618F}
+.tag.task{background:#FBEED3;color:#A96F14}
+.tag.done{background:#E2F1E8;color:var(--ok)}
+.todo .tx{flex:1;min-width:0;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.todo .tm{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;flex:none}
+.act{flex:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:7px 16px;border-radius:99px;font-size:13px;font-weight:700;background:#F1E9DA;color:#6E5B3E;transition:.2s}
+.act.hot{background:linear-gradient(135deg,#F09A3E,#E07F24);color:#fff;box-shadow:0 8px 16px -8px rgba(224,127,36,.8)}
+.act:disabled{background:#E9E2D2;color:#A79B83;box-shadow:none;cursor:default}
+/* 列表两列对齐（v5 反馈 4）：状态标签与动作按钮固定列宽，逐行竖直成直线 */
+.tag{width:54px}
+.st{width:62px}
+.lrow .act{width:94px}
+.todo .act{width:78px}
+
+/* 常用功能（超级端） */
+.funcs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:6px 0 10px}
+.func{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:600;padding:4px 0}
+.func .sq{width:47px;height:47px;border-radius:15px;background:linear-gradient(140deg,#FBEFD8,#F7E3BC);color:#D07C1F;display:grid;place-items:center}
+.func .sq .i{width:24px;height:24px}
+
+/* AI 助手卡 */
+.aicard{margin-top:14px;border-radius:24px;padding:16px;display:flex;gap:12px;align-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(120% 160% at 100% 0%, #FBDCA4 0%, rgba(251,220,164,0) 55%),linear-gradient(120deg,#FBE7BE,#F8D48E);
+  box-shadow:0 18px 32px -20px rgba(200,130,30,.55)}
+.aicard .bot{width:86px;height:96px;flex:none}
+.aicard .tx{flex:1;min-width:0}
+.aicard .tx b{font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.aicard .tag2{font-size:10.5px;font-weight:700;color:#B26A12;background:rgba(255,255,255,.65);border:1px solid rgba(178,106,18,.35);padding:2px 8px;border-radius:99px}
+.aicard p{margin:6px 0 0;font-size:13px;color:#7A5518;line-height:1.55}
+.aicard .aigo{display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;margin-top:11px;padding:10px 18px;border-radius:99px;background:linear-gradient(135deg,#F09A3E,#E07F24);color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap;box-shadow:0 10px 18px -8px rgba(224,127,36,.85)}
+
+/* ---------- 底部悬浮胶囊导航（全端统一 · Tom 点名） ---------- */
+.navw{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:0 16px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.nav{pointer-events:auto;max-width:398px;margin:0 auto;border-radius:99px;padding:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  background:linear-gradient(180deg,#3A2110,#221203);
+  box-shadow:0 20px 38px -12px rgba(40,20,0,.6),0 4px 14px rgba(40,20,0,.28),inset 0 1px 0 rgba(255,220,170,.14)}
+.ntab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;font-size:11px;font-weight:600;color:var(--navt);border-radius:99px;transition:background .25s,color .25s}
+.ntab .i{width:21px;height:21px}
+.ntab.on{background:linear-gradient(135deg,#F09A3E,#E07F24);color:#fff;box-shadow:0 8px 16px -8px rgba(224,127,36,.85)}
+.ntab em{position:absolute;top:4px;left:calc(50% + 5px);min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;font-style:normal;font-weight:700;display:grid;place-items:center;padding:0 4px;border:2px solid #2A1809}
+.ntab.on em{border-color:#E07F24}
+
+/* ---------- 子页组件 ---------- */
+.kv{background:var(--sf);border-radius:20px;box-shadow:var(--sd);padding:16px;margin-top:12px}
+.kv h4{margin:0 0 10px;font-size:15px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:110px;padding-top:6px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.bars .b i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#F2B25C,#E07F24)}
+.bars .b span{font-size:10px;color:var(--sub)}
+table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tb td,table.tb th{padding:9px 4px;border-top:1px solid var(--ln);text-align:left}
+table.tb tr:first-child td,table.tb tr:first-child th{border-top:0}
+table.tb .r{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:#E07F24;font-weight:700}
+.note{font-size:12.5px;color:var(--sub);line-height:1.6}
+.bigbtn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;padding:13px;border-radius:99px;background:linear-gradient(135deg,#F09A3E,#E07F24);color:#fff;font-weight:700;font-size:15px;text-align:center;box-shadow:0 12px 22px -10px rgba(224,127,36,.8)}
+.bigbtn:disabled{background:#E9E2D2;color:#A79B83;box-shadow:none}
+.ghostbtn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:10px;padding:12px;border-radius:99px;background:var(--sf);border:1.5px solid var(--ln);font-weight:700;font-size:14.5px;text-align:center}
+.chk{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid var(--ln);font-size:14.5px;font-weight:600;width:100%}
+.chk:first-of-type{border-top:0}
+.chk .box{width:24px;height:24px;border-radius:8px;border:2px solid #D8C9A8;display:grid;place-items:center;color:#fff;flex:none;transition:.15s}
+.chk.on .box{background:var(--ok);border-color:var(--ok)}
+.chk .box .i{width:15px;height:15px;opacity:0}.chk.on .box .i{opacity:1}
+.chk small{margin-left:auto;color:var(--sub);font-weight:500;font-size:12px}
+.anom{border:1.5px solid #F3D9A4;background:#FFF9EC;border-radius:18px;padding:14px;margin-top:12px}
+.anom b{font-size:15px;display:flex;gap:8px;align-items:center}
+.anom .lv{font-size:11px;background:#FDE3DF;color:var(--red);padding:2px 8px;border-radius:99px;font-weight:700}
+.anom p{margin:7px 0 0;font-size:13px;line-height:1.65;color:#6B5B43}
+.anom p b{display:inline;font-size:13px}
+.anom .row{display:flex;gap:9px;margin-top:11px}
+.anom .row button{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 9px;border-radius:99px;font-weight:700;font-size:13.5px}
+.anom .gen{background:linear-gradient(135deg,#F09A3E,#E07F24);color:#fff}
+.anom .gen:disabled{background:#E9E2D2;color:#A79B83}
+.anom .ign{background:#fff;border:1.5px solid var(--ln);color:var(--sub)}
+.chat{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.msg{max-width:82%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.6}
+.msg.ai{background:var(--sf);box-shadow:var(--sd);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.me{background:linear-gradient(135deg,#F09A3E,#E07F24);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.chatbar{display:flex;gap:8px;margin-top:12px}
+.chatbar input{flex:1;border:1.5px solid var(--ln);background:var(--sf);border-radius:99px;padding:11px 15px;font-size:14px;outline:none;min-width:0}
+.chatbar button{flex:none;display:flex;align-items:center;justify-content:center;padding:0 20px;border-radius:99px;background:var(--ink);color:#FFE9C4;font-weight:700}
+.me-head{display:flex;align-items:center;gap:13px}
+.me-head .ava{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#F2B25C,#C96F1B);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
+.mrow{display:flex;align-items:center;gap:11px;padding:13px 0;border-top:1px solid var(--ln);font-size:14.5px;font-weight:600;width:100%}
+.mrow:first-of-type{border-top:0}
+.mrow .i{width:20px;height:20px;color:var(--golddeep)}
+.mrow small{margin-left:auto;color:var(--sub);font-weight:500}
+.mrow .i.ar{width:16px;height:16px;color:var(--sub);margin-left:2px}
+
+/* ---------- 五端首页组件（沿用原稿骨架，统一到新设计系统） ---------- */
+.rtop{display:flex;justify-content:space-between;align-items:center;margin:2px 0 14px}
+.rtop small{display:block;font-size:12.5px;color:var(--sub)}
+.rtop b{font-size:21px;font-weight:800;letter-spacing:.5px}
+.bell{position:relative;width:42px;height:42px;border-radius:50%;background:var(--sf);display:grid;place-items:center;box-shadow:var(--sd);color:var(--ink)}
+.bell em{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-style:normal;font-weight:700;display:grid;place-items:center;border:2px solid #FAF3E3;padding:0 4px}
+.hero{position:relative;border-radius:28px;padding:20px 18px 12px;background:var(--h);color:var(--hi);overflow:hidden;box-shadow:var(--sd)}
+.hero[data-s=morning],.hslide[data-s=morning]{--h:linear-gradient(160deg,#F8E9C9,#F1DCAF);--hi:#33261A;--hs:rgba(51,38,26,.62);--bd:#FFF6E6;--aw:#E4764B;--sg:#fff;--sgt:#B26A2C;--wo:#EAD7B6;--wl:#FFC36B;--orb:#FFB347}
+.hero[data-s=night],.hslide[data-s=night]{--h:linear-gradient(160deg,#3B2513,#201203);--hi:#F6EFE4;--hs:rgba(246,239,228,.62);--bd:#513B21;--aw:#EE6A2C;--sg:#2D1C0C;--sgt:#FFD98A;--wo:#3A2A16;--wl:#FFD27A;--orb:#F4EEDC}
+/* HR 门店滑动卡（v4 反馈 3）：整卡横滑切门店，页点指示 */
+.hwrap{position:relative}
+.hslider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;box-shadow:var(--sd)}
+.hslider::-webkit-scrollbar{display:none}
+.hslide{flex:0 0 100%;scroll-snap-align:start;padding:20px 18px 12px;background:var(--h);color:var(--hi);overflow:hidden}
+.hdots{display:flex;gap:5px;justify-content:center;margin-top:9px}
+.hdots i{width:6px;height:6px;border-radius:3px;background:#DCCBA6;transition:.25s}
+.hdots i.on{width:17px;background:var(--gold)}
+/* 打卡大卡内嵌小项（v4 追加：对齐员工首页底稿「大卡套小项」） */
+.hsubs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding-top:11px;border-top:1px solid rgba(133,102,58,.28)}
+.hsubs>div{min-width:0}
+.hsubs small{display:block;font-size:11px;color:var(--hs)}
+.hsubs b{display:block;font-size:13.5px;font-weight:700;color:var(--hi);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 排休块整卡化 + 内嵌申请小项（v4 追加：对齐底稿） */
+.wkcard{background:var(--sf);border-radius:24px;box-shadow:var(--sd);padding:12px 10px 8px}
+.wkcard .wk div{background:var(--sf2);box-shadow:none}
+.wkcard .wk .td{background:var(--ink)}
+.wksub{display:flex;align-items:center;gap:8px;width:100%;padding:11px 4px 7px;margin-top:9px;border-top:1px solid var(--ln);font-size:13.5px;font-weight:600;text-align:left}
+.wksub small{margin-left:auto;color:var(--sub);font-weight:500;font-size:12px;white-space:nowrap}
+.wksub .i.ar{width:16px;height:16px;color:var(--sub);flex:none}
+.i.ar{width:16px;height:16px}
+/* 任务上传（v4 反馈 6）：照片/附件本地预览 */
+.upbox{margin-top:12px}
+.upgrid{display:flex;flex-wrap:wrap;gap:8px}
+.upth{position:relative;width:64px;height:64px;border-radius:14px;overflow:hidden;flex:none;background:var(--sf2)}
+.upth img{width:100%;height:100%;object-fit:cover;display:block}
+.upth .updel{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:rgba(30,16,2,.65);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
+.upadd{width:64px;height:64px;border-radius:14px;border:1.5px dashed #D8C9A8;background:#FFFBF2;color:var(--golddeep);font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:none;padding:0}
+.upadd span{font-size:10.5px;font-weight:600}
+.hh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hh h1{margin:0;font-size:50px;line-height:1.02;font-weight:800;letter-spacing:2px}
+.hh h1 i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--gold);margin-left:5px}
+.hh h1.sm{font-size:37px;letter-spacing:.5px}
+.hh h1.store{font-size:35px;letter-spacing:1px;white-space:nowrap}
+.meta{margin-top:10px;font-size:13.5px;color:var(--hs);line-height:1.6}.meta b{color:var(--hi);font-size:16px;font-weight:700}
+.ring{position:relative;width:82px;height:82px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--hi);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:background .4s,color .4s,transform .2s;flex:none}
+.ring:active{transform:scale(.95)}
+.ring svg.r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4;stroke-linecap:round}.ring .tr{stroke:var(--hi);opacity:.18}
+.ring .pg{stroke:var(--gold);stroke-dasharray:226;transition:stroke-dashoffset .25s}
+.ring.hold .pg{stroke-dashoffset:226}
+.ring.hold.on .pg{stroke-dashoffset:0;transition:stroke-dashoffset .9s linear}
+.ring em{font-size:11px;font-style:normal;font-weight:600}
+.ring .pct{font-size:20px;font-weight:800;line-height:1}
+.ring.ok{background:var(--ok);color:#fff}.ring.ok svg.r{opacity:0}
+.scene{display:block;width:100%;height:auto;margin-top:6px}
+.w{fill:var(--wo);transition:.6s}.lit .w{fill:var(--wl);filter:drop-shadow(0 0 7px var(--wl))}
+.sgn{opacity:.55;transition:.6s}.lit .sgn{opacity:1}
+.stars{opacity:0;transition:.6s}[data-s=night] .stars{opacity:.9}
+.rcard{background:var(--sf);border-radius:24px;box-shadow:var(--sd)}
+.next{margin-top:14px;padding:15px 16px;display:flex;align-items:center;gap:13px;width:100%}
+.next .ic{width:47px;height:47px;border-radius:15px;background:linear-gradient(140deg,#FBEFD8,#F7E3BC);color:#D07C1F;display:grid;place-items:center;flex:none}
+.next .ic.red{background:#FDECE9;color:var(--red)}
+.next div.t{flex:1;min-width:0}.next small{font-size:12px;color:var(--sub);white-space:nowrap}.next b{display:block;font-size:16.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.3px;text-align:right}
+.go{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#FFE9C4;display:grid;place-items:center;flex:none}
+.sum{margin-top:12px;padding:16px 16px 13px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr)}
+.cols>div{padding:0 4px 0 13px;border-left:1px solid var(--ln)}.cols>div:first-child{border:0;padding-left:2px}
+.cols small{font-size:12px;color:var(--sub)}.cols b{display:block;font-size:29px;font-weight:800;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.cols b.red{color:var(--red)} .cols b.sm{font-size:23px}
+.pg2{display:block;width:100%;margin-top:14px;text-align:left}
+.pt{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.pt span:last-child{color:var(--ok)}
+.bar{height:10px;border-radius:5px;background:var(--sf2);margin:9px 0 8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#7FBF97,var(--ok));transition:width .6s cubic-bezier(.3,1.2,.5,1)}
+.ph{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub)}
+.red{color:var(--red);font-weight:600}.grn{color:var(--ok);font-weight:600}
+h2.sec{font-size:16.5px;margin:24px 2px 12px;display:flex;justify-content:space-between;align-items:baseline}
+h2.sec small{font-weight:400;font-size:12px;color:var(--sub)}
+.rgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.en{grid-column:span 2;padding:13px 4px 11px;border-radius:22px;background:var(--sf);box-shadow:var(--sd);display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;font-weight:600}
+.en .sq{width:45px;height:45px;border-radius:15px;display:grid;place-items:center}
+.en.big{grid-column:span 3;flex-direction:row;gap:11px;padding:15px;color:#fff;font-size:14.5px}
+.en.big .sq{background:rgba(255,255,255,.22);color:#fff;width:47px;height:47px;border-radius:16px;flex:none}
+.en.big small{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wk div{padding:9px 0 8px;border-radius:18px;background:var(--sf);text-align:center;font-size:11px;color:var(--sub);box-shadow:var(--sd)}
+.wk b{display:block;font-size:16px;color:var(--ink);margin:3px 0 3px;font-variant-numeric:tabular-nums}.wk em{font-style:normal;font-size:11px;font-weight:600}
+.wk .td{background:var(--ink);color:var(--navt)}.wk .td b{color:#FFF3DC}.wk .td em{color:var(--gold)}
+.mates{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:14px;padding:15px 16px;text-align:left}
+.mates b{font-size:15.5px}
+.mates small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.av{display:flex;align-items:center;flex:none}.av i{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13.5px;color:#fff;border:2.5px solid var(--sf);margin-left:-9px}.av i:first-child{margin-left:0}.av svg{margin-left:6px;color:var(--sub);width:19px;height:19px}
+
+/* ---------- 通用二级页组件 ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats .stc{background:var(--sf);border-radius:18px;box-shadow:var(--sd);padding:13px 6px 11px;text-align:center}
+.stats .stc small{display:block;font-size:11.5px;color:var(--sub)}
+.stats .stc b{display:block;font-size:21px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+.stats .stc b.red{color:var(--red)}
+.lrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--ln);width:100%}
+.lrow:first-of-type{border-top:0}
+.lrow .tx{flex:1;min-width:0;text-align:left}
+.lrow .tx b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .tx small{color:var(--sub);font-size:12px;display:block;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px;background:#F1E9DA;color:#6E5B3E}
+.st.ok{background:#E2F1E8;color:var(--ok)} .st.warn{background:#FDE3DF;color:var(--red)} .st.info{background:#E1EAF6;color:#41618F}
+.lrow .i.ar{width:16px;height:16px;color:var(--sub);flex:none}
+.fld{margin-bottom:13px}
+.fld label{display:block;font-size:13px;font-weight:700;color:var(--golddeep);margin-bottom:7px}
+.fld input,.fld select,.fld textarea{width:100%;border:1.5px solid var(--ln);background:#FFFBF2;border-radius:13px;padding:12px 14px;font-size:14.5px;outline:none}
+.fld textarea{min-height:74px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold)}
+.ava2{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none}
+/* ---------- 品项滚选 + 新增类入口（v5） ---------- */
+.pklist{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;max-height:118px;overflow-y:auto;padding:8px;border:1.5px dashed #E4D3AC;border-radius:13px;background:#FFFDF6}
+.pkitem{padding:8px 14px;border-radius:99px;border:1.5px solid var(--ln);background:#fff;font-size:13.5px;font-weight:600;color:var(--ink)}
+.pkitem.on{background:linear-gradient(135deg,#F09A3E,#E07F24);color:#fff;border-color:transparent;box-shadow:0 8px 16px -8px rgba(224,127,36,.8)}
+.pkhint{font-size:12px;color:var(--sub);margin:8px 0 2px}
+.addbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px;border-radius:99px;background:linear-gradient(135deg,#F09A3E,#E07F24);color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 12px 22px -10px rgba(224,127,36,.8)}
+.ordline{border:1.5px solid var(--ln);border-radius:16px;padding:12px 12px 2px;margin-bottom:12px;background:#FFFDF6}
+.sw2{width:46px;height:26px;border-radius:99px;background:#E4D8BE;position:relative;flex:none;cursor:pointer}
+.sw2 i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(90,50,10,.25)}
+.sw2.on{background:linear-gradient(135deg,#F09A3E,#E07F24)}
+.sw2.on i{left:23px}
+
+/* sheet / toast */
+.sheet{position:fixed;inset:0;z-index:90;pointer-events:none}.sheet.open{pointer-events:auto}
+.mask{position:absolute;inset:0;background:rgba(30,16,2,.45);opacity:0;transition:.3s}.open .mask{opacity:1}
+.panel{position:absolute;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;background:var(--sf);border-radius:30px 30px 0 0;padding:14px 22px calc(26px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.3,1);max-height:78dvh;overflow-y:auto}
+.open .panel{transform:none}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--ln);margin:0 auto 14px}
+.p{display:flex;align-items:center;gap:12px;padding:11px 0;font-size:14.5px;border-top:1px solid var(--ln)}
+.p:first-of-type{border-top:0}
+.p .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+.p i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;flex:none}
+.p small{margin-left:auto;font-size:12px;color:var(--sub);flex:none}
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink);color:#FFE9C4;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.3s;z-index:99;white-space:nowrap;max-width:92vw}
+.toast.s{opacity:1;transform:translate(-50%,0)}
+/* ---------- v6 动效统一（素材仓 design-style：kit/motion.js spring freq≈3Hz·ζ≈0.3 的 cubic-bezier 近似；003 tokens ease-hit；DESIGN_NOTES 落地过冲≈5%、附属晚 3–6 帧） ---------- */
+:root{--mo-spring:cubic-bezier(.22,1.24,.36,1);--mo-hit:cubic-bezier(.2,.9,.1,1);--mo-out:cubic-bezier(.22,.8,.24,1)}
+.press{transition:transform .16s var(--mo-spring)}
+.panel{transition:transform .38s var(--mo-spring)}
+.panel:has(.cs-t){max-height:88dvh}
+.mask{transition:opacity .3s var(--mo-out)}
+.toast{transition:opacity .26s var(--mo-out),transform .32s var(--mo-spring)}
+.view.on{animation:viewIn .32s var(--mo-hit)}
+@keyframes viewIn{from{opacity:0;transform:translateX(16px)}}
+.rise{animation:rise .45s both var(--mo-out)}
+.ring{transition:background .4s,color .4s,transform .25s var(--mo-spring)}
+.chk .box{transition:background .18s var(--mo-spring),border-color .18s var(--mo-spring)}
+.act{transition:background .2s var(--mo-out),color .2s var(--mo-out),transform .16s var(--mo-spring)}
+.ntab{transition:background .25s var(--mo-out),color .25s var(--mo-out)}
+/* ---------- v6 打卡主卡立体化（去卡通场景：质感纹理 + 纵深阴影 + 高光边缘，高度收紧） ---------- */
+.hero3d{padding:18px 18px 14px;border-radius:26px;background:radial-gradient(120% 90% at 85% 0%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),radial-gradient(90% 70% at 8% 110%,rgba(0,0,0,.16),rgba(0,0,0,0) 60%),var(--h);box-shadow:0 22px 38px -18px rgba(74,42,8,.55),0 4px 10px -4px rgba(74,42,8,.25),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -14px 24px rgba(60,32,4,.14)}
+.hero3d .htex{margin-top:10px;height:22px;border-radius:11px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 6px,rgba(255,255,255,0) 6px 12px),linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 55%,rgba(0,0,0,.10));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(60,32,4,.12)}
+.hero3d .ring{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px rgba(40,20,2,.45)}
+/* ---------- v6 三级详情窗（案件窗） ---------- */
+.cs-t{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.cs-sec{margin-top:14px;animation:rise .4s both var(--mo-out)}
+.cs-sec h5{margin:0 0 6px;font-size:12.5px;color:var(--sub);letter-spacing:1px}
+.cs-kv{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--ln);font-size:13.5px}
+.cs-kv span:first-child{color:var(--sub);flex:none}
+.cs-kv span:last-child{text-align:right;font-weight:600}
+.cs-op{position:relative;padding:0 0 12px 16px;border-left:2px solid var(--ln);margin-left:4px}
+.cs-op:last-child{padding-bottom:2px}
+.cs-op:before{content:'';position:absolute;left:-5px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.cs-op b{font-size:13.5px}.cs-op small{color:var(--sub);margin-left:6px}
+.cs-op p{margin:3px 0 0;font-size:13.5px;line-height:1.55}
+.cs-rec{font-size:13px;padding:6px 0;border-bottom:1px dashed var(--ln);display:flex;gap:10px}
+.cs-rec span{color:var(--sub);flex:none}
+.cs-att{display:flex;align-items:center;gap:8px;background:var(--sf2);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.cs-att .i{width:19px;height:19px;color:var(--golddeep)}
+.cs-none{font-size:13.5px;color:var(--sub);padding:2px 0}
+.cs-foot{display:flex;gap:10px;margin-top:14px}
+.cs-foot .bigbtn{flex:1;margin-top:0}
+.csrej{flex:0 0 104px;border-radius:99px;background:#FDECE9;color:var(--red);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;transition:transform .16s var(--mo-spring)}
+.csrej:active{transform:scale(.96)}
+.csradio{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1.5px solid var(--ln);border-radius:14px;margin-bottom:8px;font-size:14px;cursor:pointer;background:var(--sf)}
+.csradio:has(input:checked){border-color:var(--gold);background:#FFF6E8}
+.csradio input{accent-color:var(--golddeep);width:17px;height:17px;flex:none}
+.st.rej{background:#FDECE9;color:var(--red)}
+.tag.rej{background:#FDECE9;color:var(--red)}
+.p.njump{cursor:pointer}
+
+@media (min-width:700px){ .stage{box-shadow:0 0 0 1px var(--ln),0 30px 60px -40px rgba(90,50,10,.4);background:rgba(255,253,248,.25)} }
+</style>
+</head>
+<body>
+
+<!-- 图标库：Lucide (lucide-static 0.469.0, ISC) 官方 SVG 路径内嵌，统一 24 网格 / 2px 描边 / 圆角线帽；wx 为微信品牌标自绘 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bell" viewBox="0 0 24 24"><svg
+  class="lucide lucide-bell"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><svg
+  class="lucide lucide-scan-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 12h10" /></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><svg
+  class="lucide lucide-chart-column"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M18 17V9" />
+  <path d="M13 17V5" />
+  <path d="M8 17v-3" /></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><svg
+  class="lucide lucide-triangle-alert"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><svg
+  class="lucide lucide-triangle-alert"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><svg
+  class="lucide lucide-clock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" /></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><svg
+  class="lucide lucide-layout-grid"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+<symbol id="home" viewBox="0 0 24 24"><svg
+  class="lucide lucide-house"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="task" viewBox="0 0 24 24"><svg
+  class="lucide lucide-clipboard-list"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" /></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><svg
+  class="lucide lucide-chart-pie"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" />
+  <path d="M21.21 15.89A10 10 0 1 1 8 2.83" /></symbol>
+<symbol id="user" viewBox="0 0 24 24"><svg
+  class="lucide lucide-user-round"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+<symbol id="store" viewBox="0 0 24 24"><svg
+  class="lucide lucide-store"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+  <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+  <path d="M2 7h20" />
+  <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></symbol>
+<symbol id="box" viewBox="0 0 24 24"><svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" /></symbol>
+<symbol id="users" viewBox="0 0 24 24"><svg
+  class="lucide lucide-users-round"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><svg
+  class="lucide lucide-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><svg
+  class="lucide lucide-chevron-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="arrR" viewBox="0 0 24 24"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="arrF" viewBox="0 0 24 24"><svg
+  class="lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><svg
+  class="lucide lucide-flame"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><svg
+  class="lucide lucide-settings"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+  <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="bill" viewBox="0 0 24 24"><svg
+  class="lucide lucide-wallet"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+<symbol id="book" viewBox="0 0 24 24"><svg
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 7v14" />
+  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3-3 3 3 0 0 0-3 3z" /></symbol>
+<symbol id="key" viewBox="0 0 24 24"><svg
+  class="lucide lucide-key-round"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="userplus" viewBox="0 0 24 24"><svg
+  class="lucide lucide-user-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <line x1="19" x2="19" y1="8" y2="14" />
+  <line x1="22" x2="16" y1="11" y2="11" /></symbol>
+<symbol id="usercheck" viewBox="0 0 24 24"><svg
+  class="lucide lucide-user-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <polyline points="16 11 18 13 22 9" /></symbol>
+<symbol id="userminus" viewBox="0 0 24 24"><svg
+  class="lucide lucide-user-minus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <line x1="22" x2="16" y1="11" y2="11" /></symbol>
+<symbol id="clockalert" viewBox="0 0 24 24"><svg
+  class="lucide lucide-clock-alert"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 6v6l4 2" />
+  <path d="M16 21.16a10 10 0 1 1 5-13.516" />
+  <path d="M20 11.5v6" />
+  <path d="M20 21.5h.01" /></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><svg
+  class="lucide lucide-calendar-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="m9 16 2 2 4-4" /></symbol>
+<symbol id="leave" viewBox="0 0 24 24"><svg
+  class="lucide lucide-file-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="m9 15 2 2 4-4" /></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><svg
+  class="lucide lucide-folder"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><svg
+  class="lucide lucide-shopping-cart"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="21" r="1" />
+  <circle cx="19" cy="21" r="1" />
+  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></symbol>
+<symbol id="board" viewBox="0 0 24 24"><svg
+  class="lucide lucide-layout-dashboard"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
+<symbol id="receipt" viewBox="0 0 24 24"><svg
+  class="lucide lucide-receipt-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+  <path d="M14 8H8" />
+  <path d="M16 12H8" />
+  <path d="M13 16H8" /></symbol>
+<symbol id="fix" viewBox="0 0 24 24"><svg
+  class="lucide lucide-wrench"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol>
+<symbol id="file" viewBox="0 0 24 24"><svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><svg
+  class="lucide lucide-truck"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+  <path d="M15 18H9" />
+  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+  <circle cx="17" cy="18" r="2" />
+  <circle cx="7" cy="18" r="2" /></symbol>
+<symbol id="clipcheck" viewBox="0 0 24 24"><svg
+  class="lucide lucide-clipboard-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="search" viewBox="0 0 24 24"><svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></symbol>
+<symbol id="list" viewBox="0 0 24 24"><svg
+  class="lucide lucide-list"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12h.01" />
+  <path d="M3 18h.01" />
+  <path d="M3 6h.01" />
+  <path d="M8 12h13" />
+  <path d="M8 18h13" />
+  <path d="M8 6h13" /></symbol>
+<symbol id="cut" viewBox="0 0 24 24"><svg
+  class="lucide lucide-slice"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 16.586V19a1 1 0 0 1-1 1H2L18.37 3.63a1 1 0 1 1 3 3l-9.663 9.663a1 1 0 0 1-1.414 0L8 14" /></symbol>
+<symbol id="scale" viewBox="0 0 24 24"><svg
+  class="lucide lucide-scale"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+  <path d="M7 21h10" />
+  <path d="M12 3v18" />
+  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></symbol>
+<symbol id="pct" viewBox="0 0 24 24"><svg
+  class="lucide lucide-percent"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="19" x2="5" y1="5" y2="19" />
+  <circle cx="6.5" cy="6.5" r="2.5" />
+  <circle cx="17.5" cy="17.5" r="2.5" /></symbol>
+<symbol id="loss" viewBox="0 0 24 24"><svg
+  class="lucide lucide-trash-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 6h18" />
+  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+  <line x1="10" x2="10" y1="11" y2="17" />
+  <line x1="14" x2="14" y1="11" y2="17" /></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><svg
+  class="lucide lucide-shield-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><svg
+  class="lucide lucide-eye"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><svg
+  class="lucide lucide-arrow-right-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16 3 4 4-4 4" />
+  <path d="M20 7H4" />
+  <path d="m8 21-4-4 4-4" />
+  <path d="M4 17h16" /></symbol>
+<symbol id="msg" viewBox="0 0 24 24"><svg
+  class="lucide lucide-message-square"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><svg
+  class="lucide lucide-camera"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+  <circle cx="12" cy="13" r="3" /></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><svg
+  class="lucide lucide-lock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><svg
+  class="lucide lucide-circle-check-big"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+  <path d="m9 11 3 3L22 4" /></symbol>
+<symbol id="out" viewBox="0 0 24 24"><svg
+  class="lucide lucide-log-out"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+  <polyline points="16 17 21 12 16 7" />
+  <line x1="21" x2="9" y1="12" y2="12" /></symbol>
+<symbol id="wx" viewBox="0 0 24 24"><path d="M9.2 4.5A5.4 5.4 0 0 0 3.8 9.7c0 1 .3 1.9.8 2.7L4 15l2.9-1.4c.7.3 1.5.5 2.3.5a5.4 5.4 0 0 0 5.4-4.8A5.4 5.4 0 0 0 9.2 4.5z"/><path d="M14.8 10.2a5 5 0 0 1 5.4 4.6 4.9 4.9 0 0 1-5 4.7c-.6 0-1.2-.1-1.7-.3l-2.2 1 .5-1.9a4.6 4.6 0 0 1-.7-2.4"/></symbol>
+</defs></svg>
+
+<!-- ================= 登录页 ================= -->
+<div id="loginView">
+  <div class="login">
+    <div class="lbrand rise">
+      <span class="logo"><svg class="i" style="width:30px;height:30px"><use href="#flame"/></svg></span>
+      <div><b>荣小助手</b><small>三店经营 · 移动工作台</small></div>
+    </div>
+    <div class="lscene rise" style="animation-delay:.05s" id="loginScene"></div>
+    <div class="lcard rise" style="animation-delay:.1s">
+      <div class="lfld"><label>账号</label><input id="lgUser" type="text" placeholder="请输入员工账号" autocomplete="username"></div>
+      <div class="lfld"><label>密码</label><input id="lgPass" type="password" placeholder="请输入密码" autocomplete="current-password"></div>
+      <button class="lbtn press" id="lgBtn">登 录</button>
+      <button class="wxbtn press" id="wxBtn"><svg class="i"><use href="#wx"/></svg>微信一键登录</button>
+      <div class="lroles"><span>演示 · 切换身份进入</span><div class="rrow" id="lgRoles"></div></div>
+      <p class="note" style="margin-top:12px">原型演示：任意账号、密码均可登录；微信登录与账号登录都会进入上方选中的身份端。</p>
+    </div>
+    <div class="lfoot">荣小助手 · 江湖饭局（花柯 / 车立方）＋ 小满餐厅<br>原型 v4 · 全部为演示数据</div>
+  </div>
+</div>
+
+<!-- ================= 应用外壳（登录后） ================= -->
+<div id="appShell" style="display:none">
+<div class="switchbar"><div class="in">
+  <span class="brand">七端原型</span>
+  <div class="row" id="swrow">
+    <button class="sw on" data-role="super">超级</button>
+    <button class="sw" data-role="hr">HR</button>
+    <button class="sw" data-role="manager">店长</button>
+    <button class="sw" data-role="kitchen">厨师长</button>
+    <button class="sw" data-role="prep">切配</button>
+    <button class="sw" data-role="leader">领班</button>
+    <button class="sw" data-role="waiter">服务员</button>
+    <button class="sw out" id="swOut">退出</button>
+  </div>
+</div></div>
+<div class="stage">
+
+<!-- ================= 超级端 ================= -->
+<div id="role-super">
+<!-- ======== 视图：首页 ======== -->
+<section class="view on" id="v-home"><div class="app">
+  <header class="brand rise">
+    <div class="l">
+      <span class="logo"><svg class="i" style="width:26px;height:26px"><use href="#flame"/></svg></span>
+      <div><b>荣小助手</b><small>三店经营 · 超级端</small></div>
+    </div>
+    <div class="r">
+      <button class="icobtn press" id="btnBell" aria-label="通知"><svg class="i"><use href="#bell"/></svg><em id="bellBadge">3</em></button>
+      <button class="icobtn press" id="btnScan" aria-label="扫码"><svg class="i"><use href="#scan"/></svg></button>
+    </div>
+  </header>
+
+  <div class="hello rise" style="animation-delay:.03s">
+    <h1>早上好，Tom！</h1>
+    <p>今天是 11月27日 周四，三店经营状况一切良好</p>
+  </div>
+
+  <!-- 营业额大卡 -->
+  <section class="rev press rise" id="revCard" style="animation-delay:.06s">
+    <div class="lab"><svg class="i"><use href="#bars"/></svg>今日营业额</div>
+    <div class="amt"><span class="yen">¥</span>48,620</div>
+    <div class="delta">较昨日 <b>+12.5% ↗</b></div>
+    <svg class="spark" width="118" height="44" viewBox="0 0 118 44" aria-hidden="true">
+      <defs><linearGradient id="spk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4C87E" stop-opacity=".45"/><stop offset="1" stop-color="#F4C87E" stop-opacity="0"/></linearGradient></defs>
+      <path d="M2 38 L22 33 L40 35 L58 26 L76 28 L94 16 L114 8 L114 44 L2 44 Z" fill="url(#spk)"/>
+      <path d="M2 38 L22 33 L40 35 L58 26 L76 28 L94 16 L114 8" fill="none" stroke="#F4C87E" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="114" cy="8" r="3.4" fill="#FFD98A"/>
+    </svg>
+    <div class="goal" aria-label="目标达成 112%">
+      <svg width="104" height="104" viewBox="0 0 104 104">
+        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7CD82"/><stop offset="1" stop-color="#E07F24"/></linearGradient></defs>
+        <circle cx="52" cy="52" r="45" fill="none" stroke="rgba(255,240,210,.16)" stroke-width="10"/>
+        <circle cx="52" cy="52" r="45" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="14"/>
+      </svg>
+      <div class="gv"><b>112%</b><span>目标达成</span></div>
+    </div>
+    <div class="div"></div>
+    <div class="stores">
+      <button class="store press" data-store="huake"><small>花柯店</small><b>¥18,240</b><span>+15.6% ↗</span></button>
+      <button class="store press" data-store="chelifang"><small>车立方店</small><b>¥16,840</b><span>+8.2% ↗</span></button>
+      <button class="store press" data-store="xiaoman"><small>小满 · 汇泰</small><b>¥13,540</b><span>+11.8% ↗</span></button>
+    </div>
+  </section>
+
+  <!-- 风险预警 -->
+  <section class="risk press rise" id="riskCard" style="animation-delay:.1s">
+    <span class="wic"><svg class="i"><use href="#warn"/></svg></span>
+    <div><b id="riskTitle">1 项风险预警</b><p id="riskDesc">花柯店 食材库存低于安全线，请及时补货</p></div>
+    <button class="more" id="riskMore">查看详情 ›</button>
+  </section>
+
+  <!-- 待办事项 -->
+  <section class="card rise" style="animation-delay:.14s">
+    <h3><svg class="i"><use href="#clock"/></svg>待办事项
+      <button class="all" id="allTodos">全部待办 <svg class="i"><use href="#arrR"/></svg></button></h3>
+    <div class="todo" data-todo="stock">
+      <span class="tag urgent">紧急</span><span class="tx">花柯店 食材库存预警</span><span class="tm">09:30</span>
+      <button class="act hot" data-act="stock">处理</button>
+    </div>
+    <div class="todo" data-todo="hire">
+      <span class="tag appr">审批</span><span class="tx">员工入职申请（张三）</span><span class="tm">10:00</span>
+      <button class="act" data-act="hire">审批</button>
+    </div>
+    <div class="todo" data-todo="patrol">
+      <span class="tag task">任务</span><span class="tx">今日巡店检查</span><span class="tm">10:30</span>
+      <button class="act" data-act="patrol">查看</button>
+    </div>
+  </section>
+
+  <!-- 常用功能 -->
+  <section class="card rise" style="animation-delay:.18s">
+    <h3><svg class="i"><use href="#grid"/></svg>常用功能
+      <button class="all" id="allFuncs">全部功能 <svg class="i"><use href="#arrR"/></svg></button></h3>
+    <div class="funcs" id="funcGrid" style="grid-template-columns:repeat(4,1fr)"></div>
+  </section>
+
+  <!-- AI 经营助手 -->
+  <section class="aicard rise" style="animation-delay:.22s">
+    <svg class="bot" viewBox="0 0 100 112" aria-hidden="true">
+      <ellipse cx="50" cy="106" rx="30" ry="4.5" fill="rgba(160,90,10,.18)"/>
+      <path d="M28 96 q-4-22 6-30 l32 0 q10 8 6 30 q-22 7-44 0z" fill="#FFFDF6"/>
+      <path d="M34 68 l16 10 16-10-3 9-13 7-13-7z" fill="#F09A3E"/>
+      <circle cx="50" cy="88" r="3" fill="#E07F24"/>
+      <rect x="14" y="60" width="9" height="20" rx="4.5" fill="#F6B25C"/>
+      <rect x="77" y="60" width="9" height="20" rx="4.5" fill="#F6B25C"/>
+      <rect x="18" y="26" width="64" height="46" rx="21" fill="#FFFDF6"/>
+      <rect x="26" y="33" width="48" height="33" rx="15" fill="#2B1C10"/>
+      <circle cx="41" cy="48" r="4.6" fill="#FFC65C"/><circle cx="59" cy="48" r="4.6" fill="#FFC65C"/>
+      <path d="M44 59 q6 4 12 0" stroke="#FFC65C" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M30 28 q-8-14 5-16 q2-8 11-6 q4-5 10-1 q9-2 11 6 q12 3 4 17 q-20-7-41 0z" fill="#FFFDF6" stroke="#EFE0C2" stroke-width="1.5"/>
+      <rect x="46" y="2" width="8" height="7" rx="3.5" fill="#F09A3E"/>
+      <rect x="66" y="82" width="24" height="16" rx="3" transform="rotate(-14 78 90)" fill="#3A2A18"/>
+      <rect x="69" y="85" width="18" height="3.4" rx="1.7" transform="rotate(-14 78 90)" fill="#F4C87E"/>
+    </svg>
+    <div class="tx">
+      <b>AI 经营助手 <span class="tag2">智能分析</span></b>
+      <p>发现 3 个经营优化建议，预计可提升营收 8%</p>
+      <button class="aigo press" id="aiGo">查看建议 ›</button>
+    </div>
+  </section>
+</div></section>
+
+<!-- ======== 视图：经营明细 ======== -->
+<section class="view" id="v-detail">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>经营明细</b><small>今日 · 三店合计（演示数据）</small></div></div>
+  <div class="subbody">
+    <div class="kv"><h4>今日营业额 ¥48,620 <span class="up">较昨日 +12.5%</span></h4>
+      <div class="bars" id="hourBars"></div>
+      <p class="note">分时营业额（元）：午市 11–13 点与晚市 18–20 点为双高峰，晚市占比 46%。</p>
+    </div>
+    <div class="kv"><h4>三店对比</h4>
+      <table class="tb">
+        <tr><th>门店</th><th class="r">营业额</th><th class="r">较昨日</th><th class="r">毛利率</th></tr>
+        <tr><td>花柯店</td><td class="r">¥18,240</td><td class="r up">+15.6%</td><td class="r">61.2%</td></tr>
+        <tr><td>车立方店</td><td class="r">¥16,840</td><td class="r up">+8.2%</td><td class="r">59.8%</td></tr>
+        <tr><td>小满 · 汇泰</td><td class="r">¥13,540</td><td class="r up">+11.8%</td><td class="r">60.5%</td></tr>
+      </table>
+    </div>
+    <div class="kv"><h4>收款结构</h4>
+      <table class="tb">
+        <tr><td>美团 / 平台团购</td><td class="r">¥19,930（41%）</td></tr>
+        <tr><td>微信支付</td><td class="r">¥16,530（34%）</td></tr>
+        <tr><td>支付宝</td><td class="r">¥7,290（15%）</td></tr>
+        <tr><td>现金及其他</td><td class="r">¥4,870（10%）</td></tr>
+      </table>
+      <p class="note">净毛利估算 ¥9,240 · 毛利率 19.0%（扣食材与人工后，演示口径）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 视图：单店分析 ======== -->
+<section class="view" id="v-store">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b id="stName">单店分析</b><small id="stSub">今日经营（演示数据）</small></div></div>
+  <div class="subbody">
+    <div class="kv"><h4 id="stAmt">¥0</h4>
+      <div class="bars" id="stBars"></div>
+      <p class="note" id="stNote"></p>
+    </div>
+    <div class="kv"><h4>关键指标</h4>
+      <table class="tb" id="stTable"></table>
+    </div>
+    <div class="kv"><h4>热销菜品 TOP3</h4>
+      <table class="tb" id="stDishes"></table>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 视图：门店管理 ======== -->
+<section class="view" id="v-stores">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>门店管理</b><small>三店 ＋ 中央厨房（演示数据）</small></div></div>
+  <div class="subbody">
+    <div class="kv"><h4>经营单位</h4><div id="storeList">
+      <button class="lrow press" data-store="huake"><span class="tx"><b>花柯店</b><small>江湖饭局 · 今日 ¥18,240 · 在岗 11 人</small></span><span class="st ok">营业中</span><svg class="i ar"><use href="#arrR"/></svg></button>
+      <button class="lrow press" data-store="chelifang"><span class="tx"><b>车立方店</b><small>江湖饭局 · 今日 ¥16,840 · 在岗 12 人</small></span><span class="st ok">营业中</span><svg class="i ar"><use href="#arrR"/></svg></button>
+      <button class="lrow press" data-store="xiaoman"><span class="tx"><b>小满 · 汇泰新天地</b><small>小满餐厅 · 今日 ¥13,540 · 在岗 8 人</small></span><span class="st ok">营业中</span><svg class="i ar"><use href="#arrR"/></svg></button>
+      <button class="lrow press" data-store="kitchen"><span class="tx"><b>中央厨房</b><small>独立核算 · 今日出货 15 单 · 在岗 9 人</small></span><span class="st info">生产中</span><svg class="i ar"><use href="#arrR"/></svg></button>
+    </div></div>
+  </div>
+</section>
+
+<!-- ======== 视图：库存管理 ======== -->
+<section class="view" id="v-inv">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>库存管理</b><small>中央厨房 ＋ 三店（演示数据）</small></div></div>
+  <div class="subbody">
+    <div style="display:flex;gap:9px;margin-top:12px"><button class="addbtn press" id="invAddCat" style="flex:1;margin:0">＋ 添加品类</button><button class="addbtn press" id="invAddItem" style="flex:1;margin:0">＋ 添加品项</button></div>
+    <div class="stats">
+      <div class="stc"><small>库存品项</small><b>128</b></div>
+      <div class="stc"><small>低库存预警</small><b class="red">3</b></div>
+      <div class="stc"><small>今日出入库</small><b>26</b></div>
+    </div>
+    <div class="kv"><h4>预警品项</h4>
+      <button class="lrow press" id="invRisk"><span class="tx"><b>冻品毛肚 · 花柯店</b><small>仅够 1.2 天 · 安全线 3 天</small></span><span class="st warn">预警</span><svg class="i ar"><use href="#arrR"/></svg></button>
+      <div class="lrow"><span class="tx"><b>鲜虾滑 · 花柯店</b><small>仅够 1.5 天 · 安全线 3 天</small></span><span class="st warn">预警</span></div>
+      <div class="lrow"><span class="tx"><b>时令鲜蔬 · 小满店</b><small>仅够 1.8 天 · 安全线 2 天</small></span><span class="st warn">预警</span></div>
+    </div>
+    <div class="kv"><h4>品项清单（节选）</h4><div id="invItems">
+      <div class="lrow"><span class="tx"><b>精品毛肚</b><small>冻品 · 中央厨房统配</small></span><span class="st info">冻品</span></div>
+      <div class="lrow"><span class="tx"><b>时令鲜蔬</b><small>鲜货 · 每日配送</small></span><span class="st info">鲜货</span></div>
+      <div class="lrow"><span class="tx"><b>火锅底料</b><small>调料 · 中央厨房自制</small></span><span class="st info">调料</span></div>
+    </div></div>
+    <div class="kv"><h4>库存概况（可售天数）</h4>
+      <table class="tb" id="invTable">
+        <tr><th>单位</th><th class="r">冻品</th><th class="r">鲜货</th><th class="r">干货</th></tr>
+        <tr><td>花柯店</td><td class="r">1.2 天</td><td class="r">1.8 天</td><td class="r">9 天</td></tr>
+        <tr><td>车立方店</td><td class="r">6.5 天</td><td class="r">2.6 天</td><td class="r">12 天</td></tr>
+        <tr><td>小满店</td><td class="r">3.4 天</td><td class="r">1.8 天</td><td class="r">7 天</td></tr>
+        <tr><td>中央厨房</td><td class="r">8.2 天</td><td class="r">3.1 天</td><td class="r">20 天</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 视图：员工管理 ======== -->
+<section class="view" id="v-staff">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>员工管理</b><small>花名册摘要（演示数据）</small></div></div>
+  <div class="subbody">
+    <button class="addbtn press" id="staffAdd" style="margin-top:12px">＋ 新增员工</button>
+    <div class="stats">
+      <div class="stc"><small>在职</small><b>31</b></div>
+      <div class="stc"><small>今日出勤</small><b>29</b></div>
+      <div class="stc"><small>待入职</small><b>3</b></div>
+    </div>
+    <div class="kv"><h4>各单位人数</h4>
+      <table class="tb">
+        <tr><td>花柯店</td><td class="r">11 人</td></tr>
+        <tr><td>车立方店</td><td class="r">12 人</td></tr>
+        <tr><td>小满 · 汇泰</td><td class="r">8 人</td></tr>
+        <tr><td>中央厨房</td><td class="r">9 人</td></tr>
+      </table>
+      <p class="note">含试岗与考察期；人事明细在 HR 端办理。</p>
+    </div>
+    <div class="kv" id="staffDynKv"><h4>近期人事动态</h4>
+      <div class="lrow"><span class="tx"><b>张三 · 入职申请待审批</b><small>车立方店服务员 · HR 已初审</small></span><span class="st info">待审批</span></div>
+      <div class="lrow"><span class="tx"><b>禾 · 考察期周五到期</b><small>待转正确认</small></span><span class="st warn">待处理</span></div>
+      <div class="lrow"><span class="tx"><b>本月已入职 5 人</b><small>离职 2 人 · 净增 +3</small></span><span class="st ok">正常</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 视图：人事总览（超级端直接办 HR 的活 · v4 反馈 4） ======== -->
+<section class="view" id="v-hr">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>人事总览</b><small>超级端 · 直接办理 HR 工作（演示数据）</small></div></div>
+  <div class="subbody">
+    <div class="stats">
+      <div class="stc"><small>待入职</small><b>3</b></div>
+      <div class="stc"><small>待转正</small><b>2</b></div>
+      <div class="stc"><small>考勤异常</small><b class="red">6</b></div>
+    </div>
+    <div class="kv"><h4>待入职</h4>
+      <div class="lrow"><span class="tx"><b>王 · 车立方服务员</b><small>试岗 · 资料已齐 · HR 已初审</small></span><span class="st warn">待发码</span><button class="act hot" data-hract="已给王生成入职码">发码</button></div>
+      <div class="lrow"><span class="tx"><b>刘 · 花柯后厨</b><small>试岗 · 资料已齐 · HR 已初审</small></span><span class="st warn">待发码</span><button class="act hot" data-hract="已给刘生成入职码">发码</button></div>
+      <div class="lrow"><span class="tx"><b>赵 · 小满服务员</b><small>试岗 · 健康证待补</small></span><span class="st warn">待发码</span><button class="act hot" data-hract="已给赵生成入职码">发码</button></div>
+    </div>
+    <div class="kv"><h4>待转正</h4>
+      <div class="lrow"><span class="tx"><b>禾 · 考察期周五到期</b><small>车立方服务员 · 带训评价：优</small></span><span class="st info">待终审</span><button class="act hot" data-hract="已终审通过：禾转正生效">转正终审</button></div>
+      <div class="lrow"><span class="tx"><b>罗 · 考察期第 2 周</b><small>花柯店服务员 · 还差技能考核</small></span><span class="st info">考察中</span><button class="act" data-hrdet="luo">详情</button></div>
+    </div>
+    <div class="kv"><h4>离职流转</h4>
+      <div class="lrow"><span class="tx"><b>陈 · 已批准离职</b><small>小满餐厅 · 离职日 11-30 · 到期自动流转</small></span><span class="st info">流转中</span><button class="act" data-hrdet="chen">详情</button></div>
+      <div class="lrow"><span class="tx"><b>吴 · 离职申请待店长确认</b><small>花柯店 · 申请中</small></span><span class="st warn">待确认</span><button class="act" data-hract="已催办花柯店店长确认">催办</button></div>
+    </div>
+    <div class="kv"><h4>考勤异常</h4>
+      <div class="lrow"><span class="tx"><b>何师傅 · 迟到 12 分钟</b><small>中央厨房切配 · 早班 06:00</small></span><span class="st warn">迟到</span><button class="act" data-hract="已登记何师傅迟到说明">处理</button></div>
+      <div class="lrow"><span class="tx"><b>麦 · 未打卡</b><small>中央厨房冷菜 · 早班</small></span><span class="st warn">未打卡</span><button class="act" data-hract="已通知麦补卡说明">处理</button></div>
+      <div class="lrow"><span class="tx"><b>周 · 缺卡 1 次</b><small>车立方保洁 · 晚班</small></span><span class="st warn">缺卡</span><button class="act" data-hract="已登记周的缺卡处理">处理</button></div>
+    </div>
+    <p class="note" style="margin-top:12px">超级端与 HR 端同一套人事数据（演示）：这里的处理会同步计入 HR 端待办与月度考勤汇总；考察终审由超级管理员（principal）确认后生效。</p>
+  </div>
+</section>
+
+<!-- ======== 视图：全部功能 ======== -->
+<section class="view" id="v-allfunc">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>全部功能</b><small>超级端 · 全部入口</small></div></div>
+  <div class="subbody">
+    <div class="kv"><h4>经营与管理</h4><div class="funcs" id="funcGrid2" style="grid-template-columns:repeat(4,1fr)"></div></div>
+    <div class="kv">
+      <button class="mrow press" data-go="v-risk"><svg class="i"><use href="#warn"/></svg>风险预警<small>1 项待处理</small><svg class="i ar"><use href="#arrR"/></svg></button>
+      <button class="mrow press" data-go="v-ai"><svg class="i"><use href="#flame"/></svg>AI 经营分析<small>3 条建议</small><svg class="i ar"><use href="#arrR"/></svg></button>
+      <button class="mrow press" data-go="v-patrol"><svg class="i"><use href="#task"/></svg>巡店检查<small>今日待完成</small><svg class="i ar"><use href="#arrR"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 视图：报表中心 ======== -->
+<section class="view" id="v-reports">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>报表中心</b><small>日报 / 周报 / 月报（演示数据）</small></div></div>
+  <div class="subbody">
+    <div class="stats">
+      <div class="stc"><small>今日日报</small><b>已生成</b></div>
+      <div class="stc"><small>本周周报</small><b>周一出</b></div>
+      <div class="stc"><small>11 月月报</small><b>已归档</b></div>
+    </div>
+    <div class="kv"><h4>报表清单</h4>
+      <div class="lrow"><span class="tx"><b>三店日报 · 11-27</b><small>营业额 / 毛利 / 异常 · 每日 07:30 推送</small></span><span class="st ok">已生成</span></div>
+      <div class="lrow"><span class="tx"><b>中央厨房周结算</b><small>出货与领用对账 · 每周一</small></span><span class="st info">待生成</span></div>
+      <div class="lrow"><span class="tx"><b>11 月经营月报</b><small>三店利润与股东分账摘要</small></span><span class="st ok">已归档</span></div>
+      <div class="lrow"><span class="tx"><b>考勤月汇总</b><small>与工资核算同源 · HR 复核后生效</small></span><span class="st info">复核中</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">店面报表不含老板层数据；月末汇总只是付款环节，不是审批（演示口径）。</p>
+  </div>
+</section>
+
+<!-- ======== 视图：系统设置 ======== -->
+<section class="view" id="v-settings">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>系统设置</b><small>超级端 · 演示</small></div></div>
+  <div class="subbody">
+    <div class="kv"><h4>推送与提醒</h4>
+      <div class="lrow"><span class="tx"><b>风险预警推送</b><small>库存 / 排班 / 差评异常实时提醒</small></span><span class="sw2 on" data-set><i></i></span></div>
+      <div class="lrow"><span class="tx"><b>日报自动推送</b><small>每日 07:30 三店日报卡</small></span><span class="sw2 on" data-set><i></i></span></div>
+      <div class="lrow"><span class="tx"><b>审批超时提醒</b><small>待办超过 4 小时未处理时提醒</small></span><span class="sw2" data-set><i></i></span></div>
+    </div>
+    <div class="kv"><h4>门店与账号</h4>
+      <div class="lrow"><span class="tx"><b>经营单位</b><small>三店 ＋ 中央厨房 · 独立核算</small></span><span class="st info">4 个</span></div>
+      <div class="lrow"><span class="tx"><b>超级管理员</b><small>Tom 与老板 · 互审制</small></span><span class="st info">2 人</span></div>
+      <div class="lrow"><span class="tx"><b>数据口径</b><small>演示数据 · 未接真实接口</small></span><span class="st warn">演示</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">开关为演示交互；真实设置将在接入后端后生效。</p>
+  </div>
+</section>
+
+<!-- ======== 视图：风险详情 ======== -->
+<section class="view" id="v-risk">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>风险预警详情</b><small>系统自动监测（演示数据）</small></div></div>
+  <div class="subbody">
+    <div class="anom" id="riskDetailCard">
+      <b><span class="lv">高</span>花柯店 · 食材库存低于安全线</b>
+      <p><b>异常：</b>冻品（毛肚、虾滑）库存仅够 1.2 天，低于安全线 3 天；鲜货（时蔬）够 1.8 天。</p>
+      <p><b>影响：</b>若今晚不补货，明日午市可能断货，预计影响营业额约 ¥2,300。</p>
+      <p><b>建议：</b>立即向中央厨房下加急单，或从车立方店调拨冻品 2 箱（车立方冻品库存 6.5 天）。</p>
+      <div class="row">
+        <button class="gen press" id="riskHandle">生成补货任务</button>
+        <button class="ign press" id="riskIgnore">暂不处理</button>
+      </div>
+    </div>
+    <div class="kv"><h4>近 7 天预警记录</h4>
+      <table class="tb">
+        <tr><td>11-25</td><td>车立方店 · 酒水库存偏低</td><td class="r"><span class="up" style="color:var(--ok)">已处理</span></td></tr>
+        <tr><td>11-23</td><td>小满店 · 排班缺口 1 人</td><td class="r"><span class="up" style="color:var(--ok)">已处理</span></td></tr>
+        <tr><td>11-21</td><td>花柯店 · 差评 2 条待回复</td><td class="r"><span class="up" style="color:var(--ok)">已处理</span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 视图：全部待办 ======== -->
+<section class="view" id="v-todos">
+  <div class="subhead"><button class="bk press" data-back id="todosBack"><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>全部待办</b><small id="todoCount">3 项待处理（演示数据）</small></div></div>
+  <div class="subbody">
+    <div class="card" style="margin-top:2px" id="todoList">
+      <div class="todo" data-todo="stock">
+        <span class="tag urgent">紧急</span><span class="tx">花柯店 食材库存预警</span><span class="tm">09:30</span>
+        <button class="act hot" data-act="stock">处理</button>
+      </div>
+      <div class="todo" data-todo="hire">
+        <span class="tag appr">审批</span><span class="tx">员工入职申请（张三）</span><span class="tm">10:00</span>
+        <button class="act" data-act="hire">审批</button>
+      </div>
+      <div class="todo" data-todo="patrol">
+        <span class="tag task">任务</span><span class="tx">今日巡店检查</span><span class="tm">10:30</span>
+        <button class="act" data-act="patrol">查看</button>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px">处理结果会实时同步到首页待办与底部「任务」角标。</p>
+  </div>
+</section>
+
+<!-- ======== 视图：巡店检查 ======== -->
+<section class="view" id="v-patrol">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>今日巡店检查</b><small>花柯店 · 午市前巡检（演示）</small></div></div>
+  <div class="subbody">
+    <div class="kv"><h4>巡检清单 <span class="note" id="patrolCnt">已完成 0 / 5</span></h4>
+      <div id="patrolList">
+        <button class="chk"><span class="box"><svg class="i"><use href="#chk"/></svg></span>门头与灯箱正常<small>外观</small></button>
+        <button class="chk"><span class="box"><svg class="i"><use href="#chk"/></svg></span>大厅桌椅、地面清洁<small>环境</small></button>
+        <button class="chk"><span class="box"><svg class="i"><use href="#chk"/></svg></span>后厨食材效期抽查<small>食安</small></button>
+        <button class="chk"><span class="box"><svg class="i"><use href="#chk"/></svg></span>员工仪容与工牌<small>人事</small></button>
+        <button class="chk"><span class="box"><svg class="i"><use href="#chk"/></svg></span>收银与备用金核对<small>财务</small></button>
+      </div>
+      <button class="bigbtn press" id="patrolDone" disabled>完成巡店</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 视图：AI 分析详情 ======== -->
+<section class="view" id="v-ai">
+  <div class="subhead"><button class="bk press" data-back><svg class="i"><use href="#arr"/></svg></button>
+    <div><b>AI 经营分析</b><small>基于近 14 天经营数据（模拟分析）</small></div></div>
+  <div class="subbody">
+    <div class="anom">
+      <b><span class="lv">异常</span>花柯店冻品库存周转异常</b>
+      <p><b>原因分析：</b>上周末出货量比预测高 18%，冻品补货周期仍按平日节奏，导致库存仅够 1.2 天。</p>
+      <p><b>优化建议：</b>周末前将冻品安全线临时上调 40%，并从车立方店调拨 2 箱应急，预计避免断货损失约 ¥2,300。</p>
+      <div class="row"><button class="gen press" data-gen="花柯店冻品补货与调拨">生成任务</button>
+      <button class="ign press" data-ign>忽略</button></div>
+    </div>
+    <div class="anom">
+      <b><span class="lv" style="background:#FBEED3;color:#A96F14">关注</span>车立方店午市翻台率下降 6%</b>
+      <p><b>原因分析：</b>午市 12:00–13:00 出餐时长增加约 4 分钟，与切配岗午市缺 1 人相关。</p>
+      <p><b>优化建议：</b>午市高峰从备餐岗临时调 1 人支援切配，预计翻台率可回升 4–5 个百分点。</p>
+      <div class="row"><button class="gen press" data-gen="车立方午市切配支援排班">生成任务</button>
+      <button class="ign press" data-ign>忽略</button></div>
+    </div>
+    <div class="anom">
+      <b><span class="lv" style="background:#FBEED3;color:#A96F14">关注</span>小满店招牌菜毛利下滑 2.1 个百分点</b>
+      <p><b>原因分析：</b>主料（牛肉）采购价近两周上涨 7%，出品份量未同步调整。</p>
+      <p><b>优化建议：</b>将该菜份量标准化下调 5% 或售价上调 ¥2，二选一预计可挽回毛利约 ¥1,800/月。</p>
+      <div class="row"><button class="gen press" data-gen="小满店招牌菜成本复核">生成任务</button>
+      <button class="ign press" data-ign>忽略</button></div>
+    </div>
+
+    <div class="kv"><h4>继续提问</h4>
+      <div class="chat" id="chatBox">
+        <div class="msg ai">我是 AI 经营助手（模拟）。你可以问我：库存、排班、毛利、营收方面的问题，我会基于演示数据给出建议。</div>
+      </div>
+      <div class="chatbar">
+        <input id="chatIn" type="text" placeholder="输入问题，如：哪家店毛利最低？">
+        <button class="press" id="chatSend">发送</button>
+      </div>
+      <p class="note" style="margin-top:8px">当前为模拟回复；接入真实 AI 时替换 askAI() 的实现即可（见代码 TODO）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 视图：我的 ======== -->
+<section class="view" id="v-me">
+  <div class="subhead"><div><b>我的</b><small>超级管理员</small></div></div>
+  <div class="subbody">
+    <div class="kv"><div class="me-head">
+      <span class="ava">T</span>
+      <div><b style="font-size:18px">Tom（启帆）</b><div class="note">超级管理员 · 三店股东兼管理人</div></div>
+    </div></div>
+    <div class="kv">
+      <button class="mrow press" data-me="stores"><svg class="i"><use href="#store"/></svg>我的门店<small>3 家</small><svg class="i ar"><use href="#arrR"/></svg></button>
+      <button class="mrow press" data-me="bill"><svg class="i"><use href="#bill"/></svg>管理费与分账<small>¥12,000/月</small><svg class="i ar"><use href="#arrR"/></svg></button>
+      <button class="mrow press" data-me="notify"><svg class="i"><use href="#bell"/></svg>消息通知<small id="meNotify">3 条未读</small><svg class="i ar"><use href="#arrR"/></svg></button>
+      <button class="mrow press" data-me="gear"><svg class="i"><use href="#gear"/></svg>系统设置<small></small><svg class="i ar"><use href="#arrR"/></svg></button>
+      <button class="mrow press" data-me="logout"><svg class="i"><use href="#out"/></svg>退出登录<small>回登录页</small><svg class="i ar"><use href="#arrR"/></svg></button>
+    </div>
+    <p class="note" style="margin-top:12px">荣小助手 · 门店移动工作台（原型 v4，示例数据）</p>
+  </div>
+</section>
+
+<!-- 超级端底部悬浮胶囊导航 -->
+<div class="navw" id="superNav"><nav class="nav">
+  <button class="ntab on" data-nav="v-home"><svg class="i"><use href="#home"/></svg>首页</button>
+  <button class="ntab" data-nav="v-todos"><svg class="i"><use href="#task"/></svg>任务<em id="navBadge">3</em></button>
+  <button class="ntab" data-nav="v-detail"><svg class="i"><use href="#chart"/></svg>数据</button>
+  <button class="ntab" data-nav="v-me"><svg class="i"><use href="#user"/></svg>我的</button>
+</nav></div>
+</div><!-- /role-super -->
+
+<!-- 其余六端容器（JS 按新设计系统渲染） -->
+<div id="role-hr" class="rolewrap" style="display:none"></div>
+<div id="role-manager" class="rolewrap" style="display:none"></div>
+<div id="role-kitchen" class="rolewrap" style="display:none"></div>
+<div id="role-prep" class="rolewrap" style="display:none"></div>
+<div id="role-leader" class="rolewrap" style="display:none"></div>
+<div id="role-waiter" class="rolewrap" style="display:none"></div>
+
+</div><!-- /stage -->
+</div><!-- /appShell -->
+
+<!-- 全局弹层 / toast -->
+<div class="sheet" id="sheet"><div class="mask" id="mask"></div>
+  <div class="panel"><div class="grab"></div><div id="panel"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 核心：登录 / 七端切换 / 六端渲染引擎（IIFE，避免与超级端脚本命名冲突） ================= */
+(function(){
+const el=id=>document.getElementById(id);
+const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+let tt; const toast=m=>{const t=el('toast');t.textContent=m;t.classList.add('s');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('s'),1800)};
+const fmt=s=>[s/3600|0,(s%3600)/60|0,s%60].map(v=>String(v).padStart(2,'0')).join(':');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* ---------- 小店场景 SVG（参数化：招牌 / 时段 / 两侧道具） ---------- */
+function sceneSVG(sign,theme,deco){
+  const stars = theme==='night' ? '<g class="stars" fill="var(--hi)"><circle cx="28" cy="14" r="1.6"/><circle cx="96" cy="10" r="1.2"/><circle cx="262" cy="16" r="1.6"/><circle cx="296" cy="40" r="1.2"/></g>' : '';
+  let side='';
+  if(deco==='crates') side='<rect x="30" y="94" width="26" height="18" rx="3" fill="#C98A4B"/><rect x="30" y="100" width="26" height="3" fill="#A96F35"/><rect x="264" y="94" width="26" height="18" rx="3" fill="#C98A4B"/><rect x="264" y="100" width="26" height="3" fill="#A96F35"/>';
+  else if(deco==='veg') side='<rect x="28" y="94" width="28" height="18" rx="3" fill="#C98A4B"/><rect x="28" y="100" width="28" height="3" fill="#A96F35"/><circle cx="36" cy="93" r="5.5" fill="#5E9A68"/><circle cx="47" cy="92" r="5" fill="#6BA876"/><circle cx="53" cy="94" r="4" fill="#5E9A68"/><rect x="264" y="94" width="28" height="18" rx="3" fill="#C98A4B"/><rect x="264" y="100" width="28" height="3" fill="#A96F35"/><circle cx="272" cy="93" r="5" fill="#D94A3D"/><circle cx="283" cy="92" r="5.5" fill="#E45A4E"/><circle cx="289" cy="94" r="4" fill="#D94A3D"/>';
+  else side='<rect x="38" y="90" width="6" height="24" rx="3" fill="#7A5B3C"/><circle cx="41" cy="82" r="16" fill="#5E9A68"/><rect x="276" y="96" width="6" height="18" rx="3" fill="#7A5B3C"/><circle cx="279" cy="88" r="13" fill="#6BA876"/>';
+  const swd = sign.length>3?150:120, sx=(320-swd)/2;
+  const win = theme==='night' ? 'class="w"' : 'fill="#FFFDF6"';
+  return `<svg class="scene" viewBox="0 0 320 128" aria-hidden="true">
+  <circle cx="52" cy="28" r="13" fill="var(--orb)"/>${stars}
+  <rect x="18" y="112" width="284" height="6" rx="3" fill="var(--hi)" opacity=".12"/>${side}
+  <rect x="72" y="40" width="176" height="74" rx="18" fill="var(--bd)"/>
+  <rect x="${sx}" y="14" width="${swd}" height="30" rx="15" fill="var(--sg)"/>
+  <text class="sgn" x="160" y="34" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--sgt)">${sign}</text>
+  <g fill="var(--aw)"><rect x="72" y="48" width="176" height="12" rx="6"/><circle cx="86.7" cy="62" r="14.7"/><circle cx="116" cy="62" r="14.7"/><circle cx="145.3" cy="62" r="14.7"/><circle cx="174.7" cy="62" r="14.7"/><circle cx="204" cy="62" r="14.7"/><circle cx="233.3" cy="62" r="14.7"/></g>
+  <rect ${win} x="88" y="84" width="46" height="26" rx="11"/><rect ${win} x="186" y="84" width="46" height="26" rx="11"/>
+  <path d="M140 114V98a20 20 0 0 1 40 0v16z" fill="var(--aw)" opacity=".88"/><circle cx="171" cy="102" r="2" fill="var(--sg)"/>
+  </svg>`;
+}
+
+/* ---------- 五端配置（内容沿用各端原稿模块与演示数据） ---------- */
+const ROLECFG={
+hr:{label:'HR',place:'人事行政 · 三店＋中央厨房',hello:'你好，HR',bell:6,theme:'morning',sign:'车立方',deco:'shop',
+  slides:[
+   {sign:'花柯',name:'花柯店',brand:'江湖饭局',sub:'在职 11 人 · 入职 2 · 离职 1 · 净增 +1',ring:{type:'stat',pct:92,label:'编制达成',page:'folder'}},
+   {sign:'车立方',name:'车立方店',brand:'江湖饭局',sub:'在职 12 人 · 入职 2 · 离职 0 · 净增 +2',ring:{type:'stat',pct:100,label:'编制达成',page:'folder'}},
+   {sign:'小满',name:'小满店',brand:'小满餐厅 · 汇泰新天地',sub:'在职 8 人 · 入职 1 · 离职 1 · 净增 0',ring:{type:'stat',pct:89,label:'编制达成',page:'folder'}},
+   {sign:'中央厨房',name:'中央厨房',brand:'独立核算',sub:'在职 9 人 · 入职 0 · 离职 0 · 净增 0',ring:{type:'stat',pct:100,label:'编制达成',page:'folder'}}
+  ],slide0:1,
+  wkSubs:[['排班待处理','调班 1 条 · 封锁确认 1 条','cal']],
+  next:{icon:'key',label:'下一件事 · 入职办理',title:'3 名试岗员工待发码',sec:14400,page:'userplus'},
+  cols:[['待入职','3'],['待转正','2'],['离职流转中','1']],
+  prog:{label:'本月招聘进度',right:'5 / 6 已入职',pct:83,left:'还差 1 名：花柯店服务员',rightNote:'<span class="red">考勤异常待处理 6 条</span>',page:'userplus'},
+  entries:[['userplus','入职办理','userplus','#5B7DB1','今日优先'],['clockalert','考勤异常','clockalert','#D9703E','今日优先'],['usercheck','考察转正','usercheck','#5E9456'],['userminus','离职流转','userminus','#8A6DA8'],['cal','排班管理','cal','#C9677A'],['leave','请假审批','leave','#B8841F'],['folder','员工档案','folder','#3E9A8E'],['bill','工资核算','bill','#8C7B66']],
+  entriesSub:'人事高频',
+  week:[['一','23','入职 1'],['二','24','—'],['三','25','转正 1'],['四','26','发码 3'],['五','27','入职 2'],['六','28','—'],['日','29','—']],
+  wkTitle:'本周人事日程',wkSub:'11 月第 4 周',
+  matesTitle:'今日待跟进',matesSub:'3 人待发码 · 1 人待转正',
+  people:[['王','#5B7DB1','试岗 · 车立方服务员','待发码'],['刘','#5E9456','试岗 · 花柯后厨','待发码'],['赵','#D9703E','试岗 · 小满服务员','待发码'],['禾','#8A6DA8','考察期 · 待转正','周五到期']],
+  notifs:[['3 名试岗员工待发码','09:00'],['考勤异常新增 2 条','08:40'],['禾的转正考察周五到期','昨日']],
+  nav:[['home','首页','home'],['todos','待办','task',6],['appr','审批','ok'],['folder','档案','folder']],
+  me:{name:'HR · 小陈',desc:'人事行政 · 三店＋中央厨房',page:'folder',icon:'folder',row:'员工档案'}},
+manager:{label:'店长',place:'车立方店 · 店长',hello:'你好，丁一',bell:5,theme:'night',sign:'车立方',deco:'shop',
+  h1:'晚班',meta:'<b>16:30–23:00</b><br>本店今日营业额 <b>¥16,840</b> · 较昨日 +3.2%',
+  ring:{type:'hold'},
+  heroSubs:[['今日到岗','11 / 12 人'],['待我审批','5 单'],['本店营业额','¥16,840']],
+  wkSubs:[['排休封锁','周六排休日待确认','cal'],['调班申请','1 条待我批准','cal']],
+  next:{icon:'alert',label:'下一件事 · 排班管理',title:'晚市排班缺 1 人待确认',sec:4500,page:'cal',red:true},
+  cols:[['本店待办','9'],['待我审批','5'],['今日营业额','¥16,840','sm']],
+  prog:{label:'今日任务进度',right:'5 / 8 已完成',pct:62.5,left:'<span class="red">超时 1 项</span> · 闭店检查未开始',rightNote:'',page:'tasks'},
+  entries:[['cal','排班管理','cal','#5B7DB1','当班优先'],['cart','门店下单','cart','#D9703E','当班优先'],['board','考勤看板','board','#5E9456'],['box','盘点','box','#8A6DA8'],['receipt','报账审批','receipt','#C9677A'],['fix','维修确认','fix','#B8841F'],['users','员工管理','users','#3E9A8E'],['file','日报填报','file','#8C7B66']],
+  entriesSub:'店长高频',
+  week:[['一','23','休'],['二','24','早'],['三','25','中'],['四','26','晚'],['五','27','晚'],['六','28','晚'],['日','29','休']],
+  wkTitle:'本周排班',wkSub:'今日 晚班',
+  matesTitle:'今日同班',matesSub:'5 人 · 4 人已到岗 · 缺 1 人待确认',
+  people:[['林','#5B7DB1','收银','已到岗'],['何','#5E9456','后厨','已到岗'],['麦','#D9703E','服务员','已到岗'],['禾','#8A6DA8','服务员','已到岗'],['周','#3E9A8E','保洁','未到岗']],
+  notifs:[['晚市排班缺 1 人待确认','16:00'],['报账审批 2 单待处理','15:20'],['中央厨房配送已到达','14:05']],
+  nav:[['home','首页','home'],['tasks','任务','task',9],['appr','审批','ok',5],['box','盘点','box']],
+  me:{name:'丁一',desc:'车立方店 · 店长',page:'users',icon:'users',row:'员工管理'}},
+kitchen:{label:'厨师长',place:'中央厨房 · 厨师长',hello:'你好，周师傅',bell:6,theme:'morning',sign:'中央厨房',deco:'crates',
+  h1:'早班',meta:'<b>05:30–14:00</b><br>今日待出货 <b>6 单</b> · 三店配送 09:00 发车',
+  ring:{type:'hold'},
+  heroSubs:[['待出货','6 单'],['发车时间','09:00'],['今日盘点差','−¥126']],
+  wkSubs:[['我的排休','本周全勤 · 无排休','cal']],
+  next:{icon:'truck',label:'下一件事 · 出货管理',title:'花柯店出货单待确认',sec:2400,page:'truck'},
+  cols:[['待出货','6'],['待领用确认','4'],['今日盘点差','−¥126','red']],
+  prog:{label:'今日出货进度',right:'9 / 15 单',pct:60,left:'花柯 4 · 车立方 3 · 小满 2 已出',rightNote:'发车 09:00',page:'truck'},
+  entries:[['truck','出货管理','truck','#D9703E','当班优先'],['clipcheck','领用确认','clipcheck','#5B7DB1','当班优先'],['box','盘点','box','#8A6DA8'],['cart','采购建议','cart','#5E9456'],['search','库存查询','search','#3E9A8E'],['list','加工任务','list','#B8841F'],['receipt','报账','receipt','#C9677A'],['cal','员工排班','cal','#8C7B66']],
+  entriesSub:'厨房高频',
+  week:[['一','14','单'],['二','12','单'],['三','15','单'],['四','15','今日'],['五','—','单'],['六','—','单'],['日','—','单']],
+  wkTitle:'本周出货',wkSub:'单位：单',
+  matesTitle:'今日同班',matesSub:'5 人 · 4 人已到岗',
+  people:[['何','#5E9456','热菜','已到岗'],['丁','#D9703E','配菜','已到岗'],['禾','#8A6DA8','洗消','已到岗'],['林','#5B7DB1','打包','已到岗'],['麦','#3E9A8E','冷菜','未到岗']],
+  notifs:[['花柯店出货单待确认','08:10'],['领用确认 4 单待处理','07:50'],['今日盘点差 −¥126 待核对','07:30']],
+  nav:[['home','首页','home'],['truck','出货','truck',6],['box','盘点','box'],['me','我的','user']],
+  me:{name:'周师傅',desc:'中央厨房 · 厨师长',page:'cal',icon:'cal',row:'员工排班'}},
+prep:{label:'切配',place:'中央厨房 · 切配岗',hello:'你好，何师傅',bell:3,theme:'morning',sign:'切配间',deco:'veg',
+  h1:'早班',meta:'<b>06:00–14:30</b><br>周五 · 请提前 10 分钟到岗打卡',
+  ring:{type:'hold'},
+  heroSubs:[['定位围栏','中央厨房 · 已进入'],['打卡方式','本人账号'],['今日班次','早班']],
+  wkSubs:[['我的排休','周三、周日排休','cal'],['调班申请','暂无','cal']],
+  next:{icon:'cut',label:'下一件事 · 切配任务',title:'花柯店土豆丝 12kg',sec:5400,page:'cut'},
+  cols:[['待切配单','5'],['待称量','3'],['待报损确认','1']],
+  prog:{label:'今日切配进度',right:'14 / 22 单',pct:64,left:'已出 53 kg · 剩 8 单',rightNote:'首批 08:00 已发',page:'cut'},
+  entries:[['cut','切配任务','cut','#D9703E','当班优先'],['cart','领料申请','cart','#5E9456','当班优先'],['scale','称量登记','scale','#5B7DB1'],['pct','出成率记录','pct','#B8841F'],['loss','报损登记','loss','#C9677A'],['shield','卫生消毒','shield','#4D9B86'],['search','库存查询','search','#3E9A8E'],['cal','我的排班','cal','#8C7B66']],
+  entriesSub:'切配高频',
+  week:[['一','22','早'],['二','23','早'],['三','24','休'],['四','25','早'],['五','26','早'],['六','27','早'],['日','28','休']],
+  wkTitle:'本周排班',wkSub:'今日早班',
+  matesTitle:'今日后厨同班',matesSub:'5 人 · 4 人已到岗',
+  people:[['何','#5E9456','切配','已到岗'],['丁','#D9703E','切配','已到岗'],['禾','#8A6DA8','洗消','已到岗'],['林','#5B7DB1','打包','已到岗'],['麦','#3E9A8E','冷菜','未到岗']],
+  notifs:[['花柯店土豆丝 12kg 待切配','07:20'],['称量登记 3 单待录入','07:00'],['报损 1 单待厨师长确认','昨日']],
+  nav:[['home','首页','home'],['cut','任务','task',5],['scale','称量','scale'],['me','我的','user']],
+  me:{name:'何师傅',desc:'中央厨房 · 切配岗',page:'cal',icon:'cal',row:'我的排班'}},
+leader:{label:'领班',place:'车立方店 · 前厅领班',hello:'你好，林晚晴',bell:4,theme:'night',sign:'车立方',deco:'shop',
+  h1:'晚班',meta:'<b>16:30–23:00</b><br>本区桌台 <b>18 桌</b> · 已开台 <b>11 桌</b>',
+  ring:{type:'hold'},
+  heroSubs:[['本区桌台','18 桌'],['已开台','11 桌'],['待巡台','4 次']],
+  wkSubs:[['调班申请','麦与禾周五对调 · 待店长批','cal'],['排休查看','本周五晚班 · 周日休','cal']],
+  next:{icon:'eye',label:'下一件事 · 巡台检查',title:'B 区巡台',sec:1800,page:'eye'},
+  cols:[['待巡台','4'],['待处理事项','2'],['待我确认','3']],
+  prog:{label:'今日巡台进度',right:'5 / 8 次',pct:63,left:'A 区已巡 3 次 · B 区待巡',rightNote:'高峰前完成一轮',page:'eye'},
+  entries:[['eye','巡台检查','eye','#D9703E','当班优先'],['swap','交接班','swap','#5B7DB1','当班优先'],['msg','客诉处理','msg','#C9677A'],['cam','收台检查','cam','#5E9456'],['cam2','收台拍照','cam','#2F8C7A'],['lock','闭店检查','lock','#8A6DA8'],['fix','维修申请','fix','#7A6C4F'],['cal','排班查看','cal','#B8841F'],['ok','考勤确认','ok','#3E9A8E'],['users','新人带训','users','#8C7B66'],['bill','工资条','bill','#5B7DB1']],
+  entriesSub:'领班高频',
+  week:[['一','22','休'],['二','23','晚'],['三','24','晚'],['四','25','晚'],['五','26','晚'],['六','27','早'],['日','28','休']],
+  wkTitle:'本周排班',wkSub:'今日晚班',
+  matesTitle:'今日前厅同班',matesSub:'5 人 · 4 人已到岗',
+  people:[['麦','#D9703E','服务员','已到岗'],['禾','#8A6DA8','服务员','已到岗'],['丁','#B8841F','吧台','已到岗'],['林','#5B7DB1','收银','已到岗'],['周','#3E9A8E','迎宾','未到岗']],
+  notifs:[['B 区巡台待完成','17:30'],['客诉 1 条待处理','17:05'],['交接班记录待确认','16:40']],
+  nav:[['home','首页','home'],['tasks','任务','task',4],['appr','审批','ok',3],['me','我的','user']],
+  me:{name:'林晚晴',desc:'车立方店 · 前厅领班',page:'cal',icon:'cal',row:'排班查看'}},
+waiter:{label:'服务员',place:'车立方店 · 服务员',hello:'你好，麦秋',bell:3,theme:'night',sign:'车立方',deco:'shop',
+  h1:'晚班',meta:'<b>16:30–23:00</b><br>周四 · 请提前 10 分钟到岗打卡',
+  ring:{type:'hold'},
+  heroSubs:[['定位围栏','店内 · 已进入'],['打卡方式','本人账号'],['今日班次','晚班']],
+  wkSubs:[['排休申请','本月已休 2 天 · 还可申请','cal'],['调班申请','1 条处理中','cal']],
+  next:{icon:'cam',label:'下一件事 · 今日 22:30 前',title:'收台拍照',sec:1754,page:'photocam'},
+  cols:[['我的待办','7'],['今日截止','2'],['待我确认','3']],
+  prog:{label:'今日任务进度',right:'2 / 9 已完成',pct:22,left:'<span class="red">超时 1 项</span> · 今日截止 2 项',rightNote:'',page:'tasks'},
+  entries:[['clock','打卡','clock','#5B7DB1','当班优先'],['photocam','收台拍照','cam','#5E9456','当班优先'],['photolock','闭店拍照','lock','#8A6DA8'],['cart','门店下单','cart','#D9703E'],['cal','排休/调班','cal','#C9677A'],['fix','维修申请','fix','#B8841F'],['bill','工资条','bill','#3E9A8E'],['book','员工手册','book','#8C7B66']],
+  entriesSub:'按班次智能排序',
+  week:[['一','22','休'],['二','23','早'],['三','24','中'],['四','25','晚'],['五','26','晚'],['六','27','早'],['日','28','休']],
+  wkTitle:'本周排班',wkSub:'今日 晚班',
+  matesTitle:'今日同班',matesSub:'5 人 · 3 人已到岗',
+  people:[['林','#5B7DB1','收银','已到岗'],['何','#5E9456','后厨','已到岗'],['丁','#D9703E','吧台','未到岗'],['禾','#8A6DA8','服务员','已到岗'],['周','#3E9A8E','保洁','未到岗']],
+  notifs:[['收台拍照 22:30 前完成','17:30'],['调班申请已通过','16:10'],['本月工资条已生成','昨日']],
+  nav:[['home','首页','home'],['tasks','任务','task',7],['appr','审批','ok',3],['me','我的','user']],
+  me:{name:'麦秋',desc:'车立方店 · 服务员',page:'cal',icon:'cal',row:'我的排班'}}
+};
+const ROLEMETA={super:{chip:'超级 · Tom'},hr:{chip:'HR'},manager:{chip:'店长 · 丁一'},kitchen:{chip:'厨师长 · 周师傅'},prep:{chip:'切配 · 何师傅'},leader:{chip:'领班 · 林晚晴'},waiter:{chip:'服务员 · 麦秋'}};
+const ORDER=['super','hr','manager','kitchen','prep','leader','waiter'];
+
+/* ---------- 状态 ---------- */
+const DONE=new Set();
+const REJ=new Set();
+const ck=(role,pk,bi,ii)=>role+':'+pk+':'+bi+':'+ii;
+const RSTATE={}; ORDER.slice(1).forEach(r=>RSTATE[r]={cur:'home',stack:[],page:null,blocks:null,dblocks:null});
+const rendered={};
+
+/* ---------- 品项注册表（v5）：下单滚选数据源；库存页新增的品类/品项会同步进来 ---------- */
+const PK_ORDER_CATS={'冻品':['精品毛肚','鲜虾滑','牛肉卷','鸭肠','丸子拼盘'],'鲜货':['时令鲜蔬','鲜牛肉','鲜鸭血','鲜豆皮','鲜菌菇'],'干货':['干辣椒','干花椒','粉丝','腐竹','木耳'],'酒水':['酸梅汤','啤酒','白酒','椰汁','豆奶'],'调料':['火锅底料','豆瓣酱','芝麻油','干碟蘸料','鸡精']};
+window.PKREG={
+ manager:PK_ORDER_CATS, waiter:PK_ORDER_CATS,
+ prep:{'冻品':['冻牛肉','冻品毛肚','丸子拼盘'],'鲜货':['土豆','青椒','藕','大葱','鲜牛肉','时令鲜蔬'],'干货':['干辣椒','干花椒','粉丝','腐竹'],'调料':['豆瓣酱','芝麻油','食盐','鸡精']}
+};
+
+/* ---------- 首页渲染 ---------- */
+function ringHTML(cfg){
+  const r=cfg.ring;
+  if(r.type==='hold') return `<button class="ring hold" data-hold><svg class="r" viewBox="0 0 80 80"><circle class="tr" cx="40" cy="40" r="36"/><circle class="pg" cx="40" cy="40" r="36"/></svg><svg class="i"><use href="#clock"/></svg><em>按住打卡</em></button>`;
+  const off=Math.round(226*(1-r.pct/100));
+  return `<button class="ring press" data-ringpage="${r.page||''}"><svg class="r" viewBox="0 0 80 80"><circle class="tr" cx="40" cy="40" r="36"/><circle class="pg" cx="40" cy="40" r="36" style="stroke-dashoffset:${off}"/></svg><span class="pct">${r.pct}%</span><em>${r.label}</em></button>`;
+}
+function heroSubsHTML(cfg){
+  return cfg.heroSubs?`<div class="hsubs">${cfg.heroSubs.map(s=>`<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join('')}</div>`:'';
+}
+function heroHTML(cfg){
+  if(cfg.slides){
+    return `<div class="hwrap rise" style="animation-delay:.05s"><div class="hslider" data-hslider>${cfg.slides.map(sl=>`<section class="hslide" data-s="${cfg.theme}"><div class="hh"><div><h1 class="store">${sl.name}</h1><div class="meta"><b>${sl.brand}</b><br>${sl.sub}</div></div>${ringHTML({ring:sl.ring})}</div>${sceneSVG(sl.sign,cfg.theme,cfg.deco)}</section>`).join('')}</div><div class="hdots" data-hdots>${cfg.slides.map((_,i)=>`<i class="${i===(cfg.slide0||0)?'on':''}"></i>`).join('')}</div></div>`;
+  }
+  return `<section class="hero hero3d rise" data-s="${cfg.theme}" style="animation-delay:.05s">
+    <div class="hh"><div><h1 class="${cfg.h1small?'sm':''}">${cfg.h1}<i></i></h1><div class="meta">${cfg.meta}</div></div>${ringHTML(cfg)}</div>
+    <div class="htex" aria-hidden="true"></div>
+    ${heroSubsHTML(cfg)}
+  </section>`;
+}
+function homeHTML(role,cfg){
+  return `<section class="view on" data-view="home"><div class="app">
+  <header class="rtop rise"><div><small>${cfg.place}</small><b>${cfg.hello}</b></div>
+    <button class="bell press" data-bell aria-label="通知"><svg class="i"><use href="#bell"/></svg><em data-bellbadge>${cfg.bell}</em></button></header>
+  ${heroHTML(cfg)}
+  <button class="rcard next rise press" data-page="${cfg.next.page}" style="animation-delay:.1s">
+    <span class="ic ${cfg.next.red?'red':''}"><svg class="i"><use href="#${cfg.next.icon}"/></svg></span>
+    <div class="t"><small>${cfg.next.label}</small><b>${cfg.next.title}</b></div>
+    <span class="cd" data-cd="${cfg.next.sec}">${fmt(cfg.next.sec)}</span>
+    <span class="go"><svg class="i" style="width:19px;height:19px"><use href="#arrF"/></svg></span>
+  </button>
+  <section class="rcard sum rise" style="animation-delay:.15s">
+    <div class="cols">${cfg.cols.map(c=>`<div><small>${c[0]}</small><b class="${c[2]||''}">${c[1]}</b></div>`).join('')}</div>
+    <button class="pg2 press" data-prog><div class="pt"><span>${cfg.prog.label}</span><span>${cfg.prog.right}</span></div>
+    <div class="bar"><i style="width:${cfg.prog.pct}%"></i></div>
+    <div class="ph"><span>${cfg.prog.left}</span><span>${cfg.prog.rightNote||''}</span></div></button>
+  </section>
+  <h2 class="sec">常用入口<small>${cfg.entriesSub}</small></h2>
+  <div class="rgrid">${cfg.entries.map((e,i)=> i<2
+    ? `<button class="en big press" data-page="${e[0]}" style="background:${e[3]};box-shadow:0 14px 26px -16px ${e[3]}"><span class="sq"><svg class="i"><use href="#${e[2]}"/></svg></span><span>${e[1]}${e[4]?`<small>${e[4]}</small>`:''}</span></button>`
+    : `<button class="en press" data-page="${e[0]}"><span class="sq" style="background:color-mix(in srgb,${e[3]} 15%,#fff);color:${e[3]}"><svg class="i"><use href="#${e[2]}"/></svg></span><span>${e[1]}</span></button>`).join('')}</div>
+  <h2 class="sec">${cfg.wkTitle}<small>${cfg.wkSub}</small></h2>
+  <div class="wkcard"><div class="wk">${cfg.week.map((w,i)=>`<div class="${i===3?'td':''}">${w[0]}<b>${w[1]}</b><em>${w[2]}</em></div>`).join('')}</div>${cfg.wkSubs?cfg.wkSubs.map(s=>`<button class="wksub press" data-page="${s[2]}"><span>${s[0]}</span><small>${s[1]}</small><svg class="i ar"><use href="#arrR"/></svg></button>`).join(''):''}</div>
+  <button class="rcard mates press" data-mates>
+    <div><b>${cfg.matesTitle}</b><small>${cfg.matesSub}</small></div>
+    <span class="av">${cfg.people.slice(0,4).map(p=>`<i style="background:${p[1]}">${p[0]}</i>`).join('')}${cfg.people.length>4?`<i style="background:var(--sf2);color:var(--sub)">+${cfg.people.length-4}</i>`:''}<svg class="i"><use href="#arrF"/></svg></span>
+  </button>
+  </div></section>
+  <section class="view" data-view="page"><div class="subhead"><button class="bk press" data-rback><svg class="i"><use href="#arr"/></svg></button><div><b data-pt></b><small data-ps></small></div></div><div class="subbody" data-pbody></div></section>
+  <section class="view" data-view="detail"><div class="subhead"><button class="bk press" data-rback><svg class="i"><use href="#arr"/></svg></button><div><b data-dt></b><small data-ds></small></div></div><div class="subbody" data-dbody></div></section>
+  <section class="view" data-view="me"><div class="subhead"><div><b>我的</b><small>${cfg.me.desc}</small></div></div><div class="subbody">
+    <div class="kv"><div class="me-head"><span class="ava">${esc(cfg.me.name.charAt(0))}</span><div><b style="font-size:18px">${cfg.me.name}</b><div class="note">${cfg.me.desc}</div></div></div></div>
+    <div class="kv">
+      <button class="mrow press" data-mepage="${cfg.me.page}"><svg class="i"><use href="#${cfg.me.icon}"/></svg>${cfg.me.row}<small></small><svg class="i ar"><use href="#arrR"/></svg></button>
+      <button class="mrow press" data-bell><svg class="i"><use href="#bell"/></svg>消息通知<small data-menotif>${cfg.bell} 条未读</small><svg class="i ar"><use href="#arrR"/></svg></button>
+      <button class="mrow press" data-logout><svg class="i"><use href="#swap"/></svg>切换身份 / 退出<small>回登录页</small><svg class="i ar"><use href="#arrR"/></svg></button>
+    </div>
+    <p class="note" style="margin-top:12px">荣小助手 · 门店移动工作台（原型 v4，示例数据）</p>
+  </div></section>
+  <div class="navw"><nav class="nav">${cfg.nav.map((n,i)=>`<button class="ntab ${i===0?'on':''}" data-navtab="${n[0]}"><svg class="i"><use href="#${n[2]}"/></svg>${n[1]}${n[3]?`<em>${n[3]}</em>`:''}</button>`).join('')}</nav></div>`;
+}
+function renderRole(role){
+  if(rendered[role]) return;
+  rendered[role]=true;
+  const cfg=ROLECFG[role];
+  const c=el('role-'+role);
+  c.innerHTML=homeHTML(role,cfg);
+  const hold=c.querySelector('[data-hold]');
+  if(hold) bindHold(hold);
+  const sl=c.querySelector('[data-hslider]');
+  if(sl){
+    const dots=[...c.querySelectorAll('[data-hdots] i')];
+    const upd=()=>{ const i=Math.round(sl.scrollLeft/Math.max(1,sl.clientWidth)); dots.forEach((d,j)=>d.classList.toggle('on',j===i)); };
+    sl.addEventListener('scroll',upd,{passive:true});
+    setTimeout(()=>{ sl.scrollLeft=sl.clientWidth*(cfg.slide0||0); upd(); },60);
+  }
+}
+
+/* ---------- 按住打卡 ---------- */
+function bindHold(btn){
+  let ht=null,done=false;
+  const start=()=>{ if(done)return; btn.classList.add('on'); ht=setTimeout(()=>{ done=true; btn.classList.remove('on'); btn.classList.add('ok');
+    btn.querySelector('em').textContent='已打卡';
+    const u=btn.querySelector('use'); if(u) u.setAttribute('href','#chk');
+    const hero=btn.closest('.hero'); const sc=hero&&hero.querySelector('.scene'); if(sc) sc.classList.add('lit');
+    vib(40); toast('打卡成功 · 已记录考勤'); },900); };
+  const cancel=()=>{ clearTimeout(ht); if(!done) btn.classList.remove('on'); };
+  btn.addEventListener('pointerdown',start);
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,cancel));
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+}
+
+/* ---------- 视图路由 ---------- */
+function rShow(role,view){
+  const c=el('role-'+role), s=RSTATE[role];
+  c.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===view));
+  s.cur=view;
+  c.querySelectorAll('[data-navtab]').forEach(t=>{ const k=t.dataset.navtab;
+    t.classList.toggle('on',(view==='home'&&k==='home')||(view==='me'&&k==='me')||(view==='page'&&s.page===k)); });
+  window.scrollTo(0,0);
+}
+function rGo(role,view){ const s=RSTATE[role]; if(s.cur!==view){ s.stack.push(s.cur); rShow(role,view); } }
+function rBack(role){ const s=RSTATE[role]; rShow(role,s.stack.pop()||'home'); }
+function navTo(role,key){
+  if(key==='home'){ RSTATE[role].stack=[]; rShow(role,'home'); }
+  else if(key==='me'){ RSTATE[role].stack=[]; rShow(role,'me'); }
+  else openPage(role,key);
+}
+
+/* ---------- 二级页渲染引擎 ---------- */
+function fldHTML(f){
+  if(f.type==='picker'){
+    const m=(window.PKREG||{})[f.reg]||{}; const cats=Object.keys(m);
+    const chips=(m[cats[0]]||[]).map(n=>`<button type="button" class="pkitem" data-pkitem>${n}</button>`).join('');
+    return `<div class="fld" data-picker data-reg="${f.reg}"><label>${f.l}</label><select data-pkcat>${cats.map(c=>`<option>${c}</option>`).join('')}</select><div class="pklist" data-pklist>${chips}</div><input type="hidden" data-pkval data-req="1" value=""><p class="pkhint" data-pkhint>尚未选择品项（列表可滚动，点名称即可，不用打字）</p></div>`;
+  }
+  if(f.type==='select') return `<div class="fld"><label>${f.l}</label><select>${f.opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`;
+  if(f.type==='textarea') return `<div class="fld"><label>${f.l}</label><textarea placeholder="${f.ph||''}"></textarea></div>`;
+  return `<div class="fld"><label>${f.l}</label><input type="${f.type||'text'}" placeholder="${f.ph||''}" ${f.req?'data-req="1"':''}></div>`;
+}
+function listRowHTML(role,pk,bi,ii,it){
+  const done=DONE.has(ck(role,pk,bi,ii));
+  const rej=REJ.has(ck(role,pk,bi,ii));
+  const tag=it.tag?`<span class="st ${rej?'rej':done?'ok':(it.tag[1]||'')}">${rej?'已驳回':done?'已完成':it.tag[0]}</span>`:'';
+  const ava=it.ava?`<span class="ava2" style="background:${it.ava[1]}">${it.ava[0]}</span>`:'';
+  const right=it.act?`<button class="act ${it.hot?'hot':''}" data-ract="${bi}:${ii}" ${(done||rej)?'disabled':''}>${rej?'已驳回':done?'已完成':it.act}</button>`:(it.d?'<svg class="i ar"><use href="#arrR"/></svg>':'');
+  const inner=`${ava}<span class="tx"><b>${it.t}</b>${it.s?`<small>${it.s}</small>`:''}</span>${tag}${right}`;
+  if(it.d) return `<div class="lrow" data-rdetail="${bi}:${ii}" style="cursor:pointer">${inner}</div>`;
+  return `<div class="lrow">${inner}</div>`;
+}
+function renderBlocks(role,pk,blocks){
+  return blocks.map((b,bi)=>{
+    const type=b[0];
+    if(type==='addbtn') return `<button class="addbtn press" data-page="${b[2]}" style="margin-top:12px">${b[1]}</button>`;
+    if(type==='bigact') return `<div class="kv"><button class="bigbtn press" data-bigact style="margin-top:0">${b[1]}</button>${b[3]?`<p class="note" style="margin-top:8px">${b[3]}</p>`:''}</div>`;
+    if(type==='note') return `<p class="note" style="margin-top:12px">${b[1]}</p>`;
+    if(type==='stats') return `<div class="stats">${b[1].map(s=>`<div class="stc"><small>${s[0]}</small><b class="${s[2]||''}">${s[1]}</b></div>`).join('')}</div>`;
+    if(type==='table'){ const head=b[1],rows=b[2],title=b[3];
+      return `<div class="kv">${title?`<h4>${title}</h4>`:''}<table class="tb">${head?`<tr>${head.map((h,i)=>`<th class="${i?'r':''}">${h}</th>`).join('')}</tr>`:''}${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'r':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`; }
+    if(type==='list') return `<div class="kv">${b[2]?`<h4>${b[2]}</h4>`:''}<div data-rows>${b[1].map((it,ii)=>listRowHTML(role,pk,bi,ii,it)).join('')}</div></div>`;
+    if(type==='check'){ const items=b[1]; const n=items.filter((_,ii)=>DONE.has(ck(role,pk,bi,ii))).length;
+      const up=(b[5]&&b[5].photo)?`<div class="upbox"><div class="upgrid" data-upgrid="${bi}"><button class="upadd press" type="button" data-upadd="${bi}">＋<span>加照片</span></button></div><input type="file" accept="image/*" multiple hidden data-upfile="${bi}"><p class="note">拍照类任务须上传照片后才能提交（演示：仅本地预览，可点 × 删除）。</p></div>`:'';
+      return `<div class="kv"><h4>${b[4]||'清单'} <span class="note" data-chkcnt>已完成 ${n} / ${items.length}</span></h4>${items.map((t,ii)=>`<button class="chk ${DONE.has(ck(role,pk,bi,ii))?'on':''}" data-chk="${bi}:${ii}"><span class="box"><svg class="i"><use href="#chk"/></svg></span>${t}</button>`).join('')}${up}<button class="bigbtn press" data-chksubmit="${bi}" ${n<items.length?'disabled':''}>${b[2]}</button></div>`; }
+    if(type==='clock') return `<div class="kv"><h4>按住圆环打卡 <span class="note">定位围栏＋本人账号</span></h4><div style="display:flex;justify-content:center;padding:10px 0 2px"><button class="ring hold" data-hold style="--hi:#33261A;width:106px;height:106px"><svg class="r" viewBox="0 0 80 80"><circle class="tr" cx="40" cy="40" r="36"/><circle class="pg" cx="40" cy="40" r="36"/></svg><svg class="i"><use href="#clock"/></svg><em>按住打卡</em></button></div><p class="note" style="text-align:center">已定位在门店围栏内（演示）；晚到申请与请假入口在打卡页下方考勤记录里办理。</p></div>`;
+    if(type==='form'){
+      if(b[6]==='order'){ const fs=b[1];
+        return `<div class="kv">${b[3]?`<h4>${b[3]}</h4>`:''}<form data-form="${bi}" novalidate><div data-lines><div class="ordline">${fldHTML(fs[0])}${fldHTML(fs[1])}</div></div><button type="button" class="ghostbtn press" data-addline style="margin-top:0">＋ 新增一行</button>${fs.slice(2).map(fldHTML).join('')}<button type="submit" class="bigbtn press">${b[2]}</button></form></div>`; }
+      return `<div class="kv">${b[3]?`<h4>${b[3]}</h4>`:''}<form data-form="${bi}" novalidate>${b[1].map(fldHTML).join('')}<button type="submit" class="bigbtn press">${b[2]}</button></form></div>`;
+    }
+    if(type==='prog') return `<div class="kv"><div class="pt"><span>${b[1]}</span><span>${b[2]}</span></div><div class="bar"><i style="width:${b[3]}%"></i></div><div class="ph"><span>${b[4]||''}</span><span>${b[5]||''}</span></div></div>`;
+    return '';
+  }).join('');
+}
+function openPage(role,key){
+  const p=(window.__PAGES[role]||{})[key];
+  if(!p){ toast('页面建设中'); return; }
+  const c=el('role-'+role), s=RSTATE[role];
+  s.page=key; s.blocks=p.b;
+  c.querySelector('[data-pt]').textContent=p.t;
+  c.querySelector('[data-ps]').textContent=p.s||'';
+  c.querySelector('[data-pbody]').innerHTML=renderBlocks(role,key,p.b);
+  c.querySelectorAll('[data-pbody] [data-hold]').forEach(b=>{ if(!b._hb){ b._hb=1; bindHold(b); } });
+  rGo(role,'page');
+}
+function openDetail(role,d){
+  const c=el('role-'+role), s=RSTATE[role];
+  s.dblocks=d.b;
+  c.querySelector('[data-dt]').textContent=d.t;
+  c.querySelector('[data-ds]').textContent=d.s||'';
+  c.querySelector('[data-dbody]').innerHTML=renderBlocks(role,'__detail__',d.b);
+  rGo(role,'detail');
+}
+
+/* ---------- 五端二级页数据（演示数据，沿用各端原稿口径） ---------- */
+window.__PAGES={
+hr:{
+ userplus:{t:'入职办理',s:'试岗发码 · 今日 3 人',b:[
+  ['bigact','批量发码','','三人资料已齐时可一键批量发码；逐人发码用每行橙色「发码」主按钮。'],
+  ['stats',[['待发码','3'],['今日已入职','2'],['本月入职','5']]],
+  ['list',[
+   {t:'王 · 车立方服务员',s:'试岗 · 资料已齐',tag:['待发码','warn'],act:'发码',hot:true,ok:'已给王生成入职码',d:{t:'王 · 入职资料',s:'车立方店 · 服务员（试岗）',b:[['table',['项目','内容'],[['岗位','服务员 · 车立方店'],['试岗期','3 天'],['带训人','林晚晴（领班）'],['资料','身份证 / 健康证 已收齐']],'员工档案'],['note','发码后员工凭码在小程序首登并绑定微信，初始码随即作废。']]}},
+   {t:'刘 · 花柯后厨',s:'试岗 · 资料已齐',tag:['待发码','warn'],act:'发码',hot:true,ok:'已给刘生成入职码',d:{t:'刘 · 入职资料',s:'花柯店 · 后厨（试岗）',b:[['table',['项目','内容'],[['岗位','后厨帮工 · 花柯店'],['试岗期','3 天'],['带训人','何师傅（切配）'],['资料','身份证 / 健康证 已收齐']],'员工档案'],['note','发码后员工凭码在小程序首登并绑定微信，初始码随即作废。']]}},
+   {t:'赵 · 小满服务员',s:'试岗 · 健康证待补',tag:['待发码','warn'],act:'发码',hot:true,ok:'已给赵生成入职码',d:{t:'赵 · 入职资料',s:'小满餐厅 · 服务员（试岗）',b:[['table',['项目','内容'],[['岗位','服务员 · 小满餐厅'],['试岗期','3 天'],['带训人','小满店长'],['资料','健康证办理中 · 3 日内补齐']],'员工档案'],['note','健康证未补齐前不得安排接触直接入口食品岗位。']]}}
+  ],'待发码名单'],
+  ['note','发码即生成一次性初始码；员工首登绑微信成功后初始码立即作废，此后只能用绑定微信登录。']]},
+ clockalert:{t:'考勤异常',s:'今日 6 条待处理',b:[
+  ['stats',[['异常合计','6'],['迟到','2'],['缺卡 / 未打卡','3']]],
+  ['list',[
+   {t:'何师傅 · 迟到 12 分钟',s:'中央厨房切配 · 早班 06:00',tag:['迟到','warn'],act:'处理',ok:'已登记何师傅迟到说明'},
+   {t:'麦 · 未打卡',s:'中央厨房冷菜 · 早班',tag:['未打卡','warn'],act:'处理',ok:'已通知麦补卡说明'},
+   {t:'周 · 缺卡 1 次',s:'车立方保洁 · 晚班',tag:['缺卡','warn'],act:'处理',ok:'已登记周的缺卡处理'},
+   {t:'林 · 早退 8 分钟',s:'车立方收银 · 晚班',tag:['早退','warn'],act:'处理',ok:'已登记林的早退说明'}
+  ],'异常清单'],
+  ['note','处理口径：登记说明后计入月度考勤汇总；病假只认 1 天且须附件，超期部分按事假。']]},
+ usercheck:{t:'考察转正',s:'待转正 2 人',b:[
+  ['list',[
+   {t:'禾 · 考察期周五到期',s:'车立方服务员 · 带训评价已齐',tag:['待转正','info'],act:'转正确认',ok:'已确认禾转正，待超级终审',d:{t:'禾 · 转正考察',s:'车立方店 · 服务员',b:[['table',['考察项','结果'],[['出勤','全勤'],['带训评价','优'],['技能考核','通过'],['客诉记录','无']],'考察明细'],['note','考察终审由超级管理员（principal）确认后生效。']]}},
+   {t:'罗 · 考察期第 2 周',s:'花柯店服务员 · 还差技能考核',tag:['考察中','info'],d:{t:'罗 · 考察进度',s:'花柯店 · 服务员',b:[['table',['考察项','结果'],[['出勤','缺勤 1 天（事假）'],['带训评价','良'],['技能考核','待安排'],['客诉记录','无']],'考察明细'],['note','技能考核安排在下周三午市前完成。']]}}
+  ],'转正名单'],
+  ['note','考察期员工与正式员工同等适用离职等在职校验（在职口径 {active, probation}）。']]},
+ userminus:{t:'离职流转',s:'流转中 1 人',b:[
+  ['list',[
+   {t:'陈 · 已批准离职',s:'小满餐厅 · 离职日 11-30',tag:['流转中','info'],act:'推进流转',ok:'已推进：到期自动转受限',d:{t:'陈 · 离职流转',s:'小满餐厅 · 服务员',b:[['table',['节点','状态'],[['离职批准','已完成'],['到期转受限','11-30 自动执行'],['转停用','受限后自动执行'],['HR 通知','只收通知，不确认']],'流转节点'],['note','全程留痕可查；HR 只收通知，不做最后确认。']]}},
+   {t:'吴 · 离职申请待店长确认',s:'花柯店 · 申请中',tag:['待确认','warn'],act:'催办',ok:'已催办花柯店店长'}
+  ],'离职名单'],
+  ['note','离职到期后系统全自动转受限、再转停用（甲案），遇特殊情况可翻留痕记录还原经过。']]},
+ cal:{t:'排班管理',s:'三店 ＋ 中央厨房 · 本周',b:[
+  ['addbtn','＋ 新增排班','caladd'],
+  ['table',['单位','早班','晚班','缺口'],[['花柯店','6 人','7 人','0'],['车立方店','5 人','6 人','晚市缺 1'],['小满餐厅','4 人','4 人','0'],['中央厨房','9 人','—','0']],'本周排班概览'],
+  ['list',[
+   {t:'车立方晚市调班申请',s:'麦 申请周五晚班与禾对调',tag:['待批准','info'],act:'批准',ok:'已批准调班，排班表已更新'},
+   {t:'花柯店排休封锁',s:'周六排休日交班无人接 · 按上班日处理',tag:['待确认','warn'],act:'确认',ok:'已确认：该排休日按上班日算'}
+  ],'待处理'],
+  ['note','排休日被封锁（交班没人接）按上班日算并放行考勤；请假沾上的排休日自动取消并入请假。']]},
+ leave:{t:'请假审批',s:'待审批 3 单',b:[
+  ['list',[
+   {t:'丁 · 事假 2 天',s:'中央厨房配菜 · 12-01 至 12-02',tag:['待审批','info'],act:'批准',ok:'已批准丁的事假'},
+   {t:'禾 · 病假 1 天',s:'车立方服务员 · 附件已交',tag:['待审批','info'],act:'批准',ok:'已批准禾的病假（1 天）'},
+   {t:'麦 · 病假 3 天',s:'中央厨房冷菜 · 附件已交',tag:['待审批','info'],act:'批准',ok:'已批准：病假认 1 天，余 2 天按事假'}
+  ],'请假单'],
+  ['note','病假只认 1 天，连续超过 1 天的部分按事假；病假须附件才能提交（新规前已提交的无附件单审批不复检）。']]},
+ staffadd:{t:'新增员工',s:'信息录入 · 落档案后发码',b:[
+  ['form',[
+   {l:'姓名',ph:'如：小赵',req:1},
+   {l:'门店',type:'select',opts:['花柯店','车立方店','小满餐厅','中央厨房']},
+   {l:'岗位',type:'select',opts:['服务员','后厨','收银','保洁','迎宾','切配']},
+   {l:'电话',ph:'如：138****0000',req:1}
+  ],'保存员工','新增员工','已新增员工，已回到员工档案',{fx:'staffadd'}],
+  ['note','新增先落档案，再到「入职办理」发码；员工首登绑微信成功后初始码立即作废。']]},
+ caladd:{t:'新增排班',s:'提交后进入排班待处理',b:[
+  ['form',[
+   {l:'员工姓名',ph:'如：麦',req:1},
+   {l:'事项类型',type:'select',opts:['调班申请','排休封锁']},
+   {l:'说明',ph:'如：申请周五晚班与禾对调',req:1}
+  ],'提交','新增排班事项','已新增，已回到排班管理',{fx:'listadd',page:'cal',mk:v=>({t:v[0]+' · '+v[1],s:v[2],tag:['待确认','warn'],act:'确认',ok:'已确认处理'})}],
+  ['note','排休日被封锁（交班没人接）按上班日算；调班经 HR 批准后同步排班表。']]},
+ folder:{t:'员工档案',s:'在职 31 人 · 编制达成 94%',b:[
+  ['addbtn','＋ 新增员工','staffadd'],
+  ['stats',[['在职','31'],['试岗','3'],['考察期','4']]],
+  ['list',[
+   {t:'丁一 · 店长',s:'车立方店',ava:['丁','#5B7DB1'],d:{t:'丁一 · 档案',s:'车立方店 · 店长',b:[['table',['项目','内容'],[['入职','2023-04'],['状态','在职'],['本月考勤','全勤'],['合同','已续签']],'档案摘要']]}},
+   {t:'周师傅 · 厨师长',s:'中央厨房',ava:['周','#D9703E'],d:{t:'周师傅 · 档案',s:'中央厨房 · 厨师长',b:[['table',['项目','内容'],[['入职','2022-09'],['状态','在职'],['本月考勤','全勤'],['健康证','有效期内']],'档案摘要']]}},
+   {t:'林晚晴 · 领班',s:'车立方店',ava:['林','#5B7DB1'],d:{t:'林晚晴 · 档案',s:'车立方店 · 前厅领班',b:[['table',['项目','内容'],[['入职','2024-02'],['状态','在职'],['本月考勤','迟到 1 次'],['合同','已签']],'档案摘要']]}},
+   {t:'何师傅 · 切配',s:'中央厨房',ava:['何','#5E9456'],d:{t:'何师傅 · 档案',s:'中央厨房 · 切配岗',b:[['table',['项目','内容'],[['入职','2023-11'],['状态','在职'],['本月考勤','迟到 1 次'],['健康证','有效期内']],'档案摘要']]}}
+  ],'花名册（节选）'],
+  ['note','系统内无电话字段，档案不含联系方式（演示口径）。']]},
+ bill:{t:'工资核算',s:'11 月 · 待 HR 复核后发薪',b:[
+  ['table',['单位','人数','应发合计'],[['花柯店','11','¥52,340'],['车立方店','12','¥56,180'],['小满餐厅','8','¥38,260'],['中央厨房','9','¥44,920']],'11 月工资汇总（演示）'],
+  ['list',[
+   {t:'盘亏扣款 · 中央厨房',s:'本月 −¥126 · 按当月应发截顶',tag:['待复核','info'],act:'确认',ok:'已确认盘亏扣款口径'},
+   {t:'优秀员工奖',s:'本月 3 人 × ¥200 · 单列',tag:['待复核','info'],act:'确认',ok:'已确认优秀员工奖单列'}
+  ],'待复核项'],
+  ['note','发薪日每月 15 日；盘亏扣款只在工资装配时按当月应发截顶一次，无应发时全额顺延次月并告警。']]},
+ todos:{t:'待办',s:'6 项待处理',b:[
+  ['list',[
+   {t:'3 名试岗员工待发码',s:'入职办理 · 今日优先',tag:['紧急','warn'],act:'去办理',go:'userplus'},
+   {t:'考勤异常 6 条',s:'考勤异常 · 含迟到与缺卡',tag:['待处理','warn'],act:'去处理',go:'clockalert'},
+   {t:'禾的转正考察周五到期',s:'考察转正',tag:['待处理','info'],act:'去确认',go:'usercheck'},
+   {t:'请假审批 3 单',s:'请假审批',tag:['待审批','info'],act:'去审批',go:'leave'},
+   {t:'陈的离职流转',s:'离职流转 · 11-30 到期',tag:['流转中','info'],act:'查看',go:'userminus'},
+   {t:'11 月工资核算复核',s:'工资核算',tag:['待复核','info'],act:'去复核',go:'bill'}
+  ],'全部待办']]},
+ appr:{t:'审批',s:'待我审批 4 单',b:[
+  ['list',[
+   {t:'入职申请 · 王（车立方服务员）',s:'试岗 3 天 · 资料已齐',tag:['待审批','info'],act:'批准',ok:'已批准入职申请'},
+   {t:'转正申请 · 禾',s:'考察评价：优',tag:['待审批','info'],act:'批准',ok:'已批准转正，待超级终审'},
+   {t:'请假 · 丁 事假 2 天',s:'中央厨房配菜',tag:['待审批','info'],act:'批准',ok:'已批准事假'},
+   {t:'调班 · 麦与禾对调周五晚班',s:'车立方店',tag:['待审批','info'],act:'批准',ok:'已批准调班'}
+  ],'审批单']]}
+},
+manager:{
+ cal:{t:'排班管理',s:'车立方店 · 本周',b:[
+  ['prog','今日晚班到岗','11 / 12 人',92,'缺 1 人：晚市服务员','待确认'],
+  ['table',['岗位','早班','晚班'],[['收银','林','林'],['后厨','何','何'],['服务员','麦 / 禾','麦 / 禾 / 缺 1'],['保洁','周','周']],'今日排班'],
+  ['list',[
+   {t:'晚市缺 1 人 · 待确认支援',s:'可从花柯店借调或领班顶岗',tag:['待确认','warn'],act:'确认调班',ok:'已确认：领班晚市顶岗 1 小时'},
+   {t:'麦 申请周五与禾对调',s:'晚班对调 · HR 已同步',tag:['待确认','info'],act:'同意',ok:'已同意对调'}
+  ],'待处理'],
+  ['note','月度排班通知会带上本人排班内容，员工看得到才能确认收到。']]},
+ caladd:{t:'新增排班',s:'提交后进入待处理',b:[
+  ['form',[
+   {l:'员工姓名',ph:'如：麦',req:1},
+   {l:'事项类型',type:'select',opts:['调班申请','排休封锁']},
+   {l:'说明',ph:'如：申请周五晚班与禾对调',req:1}
+  ],'提交','新增排班事项','已新增，已回到排班管理',{fx:'listadd',page:'cal',mk:v=>({t:v[0]+' · '+v[1],s:v[2],tag:['待确认','warn'],act:'确认调班',ok:'已确认处理'})}],
+  ['note','排休封锁按上班日算；月度排班通知带本人排班内容。']]},
+ cart:{t:'门店下单',s:'向中央厨房下单',b:[
+  ['form',[
+   {l:'选择品项（先选品类，再点名称）',type:'picker',reg:'manager'},
+   {l:'数量',ph:'如：2 箱',req:1},
+   {l:'备注',type:'textarea',ph:'选填，如：晚市前送达'}
+  ],'提交订单','新建下单','下单成功，已发送中央厨房',null,'order'],
+  ['list',[
+   {t:'冻品毛肚 × 2 箱',s:'今日 09:12 · 已出货',tag:['已出货','ok']},
+   {t:'时令鲜蔬 × 15 kg',s:'今日 09:12 · 配送中',tag:['配送中','info']},
+   {t:'干辣椒 × 5 kg',s:'昨日 · 已签收',tag:['已签收','ok']}
+  ],'近期订单'],
+  ['note','加品项先选品类再选名称；物品编码只在后台显示，前台不露出。']]},
+ board:{t:'考勤看板',s:'车立方店 · 今日',b:[
+  ['stats',[['应到','12'],['已到岗','11'],['未到岗','1']]],
+  ['list',[
+   {t:'林 · 收银',s:'16:28 打卡',ava:['林','#5B7DB1'],tag:['已到岗','ok']},
+   {t:'何 · 后厨',s:'16:20 打卡',ava:['何','#5E9456'],tag:['已到岗','ok']},
+   {t:'麦 · 服务员',s:'16:31 打卡',ava:['麦','#D9703E'],tag:['已到岗','ok']},
+   {t:'禾 · 服务员',s:'16:26 打卡',ava:['禾','#8A6DA8'],tag:['已到岗','ok']},
+   {t:'周 · 保洁',s:'尚未打卡',ava:['周','#3E9A8E'],tag:['未到岗','warn']}
+  ],'今日到岗'],
+  ['note','员工自助打卡（定位围栏＋本人账号）有效；代登记一律禁止。']]},
+ box:{t:'盘点',s:'车立方店 · 本周盘点',b:[
+  ['addbtn','＋ 开始录入盘点','boxadd'],
+  ['stats',[['待盘品项','42'],['已盘','38'],['差异','−¥86']]],
+  ['check',['冻品柜逐项清点','鲜货称重登记','酒水瓶数核对','干货架盘点','差异拍照留档'],'提交盘点','盘点已提交，差异 −¥86 待复核','盘点清单'],
+  ['list',[
+   {t:'冻品毛肚 · 实盘 8 箱',s:'已录入 · 待复核',tag:['已录入','info']}
+  ],'录入记录'],
+  ['note','盘点作废分三档：草稿可直作废；锁定未入周结算的作废冲回流水；已入结算的须连带重算并二次确认，操作人限超级管理员。']]},
+ boxadd:{t:'盘点录入',s:'逐项录入实盘数',b:[
+  ['form',[
+   {l:'品项名称',ph:'如：冻品毛肚',req:1},
+   {l:'实盘数量',ph:'如：8 箱',req:1},
+   {l:'差异说明',ph:'选填，如：临期报损 1 箱'}
+  ],'保存录入','新增盘点录入','已录入，已回到盘点页',{fx:'listadd',page:'box',mk:v=>({t:v[0]+' · 实盘 '+v[1],s:v[2]||'已录入 · 待复核',tag:['已录入','info']})}],
+  ['note','录入后计入本周盘点差异，复核前不影响库存账。']]},
+ receipt:{t:'报账审批',s:'≤¥500 店长可批',b:[
+  ['list',[
+   {t:'维修水电零星支出 ¥186',s:'报账人：林 · 车立方店',tag:['待审批','info'],act:'审批',ok:'已审批通过 ¥186'},
+   {t:'保洁用品采购 ¥240',s:'报账人：周 · 车立方店',tag:['待审批','info'],act:'审批',ok:'已审批通过 ¥240'},
+   {t:'食材自采 ¥1,260',s:'超过店长额度 · 须转 Tom/老板',tag:['超额度','warn'],d:{t:'食材自采 ¥1,260',s:'报账人：何 · 车立方店',b:[['note','单笔 ¥500 以上归 Tom 或老板审批，¥2,000 及以上双批；自采单笔满 ¥2,000 须转申购。本单将自动流转至超级端。']]}}
+  ],'报账单'],
+  ['note','单笔审批不审报表；月末汇总只是付款不是审批，老板统一付款后报账人在小程序确认到账闭环。']]},
+ fix:{t:'维修确认',s:'本店维修单 3 张',b:[
+  ['list',[
+   {t:'后厨水管渗漏',s:'维修工已完工 · 待确认',tag:['待确认','info'],act:'确认完工',ok:'已确认完工，维修单关闭'},
+   {t:'大厅空调异响',s:'已派单 · 明日上门',tag:['处理中','info'],act:'催办',ok:'已催办维修方'},
+   {t:'收银机小票打印故障',s:'服务员自发申请 · 待派单',tag:['待派单','warn'],act:'派单',ok:'已派单给设备商'}
+  ],'维修单'],
+  ['note','服务员可自发维修申请；确认完工后维修单自动归档。']]},
+ users:{t:'员工管理',s:'车立方店 · 12 人',b:[
+  ['list',[
+   {t:'林 · 收银',s:'在职 · 本月全勤',ava:['林','#5B7DB1'],d:{t:'林 · 员工信息',s:'车立方店 · 收银',b:[['table',['项目','内容'],[['状态','在职'],['本月考勤','全勤'],['本月工资条','已生成']],'信息摘要']]}},
+   {t:'何 · 后厨',s:'在职 · 本月全勤',ava:['何','#5E9456'],d:{t:'何 · 员工信息',s:'车立方店 · 后厨',b:[['table',['项目','内容'],[['状态','在职'],['本月考勤','全勤'],['本月工资条','已生成']],'信息摘要']]}},
+   {t:'麦 · 服务员',s:'在职 · 请假 1 天',ava:['麦','#D9703E'],d:{t:'麦 · 员工信息',s:'车立方店 · 服务员',b:[['table',['项目','内容'],[['状态','在职'],['本月考勤','事假 1 天'],['本月工资条','已生成']],'信息摘要']]}},
+   {t:'禾 · 服务员',s:'考察期 · 周五到期',ava:['禾','#8A6DA8'],d:{t:'禾 · 员工信息',s:'车立方店 · 服务员',b:[['table',['项目','内容'],[['状态','考察期'],['转正','周五到期待终审'],['本月工资条','已生成']],'信息摘要']]}},
+   {t:'周 · 保洁',s:'在职 · 今日未到岗',ava:['周','#3E9A8E'],d:{t:'周 · 员工信息',s:'车立方店 · 保洁',b:[['table',['项目','内容'],[['状态','在职'],['今日考勤','未打卡'],['本月工资条','已生成']],'信息摘要']]}}
+  ],'本店员工'],
+  ['note','店长可查看本店员工状态；人事变动（入职/转正/离职）由 HR 办理。']]},
+ file:{t:'日报填报',s:'车立方店 · 今日',b:[
+  ['form',[
+   {l:'今日营业额（元）',ph:'如：16840',req:1,type:'number'},
+   {l:'接待桌数',ph:'如：96',type:'number'},
+   {l:'异常与说明',type:'textarea',ph:'如：晚市缺 1 人，已由领班顶岗'}
+  ],'提交日报','门店日报','日报已提交，超级端可查看'],
+  ['note','日报只报数据不带观点；提交后计入三店日报汇总。']]},
+ tasks:{t:'任务',s:'本店今日 8 项',b:[
+  ['list',[
+   {t:'晚市排班缺口确认',s:'排班管理 · 16:30 前',tag:['进行中','info'],act:'完成',task:1,ok:'排班缺口确认已提交'},
+   {t:'中央厨房配送签收',s:'14:05 已到达',tag:['已完成','ok']},
+   {t:'闭店检查',s:'超时未开始 · 须拍照留档',tag:['超时','warn'],act:'去完成',task:1,photo:1,ok:'闭店检查已完成'},
+   {t:'本周盘点（38/42）',s:'盘点 · 还差 4 项',tag:['进行中','info'],act:'继续',go:'box'},
+   {t:'报账审批 2 单',s:'报账审批',tag:['待处理','info'],act:'去审批',go:'receipt'},
+   {t:'维修完工确认 1 单',s:'维修确认',tag:['待处理','info'],act:'去确认',go:'fix'}
+  ],'今日任务']]},
+ appr:{t:'审批',s:'待我审批 5 单',b:[
+  ['list',[
+   {t:'报账 · 维修水电 ¥186',s:'报账人：林',tag:['待审批','info'],act:'批准',ok:'已批准 ¥186'},
+   {t:'报账 · 保洁用品 ¥240',s:'报账人：周',tag:['待审批','info'],act:'批准',ok:'已批准 ¥240'},
+   {t:'调班 · 麦与禾周五晚班对调',s:'员工申请',tag:['待审批','info'],act:'批准',ok:'已批准调班'},
+   {t:'请假 · 禾 病假 1 天',s:'附件已交',tag:['待审批','info'],act:'批准',ok:'已批准病假 1 天'},
+   {t:'维修派单 · 收银机打印故障',s:'服务员自发申请',tag:['待审批','info'],act:'批准',ok:'已批准派单'}
+  ],'审批单']]}
+},
+kitchen:{
+ truck:{t:'出货管理',s:'今日待出货 6 单 · 09:00 发车',b:[
+  ['addbtn','＋ 新建出货单','truckadd'],
+  ['stats',[['待出货','6'],['已出货','9'],['今日总单','15']]],
+  ['list',[
+   {t:'花柯店出货单 KH-1127-04',s:'冻品毛肚 2 箱 · 虾滑 1 箱 · 鲜蔬 20kg',tag:['待确认','warn'],act:'确认出货',ok:'花柯店出货单已确认',hot:true,d:{t:'花柯店出货单',s:'KH-1127-04 · 09:00 发车',b:[['table',['品项','数量'],[['冻品毛肚','2 箱'],['鲜虾滑','1 箱'],['时令鲜蔬','20 kg'],['干辣椒','3 kg']],'出货明细'],['note','出货按供货单流程登记；门店收货 v1 只登记不记库存。']]}},
+   {t:'车立方店出货单 KH-1127-05',s:'牛肉 15kg · 底料 2 桶',tag:['待确认','warn'],act:'确认出货',ok:'车立方店出货单已确认',d:{t:'车立方店出货单',s:'KH-1127-05 · 09:00 发车',b:[['table',['品项','数量'],[['牛肉','15 kg'],['火锅底料','2 桶'],['时令鲜蔬','12 kg']],'出货明细']]}},
+   {t:'小满店出货单 KH-1127-06',s:'招牌牛肉 10kg · 糯米藕 6 份',tag:['待确认','warn'],act:'确认出货',ok:'小满店出货单已确认',d:{t:'小满店出货单',s:'KH-1127-06 · 09:00 发车',b:[['table',['品项','数量'],[['招牌牛肉','10 kg'],['桂花糯米藕','6 份'],['时令鲜蔬','8 kg']],'出货明细']]}}
+  ],'待出货'],
+  ['note','出货允差基数按出货额计；允差内不叠加金额线。']]},
+ truckadd:{t:'新建出货单',s:'提交后进入待出货',b:[
+  ['form',[
+   {l:'出货门店',type:'select',opts:['花柯店','车立方店','小满店']},
+   {l:'品项摘要',ph:'如：冻品毛肚 2 箱 · 鲜蔬 10kg',req:1}
+  ],'创建出货单','新建出货单','已创建，已回到出货管理',{fx:'listadd',page:'truck',mk:v=>({t:v[0]+'出货单 · 新增',s:v[1],tag:['待确认','warn'],act:'确认出货',hot:true,ok:'已确认出货'})}],
+  ['note','出货按供货单流程登记；门店收货 v1 只登记不记库存。']]},
+ clipcheck:{t:'领用确认',s:'待确认 4 单',b:[
+  ['list',[
+   {t:'花柯店领用 · 冻品 1 箱',s:'提交人：花柯厨师长 · 待厨房确认',tag:['待确认','info'],act:'确认领用',ok:'已确认领用（花柯）'},
+   {t:'车立方领用 · 底料 1 桶',s:'提交人：何 · 待厨房确认',tag:['待确认','info'],act:'确认领用',ok:'已确认领用（车立方）'},
+   {t:'小满领用 · 鲜蔬 6kg',s:'提交人：小满厨师长',tag:['待确认','info'],act:'确认领用',ok:'已确认领用（小满）'},
+   {t:'中央厨房内部领用 · 调料',s:'提交人：丁（配菜）',tag:['待确认','info'],act:'确认领用',ok:'已确认内部领用'}
+  ],'领用单'],
+  ['note','厨房领用提交与确认必须分人；仅厨长本人提交的单可由 Tom 或老板兜底确认，全程留痕。']]},
+ box:{t:'盘点',s:'中央厨房 · 今日盘点差 −¥126',b:[
+  ['addbtn','＋ 开始录入盘点','boxadd'],
+  ['stats',[['待盘品项','56'],['已盘','51'],['差异','−¥126','red']]],
+  ['check',['冻品库逐项清点','鲜货称重登记','干货与调料盘点','差异品项拍照','差异原因登记'],'提交盘点','盘点已提交，差异 −¥126 待核对','盘点清单'],
+  ['list',[
+   {t:'干辣椒 · 实盘 18 kg',s:'已录入 · 待复核',tag:['已录入','info']}
+  ],'录入记录'],
+  ['note','盘亏扣款只在工资装配时按当月应发截顶一次，周盘只记全额。']]},
+ boxadd:{t:'盘点录入',s:'逐项录入实盘数',b:[
+  ['form',[
+   {l:'品项名称',ph:'如：冻品毛肚',req:1},
+   {l:'实盘数量',ph:'如：8 箱',req:1},
+   {l:'差异说明',ph:'选填，如：临期报损 1 箱'}
+  ],'保存录入','新增盘点录入','已录入，已回到盘点页',{fx:'listadd',page:'box',mk:v=>({t:v[0]+' · 实盘 '+v[1],s:v[2]||'已录入 · 待复核',tag:['已录入','info']})}],
+  ['note','录入后计入今日盘点差异 −¥126 的复核范围。']]},
+ cart:{t:'采购建议',s:'按库存与出货预测生成',b:[
+  ['list',[
+   {t:'冻品毛肚 · 建议采购 6 箱',s:'三店冻品合计仅够 2.1 天',tag:['建议','info'],act:'加入采购',ok:'已加入采购单'},
+   {t:'牛肉 · 建议采购 40 kg',s:'采购价两周涨 7% · 建议锁价',tag:['建议','info'],act:'加入采购',ok:'已加入采购单'},
+   {t:'干辣椒 · 建议采购 10 kg',s:'干货库存 9 天 · 常规补货',tag:['建议','info'],act:'加入采购',ok:'已加入采购单'},
+   {t:'一次性餐具 · 建议采购 2 箱',s:'三店共用 · 库存偏低',tag:['建议','info'],act:'加入采购',ok:'已加入采购单'}
+  ],'建议清单'],
+  ['note','采购允差内不叠金额线；¥500 两套线已统一为 ≤500 单签。']]},
+ invadd:{t:'添加品项',s:'新品项会同步到门店下单滚选',b:[
+  ['form',[
+   {l:'品类',type:'select',opts:['冻品','鲜货','干货','酒水','调料']},
+   {l:'品项名称',ph:'如：鲜鸭肠',req:1},
+   {l:'库存',ph:'如：6 箱',req:1},
+   {l:'可售天数',ph:'如：4 天',req:1}
+  ],'添加品项','新增品项','已添加，已回到库存查询',{fx:'tabadd',page:'search',reg:['manager','waiter'],mk:v=>[v[1],v[2],v[3]]}],
+  ['note','添加后，店长与服务员在「门店下单」选该品类时即可滚选到这个品项（只显示名称，编码在后台）。']]},
+ search:{t:'库存查询',s:'中央厨房库存（演示）',b:[
+  ['addbtn','＋ 添加品项','invadd'],
+  ['form',[{l:'品名关键词',ph:'如：毛肚',req:1}],'查询','库存查询','已按关键词刷新下方清单'],
+  ['table',['品项','库存','可售天数'],[['冻品毛肚','8 箱','8.2 天'],['鲜虾滑','5 箱','6.4 天'],['牛肉','62 kg','5.1 天'],['火锅底料','14 桶','11 天'],['干辣椒','18 kg','20 天']],'库存清单']]},
+ list:{t:'加工任务',s:'今日 4 项',b:[
+  ['addbtn','＋ 新建加工任务','taskadd'],
+  ['list',[
+   {t:'底料熬制 · 2 锅',s:'热菜组 · 预计 10:30 完成',tag:['进行中','info'],act:'完成',task:1,ok:'底料熬制已完成'},
+   {t:'牛肉切片 · 30 kg',s:'切配组 · 已完成一半',tag:['进行中','info'],act:'完成',task:1,ok:'牛肉切片已完成'},
+   {t:'虾滑打制 · 12 kg',s:'冷菜组 · 待开始',tag:['待开始','warn'],act:'开始',start:1,okStart:'虾滑打制已开始'},
+   {t:'糯米藕预制 · 20 份',s:'冷菜组 · 待开始',tag:['待开始','warn'],act:'开始',start:1,okStart:'糯米藕预制已开始'}
+  ],'加工任务']]},
+ taskadd:{t:'新建加工任务',s:'提交后进入加工任务',b:[
+  ['form',[
+   {l:'任务名称',ph:'如：底料熬制 · 1 锅',req:1},
+   {l:'负责组',type:'select',opts:['热菜组','切配组','冷菜组']}
+  ],'创建任务','新建加工任务','已创建，已回到加工任务',{fx:'listadd',page:'list',mk:v=>({t:v[0],s:v[1]+' · 待开始',tag:['待开始','warn'],act:'开始',start:1,okStart:'已开始加工'})}],
+  ['note','新建任务默认待开始，点「开始」后进入进行中。']]},
+ receipt:{t:'报账',s:'中央厨房 · 独立核算',b:[
+  ['form',[
+   {l:'报账类别',type:'select',opts:['食材自采','设备维修','耗材','其他']},
+   {l:'金额（元）',ph:'如：320',req:1,type:'number'},
+   {l:'说明',type:'textarea',ph:'选填'}
+  ],'提交报账','新建报账','报账已提交，等待审批'],
+  ['list',[
+   {t:'燃气费补缴 ¥480',s:'昨日提交 · 店长额度内待厨师长确认',tag:['审批中','info']},
+   {t:'刀具更换 ¥260',s:'已通过 · 待老板统一付款',tag:['已通过','ok']}
+  ],'我的报账'],
+  ['note','中央厨房报账 ≤¥500 归厨师长审批；月末汇总只是付款不是审批。']]},
+ cal:{t:'员工排班',s:'中央厨房 · 本周',b:[
+  ['table',['岗位','早班','晚班'],[['热菜','何','—'],['配菜','丁','—'],['切配','何师傅','—'],['洗消','禾','—'],['打包','林','—'],['冷菜','麦','—']],'今日排班（早班制）'],
+  ['note','中央厨房负责人按店长口径开放调动；排班如需调整由厨师长提交、HR 备案。']]}
+},
+prep:{
+ cut:{t:'切配任务',s:'今日 5 单 · 已完成 14/22',b:[
+  ['addbtn','＋ 新增切配单','cutadd'],
+  ['prog','今日切配进度','14 / 22 单',64,'已出 53 kg','剩 8 单'],
+  ['list',[
+   {t:'花柯店土豆丝 12kg',s:'粗丝 3mm · 09:30 前出',tag:['待切配','warn'],act:'完成切配',task:1,ok:'土豆丝 12kg 已完成',hot:true,d:{t:'土豆丝 · 规格',s:'花柯店 · 12 kg',b:[['table',['项目','要求'],[['规格','粗丝 3mm'],['浸泡','清水漂洗 2 遍'],['出货','09:30 前']],'切配要求']]}},
+   {t:'车立方牛肉片 15kg',s:'薄片 2mm · 逆纹',tag:['待切配','warn'],act:'完成切配',task:1,ok:'牛肉片 15kg 已完成',d:{t:'牛肉片 · 规格',s:'车立方店 · 15 kg',b:[['table',['项目','要求'],[['规格','薄片 2mm · 逆纹'],['腌制','按标准码味'],['出货','10:00 前']],'切配要求']]}},
+   {t:'小满店藕片 6kg',s:'薄片 1.5mm · 盐水防氧化',tag:['待切配','info'],act:'完成切配',task:1,ok:'藕片 6kg 已完成'},
+   {t:'三店青椒丝 8kg',s:'去籽 · 细丝',tag:['待切配','info'],act:'完成切配',task:1,ok:'青椒丝 8kg 已完成'},
+   {t:'花柯店葱段 4kg',s:'斜刀 4cm',tag:['待切配','info'],act:'完成切配',task:1,ok:'葱段 4kg 已完成'}
+  ],'待切配单']]},
+ cutadd:{t:'新增切配单',s:'提交后进入待切配',b:[
+  ['form',[
+   {l:'切配单',ph:'如：花柯店土豆丝 10kg',req:1},
+   {l:'规格要求',ph:'如：粗丝 3mm'}
+  ],'创建切配单','新增切配单','已创建，已回到切配任务',{fx:'listadd',page:'cut',mk:v=>({t:v[0],s:v[1]||'按标准规格',tag:['待切配','warn'],act:'完成切配',task:1,ok:'已完成切配'})}],
+  ['note','切配单按出货时间排队，急单请在规格里注明。']]},
+ cart:{t:'领料申请',s:'向中央厨房库房领料',b:[
+  ['form',[
+   {l:'选择品项（先选品类，再点名称）',type:'picker',reg:'prep'},
+   {l:'数量',ph:'如：20 kg',req:1}
+  ],'提交领料','新建领料','领料申请已提交，待库房确认'],
+  ['list',[
+   {t:'土豆 20 kg',s:'今早已领 · 已签收',tag:['已签收','ok']},
+   {t:'青椒 8 kg',s:'申请中 · 待库房确认',tag:['申请中','info']}
+  ],'我的领料']]},
+ scale:{t:'称量登记',s:'今日待称量 3 单',b:[
+  ['form',[
+   {l:'品名',type:'select',opts:['土豆丝','牛肉片','藕片','青椒丝','葱段']},
+   {l:'毛重（kg）',ph:'如：12.4',req:1,type:'number'},
+   {l:'皮重（kg）',ph:'如：0.4',type:'number'}
+  ],'登记称量','称量登记','称量已登记，净重自动计入出成率'],
+  ['list',[
+   {t:'牛肉片 · 净 14.6 kg',s:'08:12 登记',tag:['已登记','ok']},
+   {t:'藕片 · 净 5.8 kg',s:'08:40 登记',tag:['已登记','ok']},
+   {t:'青椒丝 · 净 7.7 kg',s:'09:05 登记',tag:['已登记','ok']}
+  ],'今日称量记录']]},
+ pct:{t:'出成率记录',s:'今日（演示）',b:[
+  ['table',['品项','毛重','净重','出成率'],[['土豆','20 kg','17.6 kg','88%'],['牛肉','16 kg','14.6 kg','91%'],['藕','7 kg','5.8 kg','83%'],['青椒','9 kg','7.7 kg','86%']],'今日出成率'],
+  ['note','出成率低于标准 3 个百分点以上会自动提醒厨师长复核。']]},
+ loss:{t:'报损登记',s:'待厨师长确认 1 单',b:[
+  ['form',[
+   {l:'品名',ph:'如：变质鲜蔬',req:1},
+   {l:'数量',ph:'如：2 kg',req:1},
+   {l:'报损原因',type:'select',opts:['变质','过期','操作损耗','其他']}
+  ],'提交报损','新建报损','报损已提交，待厨师长确认'],
+  ['list',[
+   {t:'叶菜 2 kg · 变质',s:'昨日提交 · 待确认',tag:['待确认','warn']}
+  ],'待确认报损']]},
+ shield:{t:'卫生消毒',s:'切配间 · 每日清单',b:[
+  ['check',['刀具与砧板消毒','台面与地面清洁','冷藏柜温度登记','垃圾与废料清运','个人卫生检查'],'提交记录','卫生消毒记录已提交','消毒清单'],
+  ['note','消毒记录与食安巡检互通，漏项会提醒厨师长。']]},
+ invadd:{t:'添加品项',s:'新品项会同步到领料滚选',b:[
+  ['form',[
+   {l:'品类',type:'select',opts:['冻品','鲜货','干货','调料']},
+   {l:'品项名称',ph:'如：鲜鸭肠',req:1},
+   {l:'库存',ph:'如：6 箱',req:1},
+   {l:'可售天数',ph:'如：4 天',req:1}
+  ],'添加品项','新增品项','已添加，已回到库存查询',{fx:'tabadd',page:'search',reg:['prep'],mk:v=>[v[1],v[2],v[3]]}],
+  ['note','添加后，「领料申请」选该品类时即可滚选到这个品项。']]},
+ search:{t:'库存查询',s:'切配相关库存（演示）',b:[
+  ['addbtn','＋ 添加品项','invadd'],
+  ['table',['品项','库存','可售天数'],[['土豆','86 kg','3 天'],['牛肉','62 kg','5 天'],['藕','24 kg','2 天'],['青椒','31 kg','3 天'],['大葱','18 kg','2 天']],'库存清单'],
+  ['note','库存不足时可从「领料申请」直接发起领料。']]},
+ cal:{t:'我的排班',s:'何师傅 · 本周',b:[
+  ['table',['日期','班次','时间'],[['周一 22','早班','06:00–14:30'],['周二 23','早班','06:00–14:30'],['周三 24','排休','—'],['周四 25','早班','06:00–14:30'],['周五 26','早班','06:00–14:30'],['周六 27','早班','06:00–14:30'],['周日 28','排休','—']],'本周排班'],
+  ['note','月度排班通知带本人排班内容；排休日被封锁时按上班日算。']]}
+},
+leader:{
+ eye:{t:'巡台检查',s:'晚市 · A/B 两区',b:[
+  ['prog','今日巡台进度','5 / 8 次',63,'A 区已巡 3 次','B 区待巡'],
+  ['check',['B 区桌台卫生与摆台','B 区客人满意度询问','洗手间清洁与耗材','迎宾台站位与仪容','吧台出品速度抽查'],'提交巡台记录','巡台记录已提交','B 区巡台清单']]},
+ swap:{t:'交接班',s:'中班 → 晚班',b:[
+  ['form',[
+   {l:'备用金核对（元）',ph:'如：500',req:1,type:'number'},
+   {l:'未结事项',type:'textarea',ph:'如：3 号桌客人等位、包间预订 1 间'}
+  ],'提交交接','交接班记录','交接记录已提交，晚班领班可查看'],
+  ['list',[
+   {t:'午市交接 · 已完成',s:'备用金 ¥500 已核对',tag:['已交接','ok']},
+   {t:'昨日闭店交接',s:'无未结事项',tag:['已交接','ok']}
+  ],'交接记录']]},
+ msg:{t:'客诉处理',s:'待处理 2 条',b:[
+  ['addbtn','＋ 登记客诉','msgadd'],
+  ['list',[
+   {t:'上菜慢 · 12 号桌',s:'客人等待 35 分钟 · 已赠小菜安抚',tag:['处理中','warn'],act:'处理完成',ok:'客诉已关闭：上菜慢',d:{t:'客诉详情 · 12 号桌',s:'今日 18:42',b:[['table',['项目','内容'],[['原因','晚市高峰切配缺人'],['处理','赠小菜 + 免茶位费'],['回访','领班已当面致歉']],'处理记录']]}},
+   {t:'口味偏咸 · 7 号桌',s:'已反馈后厨调整',tag:['待处理','warn'],act:'处理完成',ok:'客诉已关闭：口味偏咸'}
+  ],'客诉单'],
+  ['note','客诉处理结果同步店长；重复出现的菜品问题会进 AI 分析。']]},
+ msgadd:{t:'登记客诉',s:'提交后进入客诉处理',b:[
+  ['form',[
+   {l:'客诉内容',ph:'如：上菜慢 · 等待 40 分钟',req:1},
+   {l:'桌号',ph:'如：B 区 12 桌',req:1}
+  ],'登记客诉','新增客诉','已登记，已回到客诉处理',{fx:'listadd',page:'msg',mk:v=>({t:v[0],s:v[1]+' · 刚登记',tag:['待处理','warn'],act:'处理完成',ok:'客诉已关闭'})}],
+  ['note','客诉先安抚再登记，处理结果同步店长。']]},
+ cam:{t:'收台检查',s:'翻台后逐桌检查',b:[
+  ['check',['桌面与地面清洁','餐具补齐与摆台','调料壶补充','桌椅归位','遗留物品登记'],'提交收台记录','收台记录已提交','收台清单',{photo:1}],
+  ['note','收台拍照留档，抽查不合格会提醒重做。']]},
+ lock:{t:'闭店检查',s:'打烊前清单',b:[
+  ['check',['水电气阀门关闭','门窗与卷帘门落锁','收银机与备用金入柜','垃圾清运与后厨断电','闭店拍照上传'],'提交闭店记录','闭店记录已提交','闭店清单',{photo:1}],
+  ['note','闭店检查未完成会一直挂在店长任务里并标超时。']]},
+ cam2:{t:'收台拍照',s:'翻台后逐桌拍照留档',b:[
+  ['check',['A 区桌台收台拍照','B 区桌台收台拍照','桌面清洁与摆台复位','遗留物品登记'],'提交收台记录','收台拍照已提交，店长可抽查','收台清单',{photo:1}],
+  ['note','收台拍照是前厅全员必备项，与「收台检查」分开：拍照管留档、检查管逐项核对。']]},
+ fix:{t:'维修申请',s:'领班可自发申请',b:[
+  ['form',[
+   {l:'设备 / 位置',type:'select',opts:['空调','水管','灯光','收银机','其他']},
+   {l:'问题描述',ph:'如：大厅空调异响',req:1}
+  ],'提交申请','新建维修申请','维修申请已提交，店长将派单'],
+  ['list',[
+   {t:'大厅空调异响',s:'已提交 · 店长处理中',tag:['处理中','info']}
+  ],'我的申请'],
+  ['note','维修完工后由店长确认关闭，进度会在任务里提醒。']]},
+ cal:{t:'排班查看',s:'林晚晴 · 本周',b:[
+  ['table',['日期','班次','时间'],[['周一 22','排休','—'],['周二 23','晚班','16:30–23:00'],['周三 24','晚班','16:30–23:00'],['周四 25','晚班','16:30–23:00'],['周五 26','晚班','16:30–23:00'],['周六 27','早班','09:00–16:00'],['周日 28','排休','—']],'本周排班'],
+  ['note','如需调班，向店长提交申请，HR 同步备案。']]},
+ ok:{t:'考勤确认',s:'前厅 · 今日待确认 3 人',b:[
+  ['list',[
+   {t:'麦 · 服务员',s:'16:29 打卡 · 正常',ava:['麦','#D9703E'],tag:['待确认','info'],act:'确认',ok:'已确认麦的考勤'},
+   {t:'禾 · 服务员',s:'16:26 打卡 · 正常',ava:['禾','#8A6DA8'],tag:['待确认','info'],act:'确认',ok:'已确认禾的考勤'},
+   {t:'丁 · 吧台',s:'16:33 打卡 · 正常',ava:['丁','#B8841F'],tag:['待确认','info'],act:'确认',ok:'已确认丁的考勤'},
+   {t:'周 · 迎宾',s:'未打卡',ava:['周','#3E9A8E'],tag:['未到岗','warn']}
+  ],'今日考勤']]},
+ users:{t:'新人带训',s:'在带 2 人',b:[
+  ['list',[
+   {t:'小罗 · 服务员（第 5 天）',s:'带训：迎宾与点单流程',ava:['罗','#5B7DB1'],d:{t:'小罗 · 带训进度',s:'车立方店 · 服务员',b:[['prog','带训完成度','已完成 9 / 12 项',75,'还差：结账流程、客诉应对',''],['note','带训评价将同步 HR 考察记录。']]}},
+   {t:'小唐 · 迎宾（第 2 天）',s:'带训：仪容与引位',ava:['唐','#5E9456'],d:{t:'小唐 · 带训进度',s:'车立方店 · 迎宾',b:[['prog','带训完成度','已完成 3 / 12 项',25,'本周重点：引位与等位安抚',''],['note','带训评价将同步 HR 考察记录。']]}}
+  ],'在带新人']]},
+ tasks:{t:'任务',s:'今日待办 4 项',b:[
+  ['list',[
+   {t:'B 区巡台',s:'巡台检查 · 高峰前完成',tag:['待处理','warn'],act:'去巡台',go:'eye'},
+   {t:'客诉处理 2 条',s:'客诉处理',tag:['待处理','info'],act:'去处理',go:'msg'},
+   {t:'考勤确认 3 人',s:'考勤确认',tag:['待处理','info'],act:'去确认',go:'ok'},
+   {t:'闭店检查',s:'23:00 打烊后 · 须拍照留档',tag:['待处理','info'],act:'去完成',task:1,photo:1,ok:'闭店检查已完成'}
+  ],'今日任务']]},
+ appr:{t:'审批',s:'待我确认 3 项',b:[
+  ['list',[
+   {t:'交接班记录 · 中班',s:'备用金 ¥500 已核对',tag:['待确认','info'],act:'确认',ok:'已确认交接班记录'},
+   {t:'收台检查 · A 区',s:'麦提交 · 5 项全过',tag:['待确认','info'],act:'确认',ok:'已确认收台检查'},
+   {t:'新人带训周评 · 小罗',s:'带训第 5 天',tag:['待确认','info'],act:'确认',ok:'已确认带训周评'}
+  ],'待确认事项']]},
+ bill:{t:'工资条',s:'11 月（演示）',b:[
+  ['table',['项目','金额'],[['基本工资','¥4,200'],['岗位补贴','¥300'],['加班费（定额）','¥240'],['全勤奖','¥200'],['优秀员工奖（单列）','¥200'],['扣款','¥0'],['实发','¥5,140']],'11 月工资条'],
+  ['note','工资条如有疑问找 HR 核对；优秀员工奖每人 ¥200 单列显示。']]}
+},
+waiter:{
+ clock:{t:'打卡',s:'车立方店 · 定位围栏内',b:[
+  ['clock'],
+  ['table',['记录','状态'],[['上班打卡','待打卡'],['下班打卡','—'],['本月出勤','19 天 · 全勤进行中']],'今日打卡记录'],
+  ['note','员工自助打卡（定位围栏＋本人账号）有效，代打卡一律禁止；晚到申请与请假已并入打卡窗口一起办。']]},
+ photocam:{t:'收台拍照',s:'翻台后逐桌拍照留档',b:[
+  ['check',['A 区桌台收台拍照','B 区桌台收台拍照','桌面清洁与摆台复位','餐具补齐','遗留物品登记'],'提交收台记录','收台拍照已提交，领班可抽查','收台清单',{photo:1}],
+  ['note','收台拍照是前厅所有人的必备项；照片随记录留档，抽查不合格会提醒重做。']]},
+ photolock:{t:'闭店拍照',s:'打烊后闭店留档',b:[
+  ['check',['大厅全景拍照','后厨断电拍照','门窗落锁确认','收银机与备用金入柜'],'提交闭店记录','闭店拍照已提交','闭店清单',{photo:1}],
+  ['note','闭店拍照未提交会一直挂在领班与店长的待办里并标超时。']]},
+ cart:{t:'门店下单',s:'向中央厨房下单',b:[
+  ['form',[
+   {l:'选择品项（先选品类，再点名称）',type:'picker',reg:'waiter'},
+   {l:'数量',ph:'如：2 箱',req:1},
+   {l:'备注',type:'textarea',ph:'选填，如：晚市前送达'}
+  ],'提交订单','新建下单','下单成功，已发送中央厨房',null,'order'],
+  ['list',[
+   {t:'冻品毛肚 × 2 箱',s:'今日 09:12 · 已出货',tag:['已出货','ok']},
+   {t:'时令鲜蔬 × 15 kg',s:'今日 09:12 · 配送中',tag:['配送中','info']}
+  ],'近期订单'],
+  ['note','加品项先选品类再选名称；物品编码只在后台显示。']]},
+ cal:{t:'排休/调班',s:'麦秋 · 本周排班与申请',b:[
+  ['table',['日期','班次','时间'],[['周一 22','排休','—'],['周二 23','早班','08:00–16:30'],['周三 24','中班','11:00–19:30'],['周四 25','晚班','16:30–23:00'],['周五 26','晚班','16:30–23:00'],['周六 27','早班','08:00–16:30'],['周日 28','排休','—']],'本周排班'],
+  ['form',[
+   {l:'申请类型',type:'select',opts:['排休申请','调班申请']},
+   {l:'日期',type:'select',opts:['周六 27','周日 28','下周一']},
+   {l:'原因',type:'textarea',ph:'选填'}
+  ],'提交申请','排休/调班申请','申请已提交，店长审批后 HR 同步'],
+  ['list',[
+   {t:'调班申请 · 与禾对调周五晚班',s:'11-25 提交',tag:['处理中','info']},
+   {t:'排休申请 · 本月 14 日',s:'已批准',tag:['已批准','ok']}
+  ],'我的申请'],
+  ['note','月度排班通知会带上本人排班内容；请假沾上的排休日自动取消并入请假。']]},
+ fix:{t:'维修申请',s:'服务员可自发申请',b:[
+  ['form',[
+   {l:'设备 / 位置',type:'select',opts:['收银机','空调','水管','灯光','其他']},
+   {l:'问题描述',ph:'如：小票打印不出',req:1}
+  ],'提交申请','新建维修申请','维修申请已提交，店长将派单'],
+  ['list',[
+   {t:'收银机小票打印故障',s:'昨日提交 · 已派单',tag:['处理中','info']}
+  ],'我的申请'],
+  ['note','维修进度会在任务里提醒；完工后由店长确认关闭。']]},
+ bill:{t:'工资条',s:'11 月（演示）',b:[
+  ['table',['项目','金额'],[['基本工资','¥3,800'],['加班费（定额）','¥240'],['全勤奖','¥200'],['优秀员工奖（单列）','¥200'],['扣款','¥0'],['实发','¥4,440']],'11 月工资条'],
+  ['note','工资条如有疑问找 HR 核对；优秀员工奖每人 ¥200 单列显示。']]},
+ book:{t:'员工手册',s:'制度与 SOP（演示摘编）',b:[
+  ['list',[
+   {t:'考勤与打卡制度',s:'定位围栏＋本人账号',d:{t:'考勤制度',s:'员工手册 · 摘编',b:[['note','上下班须本人账号在门店围栏内打卡；代打卡、代登记一律禁止。迟到须登记说明，计入月度考勤。']]}},
+   {t:'请假制度',s:'病假只认 1 天 · 须附件',d:{t:'请假制度',s:'员工手册 · 摘编',b:[['note','病假只认 1 天且须附件，连续超过 1 天的部分按事假；排休不算病假、也不中断病假连续性。请假沾上的排休日自动取消并入请假。']]}},
+   {t:'收台与闭店 SOP',s:'拍照留档',d:{t:'收台与闭店 SOP',s:'员工手册 · 摘编',b:[['note','翻台后逐桌收台拍照；闭店须完成水电气关闭、门窗落锁并拍照上传，未提交会一直挂待办。']]}},
+   {t:'仪容与服务规范',s:'工牌 · 工服',d:{t:'仪容规范',s:'员工手册 · 摘编',b:[['note','上岗须着工服、佩戴工牌；遇客诉先安抚、再上报领班处理。']]}}
+  ],'手册章节'],
+  ['note','智能文档问答上线后，手册与 SOP 可在小程序内随问随答（大白话口径）。']]},
+ tasks:{t:'任务',s:'今日待办 7 项（节选）',b:[
+  ['list',[
+   {t:'收台拍照',s:'22:30 前完成',tag:['待处理','warn'],act:'去拍照',go:'photocam'},
+   {t:'闭店拍照',s:'23:00 打烊后',tag:['待处理','info'],act:'去拍照',go:'photolock'},
+   {t:'门店下单确认',s:'今日下单已提交中央厨房',tag:['待确认','info'],act:'完成',task:1,ok:'下单确认已提交'},
+   {t:'交接班签到',s:'晚班交接 · 备用金已核对',tag:['待处理','info'],act:'完成',task:1,ok:'交接签到已完成'}
+  ],'今日任务']]},
+ appr:{t:'审批',s:'待我确认 3 项',b:[
+  ['list',[
+   {t:'调班申请 · 禾与我对调周五晚班',s:'需本人确认',tag:['待确认','info'],act:'确认',ok:'已确认对调，待店长批准'},
+   {t:'排休申请结果 · 本月 14 日',s:'店长已批准 · 知悉确认',tag:['待确认','info'],act:'确认',ok:'已确认知悉'},
+   {t:'交接记录 · 午市',s:'备用金 ¥500 已核对',tag:['待确认','info'],act:'确认',ok:'已确认交接记录'}
+  ],'待确认事项']]}
+}
+};
+
+/* ---------- 弹层（通知 / 同班） ---------- */
+const sheet=el('sheet');
+let notifRole=null;
+function openSheet(html){ el('panel').innerHTML=html; sheet.classList.add('open'); }
+function closeSheet(){ sheet.classList.remove('open'); }
+el('mask').addEventListener('click',closeSheet);
+function openNotifs(role){
+  const cfg=ROLECFG[role];
+  notifRole=role;
+  openSheet(`<b style="font-size:18px;display:block;margin-bottom:6px">通知</b>`+
+    cfg.notifs.map((n,i)=>`<div class="p njump" data-njump="${i}"><span class="dot"></span>${n[0]}<small>${n[1]}</small></div>`).join('')+
+    `<button class="ghostbtn press" id="shClose">关闭</button>`);
+  el('shClose').onclick=closeSheet;
+  const c=el('role-'+role);
+  const bb=c.querySelector('[data-bellbadge]'); if(bb) bb.style.display='none';
+  const mn=c.querySelector('[data-menotif]'); if(mn) mn.textContent='全部已读';
+}
+function openMates(role){
+  const cfg=ROLECFG[role];
+  openSheet(`<b style="font-size:18px;display:block;margin-bottom:8px">${cfg.matesTitle}</b>`+
+    cfg.people.map(p=>`<div class="p"><i style="background:${p[1]}">${p[0]}</i>${p[2]}<small class="${p[3]==='已到岗'?'grn':''}">${p[3]}</small></div>`).join(''));
+}
+
+/* ---------- 任务详情弹层（v4 反馈 6：说明 + 上传照片/附件 + 备注 + 提交后才完成） ---------- */
+const STARTED=new Set();
+let taskCtx=null;
+function markRowDone(role,bi,ii){
+  const c=el('role-'+role);
+  const btn=c.querySelector(`.view.on [data-ract="${bi}:${ii}"]`);
+  if(!btn) return;
+  const row=btn.closest('.lrow');
+  if(row){ const st=row.querySelector('.st'); if(st){ st.className='st ok'; st.textContent='已完成'; } }
+  btn.disabled=true; btn.textContent='已完成'; btn.classList.remove('hot');
+}
+function openTaskSheet(role,pk,bi,ii,it){
+  taskCtx={role,pk,bi,ii,it};
+  openSheet(`<b style="font-size:18px;display:block;margin-bottom:4px">${it.t}</b>
+    <p class="note" style="margin:2px 0 4px">任务说明：${it.s||'按要求完成后提交。'}${it.photo?' 本任务为拍照类任务，须先上传照片才能提交。':''}</p>
+    <div class="upbox"><div class="upgrid" data-upgrid="sheet"><button class="upadd press" type="button" data-upadd="sheet">＋<span>加照片</span></button></div>
+    <input type="file" accept="image/*" multiple hidden data-upfile="sheet">
+    <p class="note">上传图片/附件（演示环境：仅本地预览，不上传服务器，可点 × 删除）。</p></div>
+    <div class="fld" style="margin-top:12px"><label>备注</label><textarea data-upnote placeholder="选填：完成情况说明"></textarea></div>
+    <button class="bigbtn press" data-upsubmit>提交完成</button>
+    <button class="ghostbtn press" id="shCloseT">取消</button>`);
+  el('shCloseT').onclick=closeSheet;
+}
+document.addEventListener('click',e=>{
+  const add=e.target.closest('[data-upadd]');
+  if(add){
+    const box=add.closest('.upbox');
+    const inp=box&&box.querySelector('[data-upfile]');
+    if(inp) inp.click();
+    return;
+  }
+  const del=e.target.closest('[data-updel]');
+  if(del){ const th=del.closest('.upth'); if(th) th.remove(); return; }
+  const sub=e.target.closest('[data-upsubmit]');
+  if(sub&&taskCtx){
+    const grid=document.querySelector('[data-upgrid="sheet"]');
+    const n=grid?grid.querySelectorAll('.upth').length:0;
+    if(taskCtx.it.photo&&n===0){ toast('请先上传照片再提交'); return; }
+    DONE.add(ck(taskCtx.role,taskCtx.pk,taskCtx.bi,taskCtx.ii));
+    markRowDone(taskCtx.role,taskCtx.bi,taskCtx.ii);
+    const msg=taskCtx.it.ok||'任务已完成';
+    taskCtx=null;
+    closeSheet(); vib(20); toast(msg);
+    return;
+  }
+});
+document.addEventListener('change',e=>{
+  const inp=e.target.closest('[data-upfile]');
+  if(!inp||!inp.files||!inp.files.length) return;
+  const box=inp.closest('.upbox');
+  const grid=box&&box.querySelector('[data-upgrid]');
+  if(!grid) return;
+  const addBtn=grid.querySelector('[data-upadd]');
+  [...inp.files].forEach(f=>{
+    if(!f.type||f.type.indexOf('image/')!==0) return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const th=document.createElement('span');
+      th.className='upth';
+      th.innerHTML=`<img alt="附件预览"><button class="updel" type="button" data-updel aria-label="删除">×</button>`;
+      th.querySelector('img').src=rd.result;
+      grid.insertBefore(th,addBtn);
+    };
+    rd.readAsDataURL(f);
+  });
+  inp.value='';
+});
+
+/* ---------- 二级页交互（事件委托） ---------- */
+function curBlocks(role){
+  const s=RSTATE[role];
+  return s.cur==='detail' ? {blocks:s.dblocks, pk:'__detail__'} : {blocks:s.blocks, pk:s.page};
+}
+function findItem(role,bi,ii){
+  const {blocks}=curBlocks(role);
+  const b=blocks&&blocks[bi];
+  return (b&&b[0]==='list') ? b[1][ii] : null;
+}
+document.addEventListener('click',e=>{
+  const wrap=e.target.closest('.rolewrap');
+  const role=wrap?wrap.id.slice(5):null;
+  const lo=e.target.closest('[data-logout]');
+  if(lo){ logout(); return; }
+  if(!wrap) return;
+  const pg=e.target.closest('[data-page]');
+  if(pg){ openPage(role,pg.dataset.page); return; }
+  const bk=e.target.closest('[data-rback]');
+  if(bk){ rBack(role); return; }
+  const nt=e.target.closest('[data-navtab]');
+  if(nt){ navTo(role,nt.dataset.navtab); return; }
+  const ra=e.target.closest('[data-ract]');
+  if(ra&&!ra.disabled){
+    const [bi,ii]=ra.dataset.ract.split(':').map(Number);
+    const {pk}=curBlocks(role);
+    const it=findItem(role,bi,ii);
+    if(it&&it.go){ openPage(role,it.go); return; }
+    const key=ck(role,pk,bi,ii);
+    if(it&&it.start&&!STARTED.has(key)){
+      STARTED.add(key);
+      ra.textContent='完成';
+      const row0=ra.closest('.lrow');
+      if(row0){ const st0=row0.querySelector('.st'); if(st0&&st0.textContent==='待开始'){ st0.className='st info'; st0.textContent='进行中'; } }
+      vib(15); toast(it.okStart||'已开始');
+      return;
+    }
+    if(it){ openCase(role,pk,bi,ii,it); return; }
+  }
+  const rd=e.target.closest('[data-rdetail]');
+  if(rd&&!e.target.closest('[data-ract]')){
+    const [bi,ii]=rd.dataset.rdetail.split(':').map(Number);
+    const it=findItem(role,bi,ii);
+    if(it&&it.d) openDetail(role,it.d);
+    return;
+  }
+  const lr=e.target.closest('.lrow');
+  if(lr&&!e.target.closest('button')){
+    const b=lr.querySelector('[data-ract]');
+    if(b&&!b.disabled){
+      const [bi,ii]=b.dataset.ract.split(':').map(Number);
+      const {pk}=curBlocks(role);
+      const it=findItem(role,bi,ii);
+      if(it&&!it.go&&!it.d){ openCase(role,pk,bi,ii,it); return; }
+    }
+  }
+  const ch=e.target.closest('[data-chk]');
+  if(ch){
+    const [bi,ii]=ch.dataset.chk.split(':').map(Number);
+    const {pk}=curBlocks(role);
+    const key=ck(role,pk,bi,ii);
+    if(DONE.has(key)) DONE.delete(key); else DONE.add(key);
+    ch.classList.toggle('on');
+    const kv=ch.closest('.kv');
+    const items=kv.querySelectorAll('[data-chk]');
+    const n=[...items].filter(x=>x.classList.contains('on')).length;
+    const cnt=kv.querySelector('[data-chkcnt]'); if(cnt) cnt.textContent=`已完成 ${n} / ${items.length}`;
+    const sub=kv.querySelector('[data-chksubmit]'); if(sub) sub.disabled=n<items.length;
+    return;
+  }
+  const cs=e.target.closest('[data-chksubmit]');
+  if(cs&&!cs.disabled){
+    const bi=Number(cs.dataset.chksubmit);
+    const {blocks}=curBlocks(role);
+    const b=blocks&&blocks[bi];
+    if(b&&b[5]&&b[5].photo){
+      const grid=cs.closest('.kv').querySelector('[data-upgrid]');
+      if(!grid||grid.querySelectorAll('.upth').length===0){ toast('请先上传照片再提交'); return; }
+    }
+    cs.disabled=true; cs.textContent='已提交';
+    vib(20); toast(b&&b[3]?b[3]:'已提交');
+    setTimeout(()=>rBack(role),650);
+    return;
+  }
+  if(e.target.closest('[data-bell]')){ openNotifs(role); return; }
+  if(e.target.closest('[data-mates]')){ openMates(role); return; }
+  const mp=e.target.closest('[data-mepage]');
+  if(mp){ openPage(role,mp.dataset.mepage); return; }
+  if(e.target.closest('[data-prog]')){ const p=ROLECFG[role].prog.page; if(p) openPage(role,p); return; }
+  const rp=e.target.closest('[data-ringpage]');
+  if(rp&&rp.dataset.ringpage){ openPage(role,rp.dataset.ringpage); return; }
+});
+/* ---------- v5：新增类入口的效果回写（提交后数据真变、回目标页可见） ---------- */
+function findBlk(P,page,type){ const bs=(P[page]||{}).b||[]; for(const b of bs){ if(b[0]===type) return b; } return null; }
+function handleFx(role,fx,vals){
+  const P=window.__PAGES[role]; if(!P) return;
+  if(fx.fx==='staffadd'){
+    const lb=findBlk(P,'folder','list');
+    if(lb) lb[1].push({t:vals[0]+' · '+vals[2],s:vals[1]+' · 电话 '+vals[3],ava:[(vals[0]||'新').charAt(0),'#8C7B66'],tag:['待发码','warn']});
+    openPage(role,'folder'); return;
+  }
+  if(fx.fx==='listadd'){
+    const lb=findBlk(P,fx.page,'list');
+    if(lb) lb[1].push(fx.mk(vals));
+    openPage(role,fx.page); return;
+  }
+  if(fx.fx==='tabadd'){
+    const tb=findBlk(P,fx.page,'table');
+    if(tb) tb[2].push(fx.mk(vals));
+    (fx.reg||[]).forEach(r=>{ const m=(window.PKREG||{})[r]; if(m&&vals[1]){ if(!m[vals[0]]) m[vals[0]]=[]; if(!m[vals[0]].includes(vals[1])) m[vals[0]].push(vals[1]); } });
+    openPage(role,fx.page); return;
+  }
+}
+/* 品项滚选：品类切换联动重建名称列表 + 点选回填 */
+document.addEventListener('change',e=>{
+  const sel=e.target.closest('[data-pkcat]'); if(!sel) return;
+  const box=sel.closest('[data-picker]'); const m=(window.PKREG||{})[box.dataset.reg]||{};
+  box.querySelector('[data-pklist]').innerHTML=(m[sel.value]||[]).map(n=>`<button type="button" class="pkitem" data-pkitem>${n}</button>`).join('');
+  box.querySelector('[data-pkval]').value='';
+  box.querySelector('[data-pkhint]').textContent='尚未选择品项（列表可滚动，点名称即可，不用打字）';
+});
+document.addEventListener('click',e=>{
+  const it=e.target.closest('[data-pkitem]'); if(!it) return;
+  const box=it.closest('[data-picker]'); if(!box) return;
+  box.querySelectorAll('[data-pkitem]').forEach(x=>x.classList.toggle('on',x===it));
+  box.querySelector('[data-pkval]').value=it.textContent;
+  box.querySelector('[data-pkhint]').textContent='已选：'+box.querySelector('[data-pkcat]').value+' · '+it.textContent;
+  vib(10);
+});
+/* 批量发码：一键办结本页全部待办行（状态同步进 DONE，返回再进不回退） */
+document.addEventListener('click',e=>{
+  const ba=e.target.closest('[data-bigact]'); if(!ba||ba.disabled) return;
+  const wrap=ba.closest('.rolewrap'); if(!wrap) return;
+  const role=wrap.id.slice(5); const ctx=curBlocks(role);
+  const body=ba.closest('[data-pbody],[data-dbody]'); let n=0;
+  body.querySelectorAll('[data-ract]').forEach(btn=>{
+    if(btn.disabled) return;
+    const parts=btn.dataset.ract.split(':').map(Number);
+    DONE.add(ck(role,ctx.pk,parts[0],parts[1]));
+    const row=btn.closest('.lrow'); const st=row&&row.querySelector('.st');
+    if(st){ st.className='st ok'; st.textContent='已完成'; }
+    btn.disabled=true; btn.textContent='已完成'; btn.classList.remove('hot'); n++;
+  });
+  ba.disabled=true; ba.textContent='已批量发码';
+  vib(20); toast('已批量发码 '+n+' 人，员工可凭码首登绑微信');
+});
+/* 门店下单：新增一行（克隆一行品项滚选 + 数量） */
+document.addEventListener('click',e=>{
+  const al=e.target.closest('[data-addline]'); if(!al) return;
+  const form=al.closest('form'); const lines=form&&form.querySelector('[data-lines]'); if(!lines) return;
+  const c=lines.querySelector('.ordline').cloneNode(true);
+  c.querySelectorAll('[data-pkitem]').forEach(x=>x.classList.remove('on'));
+  const hv=c.querySelector('[data-pkval]'); if(hv) hv.value='';
+  const hint=c.querySelector('[data-pkhint]'); if(hint) hint.textContent='尚未选择品项（列表可滚动，点名称即可，不用打字）';
+  c.querySelectorAll('input:not([type="hidden"])').forEach(i=>i.value='');
+  lines.appendChild(c); toast('已新增一行品项');
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-form]');
+  if(!f) return;
+  e.preventDefault();
+  const wrap=f.closest('.rolewrap'); if(!wrap) return;
+  const role=wrap.id.slice(5);
+  const req=f.querySelector('[data-req]');
+  if(req&&!req.value.trim()){
+    toast('请先填写：'+req.closest('.fld').querySelector('label').textContent);
+    req.focus(); return;
+  }
+  const {blocks}=curBlocks(role);
+  const b=blocks&&blocks[Number(f.dataset.form)];
+  const fx=b&&b[5];
+  if(fx){
+    const vals=[...f.querySelectorAll('select,input:not([type="hidden"]),textarea')].map(x=>x.value.trim());
+    handleFx(role,fx,vals);
+    vib(20); toast(b[4]||'提交成功');
+    return;
+  }
+  vib(20); toast(b&&b[4]?b[4]:'提交成功');
+  setTimeout(()=>rBack(role),650);
+});
+
+/* ---------- 登录 / 退出 / 七端切换 ---------- */
+let loginRole='super';
+function renderLoginRoles(){
+  el('lgRoles').innerHTML=ORDER.map(r=>`<button class="rchip ${r===loginRole?'on':''}" data-lrole="${r}">${ROLEMETA[r].chip}</button>`).join('');
+}
+el('lgRoles').addEventListener('click',e=>{
+  const b=e.target.closest('[data-lrole]'); if(!b) return;
+  loginRole=b.dataset.lrole; renderLoginRoles();
+});
+function activateRole(role){
+  ORDER.forEach(r=>{
+    const c=el('role-'+r);
+    if(r!=='super') renderRole(r);
+    c.style.display = r===role ? '' : 'none';
+  });
+  document.querySelectorAll('#swrow .sw[data-role]').forEach(x=>x.classList.toggle('on',x.dataset.role===role));
+  window.scrollTo(0,0);
+}
+function enterApp(role){
+  el('loginView').style.display='none';
+  el('appShell').style.display='';
+  activateRole(role);
+  toast('登录成功 · '+ROLEMETA[role].chip+'端');
+}
+function logout(){
+  el('appShell').style.display='none';
+  el('loginView').style.display='';
+  closeSheet();
+  window.scrollTo(0,0);
+}
+window.__logout=logout;
+el('lgBtn').addEventListener('click',()=>{
+  const u=el('lgUser').value.trim(), p=el('lgPass').value.trim();
+  if(!u||!p){
+    toast('请输入账号和密码');
+    const card=el('lgUser').closest('.lcard');
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    return;
+  }
+  enterApp(loginRole);
+});
+el('lgPass').addEventListener('keydown',e=>{ if(e.key==='Enter') el('lgBtn').click(); });
+el('wxBtn').addEventListener('click',()=>{ toast('微信授权成功'); setTimeout(()=>enterApp(loginRole),350); });
+document.querySelectorAll('#swrow .sw[data-role]').forEach(b=>b.addEventListener('click',()=>activateRole(b.dataset.role)));
+el('swOut').addEventListener('click',logout);
+
+/* ---------- 倒计时 ---------- */
+setInterval(()=>{
+  document.querySelectorAll('[data-cd]').forEach(elm=>{
+    if(elm.offsetParent===null) return;
+    if(elm._left==null) elm._left=Number(elm.dataset.cd);
+    elm._left=elm._left>0?elm._left-1:Number(elm.dataset.cd);
+    elm.textContent=fmt(elm._left);
+  });
+},1000);
+
+/* ---------- 初始化 ---------- */
+el('loginScene').innerHTML='<div class="hero" data-s="morning" style="border-radius:0;box-shadow:none;padding:8px 0 2px">'+sceneSVG('荣小助手','morning','shop')+'</div>';
+
+/* ---------- v6 三级详情窗 · 通用案件窗引擎（叠加层机制，复用既有 sheet；框架不动） ----------
+   统一结构：标题＋状态 → 明细 → 意见链（门店/HR/申请人）→ 附件（病假必显附件位）→ 处理记录 → 批复/处理区。
+   审批类：批准/驳回双钮＋意见框（驳回必填）；考勤异常：处理方式三选一必选；任务类：并入 v4 上传流程；
+   发码类：确认发码＋作废口径说明；其余待办：处理说明＋确认。提交后状态/意见/记录全部回写。 */
+const CASEXTRA={
+ 'hr|usercheck|禾 · 考察期周五到期':{meta:[['考察周期','第 1–4 周（11-03 起）'],['技能考核','通过 · 85 分'],['带训评价','优（带训人：林晚晴）'],['出勤','考察期全勤']],ops:[{who:'门店意见 · 丁一（店长）',time:'昨日',text:'服务主动、翻台配合好，高峰期顶岗及时，建议按期转正。'},{who:'HR 意见',time:'今日',text:'考察材料齐全；考察终审由超级管理员确认后生效。'}]},
+ 'hr|appr|转正申请 · 禾':{meta:[['考察周期','第 1–4 周'],['技能考核','通过 · 85 分'],['带训评价','优']],ops:[{who:'门店意见 · 丁一（店长）',time:'昨日',text:'表现稳定，建议按期转正。'},{who:'HR 意见',time:'今日',text:'材料齐全，待终审。'}]},
+ 'hr|leave|禾 · 病假':{att:'病假证明 × 1（医院假条照片，已上传）',meta:[['请假类型','病假'],['天数','1 天'],['附件校验','已交附件，符合「病假须附件」口径']],ops:[{who:'门店意见 · 丁一（店长）',time:'今日',text:'已核对假条，同意请假。'}]},
+ 'hr|leave|麦 · 病假':{att:'病假证明 × 1（医院假条照片，已上传）',meta:[['请假类型','病假 3 天'],['口径处理','病假只认 1 天，余 2 天按事假算']],ops:[{who:'HR 意见',time:'今日',text:'按定版口径办理：认 1 天病假，其余 2 天转事假。'}]},
+ 'hr|leave|丁 · 事假':{meta:[['请假类型','事假'],['天数','2 天（12-01 至 12-02）']]},
+ 'hr|appr|入职申请 · 王':{meta:[['应聘岗位','服务员 · 车立方店'],['试岗期','3 天'],['资料','身份证 / 健康证 已收齐']],ops:[{who:'门店意见 · 丁一（店长）',time:'今日',text:'晚市缺 1 名服务员，面试通过，建议录用。'},{who:'HR 意见',time:'今日',text:'资料初审齐全。'}]},
+ 'hr|clockalert|何师傅':{meta:[['应打卡','06:00（早班）'],['实际打卡','06:12 · 迟到 12 分钟'],['打卡定位','中央厨房围栏内']],ops:[{who:'员工说明 · 何师傅',time:'今日 06:20',text:'路上堵车，已提前在群里报备。'}]},
+ 'hr|clockalert|麦 · 未打卡':{meta:[['应打卡','06:00（早班）'],['实际打卡','未打卡'],['打卡定位','—']],ops:[{who:'员工说明 · 麦',time:'今日 07:05',text:'手机没电关机，到店后已口头说明，申请补卡。'}]},
+ 'hr|clockalert|周 · 缺卡':{meta:[['应打卡','晚班 16:30 / 23:00'],['实际打卡','上班卡已打 · 缺下班卡'],['打卡定位','车立方店围栏内']],ops:[{who:'员工说明 · 周',time:'今日',text:'闭店忙完忘记打下班卡。'}]},
+ 'hr|clockalert|林 · 早退':{meta:[['应打卡','晚班至 23:00'],['实际打卡','22:52 离店 · 早退 8 分钟'],['打卡定位','车立方店围栏内']],ops:[{who:'员工说明 · 林',time:'今日',text:'家里有事，已提前向领班报备。'}]},
+ 'manager|receipt|维修水电':{att:'发票照片 × 1（已上传）',meta:[['报账金额','¥186'],['报账人','林（领班）'],['归属','车立方店 · 维修类']],ops:[{who:'报账人说明',time:'昨日',text:'大厅水管接口更换，附发票原件照片。'}]},
+ 'manager|receipt|保洁用品':{att:'发票照片 × 1（已上传）',meta:[['报账金额','¥240'],['报账人','周（保洁）'],['归属','车立方店 · 物料类']]},
+ 'manager|appr|请假 · 禾 病假':{att:'病假证明 × 1（已上传）',meta:[['请假类型','病假'],['天数','1 天']]}
+};
+function caseExtra(role,pk,it){ for(const k in CASEXTRA){ const p=k.split('|'); if(p[0]===role&&p[1]===pk&&it.t.indexOf(p[2])>=0) return CASEXTRA[k]; } return null; }
+function caseKind(role,pk,it){
+  if(pk==='clockalert') return 'attend';
+  if(it.task) return 'task';
+  if(it.act==='发码') return 'issue';
+  if(pk==='appr'||pk==='leave') return 'approval';
+  if(['批准','同意','审批','转正确认','确认领用'].indexOf(it.act)>=0) return 'approval';
+  if(pk==='bill'&&it.act==='确认') return 'approval';
+  if(pk==='cal'&&(it.act==='确认'||it.act==='确认调班')) return 'approval';
+  return 'handle';
+}
+function defaultOps(kind,it){
+  if(kind==='approval') return [{who:'申请人',time:'今日',text:it.s||'已提交申请，等待批复。'},{who:'门店意见',time:'今日',text:'门店已核实情况，同意上报。'},{who:'HR 意见',time:'今日',text:'材料已初审，符合现行口径。'}];
+  if(kind==='attend') return [{who:'员工说明',time:'今日',text:'已在小程序提交情况说明（见明细）。'}];
+  return [{who:'提交人',time:'今日',text:it.s||'已提交，等待处理。'}];
+}
+function caseData(role,pk,it){
+  const ex=caseExtra(role,pk,it)||{};
+  const kind=caseKind(role,pk,it);
+  const meta=[['事项',it.t]];
+  if(it.s) meta.push(['说明',it.s]);
+  if(it.tag) meta.push(['当前状态',it.tag[0]]);
+  if(it.d&&(it.d.b||[])) it.d.b.forEach(b=>{ if(b[0]==='table') (b[2]||[]).forEach(r=>meta.push([r[0],r[1]])); });
+  (ex.meta||[]).forEach(r=>{ const i=meta.findIndex(m=>m[0]===r[0]); if(i>=0) meta[i]=r; else meta.push(r); });
+  const ops=(ex.ops||defaultOps(kind,it)).concat(it._ops||[]);
+  const recs=(ex.recs||[{time:'今日',text:'事项提交，流转至当前处理人'}]).concat(it._recs||[]);
+  return {kind,meta,ops,att:ex.att||null,recs};
+}
+let caseCtx=null;
+function openCase(role,pk,bi,ii,it){
+  const d=caseData(role,pk,it);
+  caseCtx={role,pk,bi,ii,it,kind:d.kind};
+  const stTxt=it.tag?it.tag[0]:'待处理';
+  let act='';
+  if(d.kind==='approval'){
+    act=`<div class="fld" style="margin-top:14px"><label>批复意见</label><textarea data-csop placeholder="填写批复意见（驳回必填）"></textarea></div>
+    <div class="cs-foot"><button class="csrej press" data-caserej>驳回</button><button class="bigbtn press" data-caseok>批准</button></div>`;
+  }else if(d.kind==='attend'){
+    act=`<div class="cs-sec"><h5>处理方式（必选）</h5>
+    ${['登记说明 · 计入月度考勤汇总','按异常计 · 扣当月全勤','补卡通过 · 不计异常'].map(w=>`<label class="csradio"><input type="radio" name="csatt" value="${w}">${w}</label>`).join('')}
+    </div><button class="bigbtn press" data-caseok>确认处理</button>`;
+  }else if(d.kind==='task'){
+    taskCtx={role,pk,bi,ii,it};
+    act=`<div class="upbox" style="margin-top:14px"><div class="upgrid" data-upgrid="sheet"><button class="upadd press" type="button" data-upadd="sheet">＋<span>加照片</span></button></div>
+    <input type="file" accept="image/*" multiple hidden data-upfile="sheet">
+    <p class="note">上传图片/附件（演示环境：仅本地预览，不上传服务器，可点 × 删除）。${it.photo?' 本任务为拍照类任务，须先上传照片才能提交。':''}</p></div>
+    <div class="fld" style="margin-top:12px"><label>备注</label><textarea data-upnote placeholder="选填：完成情况说明"></textarea></div>
+    <button class="bigbtn press" data-upsubmit>提交完成</button>`;
+  }else if(d.kind==='issue'){
+    act=`<p class="note" style="margin-top:12px">发码即生成一次性初始码；员工首登绑微信成功后初始码立即作废，此后只能用绑定微信登录。</p>
+    <button class="bigbtn press" data-caseok>确认发码</button>`;
+  }else{
+    act=`<div class="fld" style="margin-top:14px"><label>处理说明（选填）</label><textarea data-csop placeholder="如：已电话确认、已安排处理"></textarea></div>
+    <button class="bigbtn press" data-caseok>${it.act||'确认处理'}</button>`;
+  }
+  openSheet(`<div class="cs-t">${it.t}<span class="st ${it.tag?(it.tag[1]||'info'):''}">${stTxt}</span></div>
+  <div class="cs-sec"><h5>明细</h5>${d.meta.map(r=>`<div class="cs-kv"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>
+  <div class="cs-sec"><h5>意见链</h5>${d.ops.map(o=>`<div class="cs-op"><b>${o.who}</b><small>${o.time||''}</small><p>${o.text}</p></div>`).join('')}</div>
+  <div class="cs-sec"><h5>附件</h5>${d.att?`<div class="cs-att"><svg class="i"><use href="#file"/></svg><span>${d.att}</span></div>`:'<div class="cs-none">无附件</div>'}</div>
+  <div class="cs-sec"><h5>处理记录</h5>${d.recs.map(r=>`<div class="cs-rec"><span>${r.time}</span><div>${r.text}</div></div>`).join('')}</div>
+  ${act}
+  <button class="ghostbtn press" id="csClose">关闭</button>`);
+  el('csClose').onclick=()=>{ caseCtx=null; closeSheet(); };
+}
+function finishCase(res){
+  if(!caseCtx) return;
+  const {role,pk,bi,ii,it,kind}=caseCtx;
+  const opEl=document.querySelector('[data-csop]');
+  const op=opEl?opEl.value.trim():'';
+  if(res==='reject'&&!op){ toast('驳回必须填写批复意见'); if(opEl){ opEl.classList.remove('shake'); void opEl.offsetWidth; opEl.classList.add('shake'); opEl.focus(); } return; }
+  let attWay='';
+  if(kind==='attend'){ const sel=document.querySelector('input[name="csatt"]:checked'); if(!sel){ toast('请先选择处理方式'); return; } attWay=sel.value; }
+  const key=ck(role,pk,bi,ii);
+  if(res==='reject') REJ.add(key); else DONE.add(key);
+  it._ops=it._ops||[]; it._recs=it._recs||[];
+  if(op) it._ops.push({who:res==='reject'?'我的批复（驳回）':'我的批复',time:'刚刚',text:op});
+  it._recs.push({time:'刚刚',text:res==='reject'?'已驳回':kind==='attend'?('已处理：'+attWay):(it.ok||'已处理')});
+  const c=el('role-'+role);
+  const btn=c.querySelector(`.view.on [data-ract="${bi}:${ii}"]`);
+  if(btn){ const row=btn.closest('.lrow'); if(row){ const st=row.querySelector('.st'); if(st){ st.className='st '+(res==='reject'?'rej':'ok'); st.textContent=res==='reject'?'已驳回':'已完成'; } } btn.disabled=true; btn.textContent=res==='reject'?'已驳回':'已完成'; btn.classList.remove('hot'); }
+  caseCtx=null; closeSheet(); vib(20);
+  toast(res==='reject'?'已驳回，已通知申请人':(it.ok||'已处理'));
+}
+const NOTIFMAP={
+ hr:[{p:'userplus',m:'王 · 车立方'},{p:'clockalert',m:'何师傅'},{p:'usercheck',m:'禾 · 考察期周五到期'}],
+ manager:[{p:'cal',m:'晚市缺 1 人'},{p:'appr',m:'报账 · 维修水电'},{p:'cart'}],
+ kitchen:[{p:'truck',m:'花柯店出货单'},{p:'clipcheck',m:'花柯店领用'},{p:'box'}],
+ prep:[{p:'cut',m:'土豆丝'},{p:'scale'},{p:'loss'}],
+ leader:[{p:'eye'},{p:'msg',m:'上菜慢'},{p:'swap'}],
+ waiter:[{p:'photocam'},{p:'cal'},{p:'bill'}]
+};
+function jumpCase(role,pk,sub){
+  const p=(window.__PAGES[role]||{})[pk]; if(!p) return;
+  (p.b||[]).forEach((b,bi)=>{ if(b[0]==='list'){ const ii=(b[1]||[]).findIndex(x=>x.t.indexOf(sub)>=0); if(ii>=0) openCase(role,pk,bi,ii,b[1][ii]); } });
+}
+document.addEventListener('click',e=>{
+  const ok=e.target.closest('[data-caseok]');
+  if(ok){ finishCase('ok'); return; }
+  const rj=e.target.closest('[data-caserej]');
+  if(rj){ finishCase('reject'); return; }
+  const nj=e.target.closest('[data-njump]');
+  if(nj&&notifRole){
+    const m=(NOTIFMAP[notifRole]||[])[Number(nj.dataset.njump)];
+    const role=notifRole; notifRole=null;
+    closeSheet();
+    if(m){ openPage(role,m.p); if(m.m) jumpCase(role,m.p,m.m); }
+    return;
+  }
+});
+renderLoginRoles();
+})();
+</script>
+
+<script>
+/* ================= 超级端逻辑（迁自 v2，功能入口改为真页面） ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let tt2; const toast2=m=>{const t=$('#toast');t.textContent=m;t.classList.add('s');clearTimeout(tt2);tt2=setTimeout(()=>t.classList.remove('s'),1800)};
+const vib2=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+
+/* ---------- 视图导航 ---------- */
+let cur='v-home', stack=[];
+function show(id){
+  $$('#role-super .view').forEach(v=>v.classList.toggle('on',v.id===id));
+  cur=id;
+  $$('#superNav .ntab').forEach(t=>t.classList.toggle('on',t.dataset.nav===id));
+  window.scrollTo(0,0);
+}
+function go(id){ if(id!==cur){ stack.push(cur); show(id); } }
+function back(){ show(stack.pop()||'v-home'); }
+$$('#role-super [data-back]').forEach(b=>b.onclick=back);
+$$('#superNav .ntab').forEach(t=>t.onclick=()=>{ stack=[]; show(t.dataset.nav); });
+
+/* ---------- 常用功能（全部接真页面） ---------- */
+const FUNCS=[
+ ['chart','经营分析','v-detail'],
+ ['store','门店管理','v-stores'],
+ ['task','任务中心','v-todos'],
+ ['box','库存管理','v-inv'],
+ ['users','员工管理','v-staff'],
+ ['usercheck','人事总览','v-hr'],
+ ['file','报表中心','v-reports'],
+ ['gear','系统设置','v-settings'],
+];
+const funcHTML=FUNCS.map(f=>`<button class="func press" data-fn="${f[0]}"><span class="sq"><svg class="i"><use href="#${f[0]}"/></svg></span>${f[1]}</button>`).join('');
+$('#funcGrid').innerHTML=funcHTML;
+$('#funcGrid2').innerHTML=funcHTML;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#role-super [data-fn]');
+  if(b){ const f=FUNCS.find(x=>x[0]===b.dataset.fn); if(f) go(f[2]); }
+  const g=e.target.closest('#role-super [data-go]');
+  if(g) go(g.dataset.go);
+});
+
+/* ---------- 营业额明细 / 单店分析 ---------- */
+function barsHTML(arr){const mx=Math.max(...arr);return arr.map((v,i)=>`<div class="b"><i style="height:${Math.max(6,Math.round(v/mx*100))}%"></i><span>${9+i}时</span></div>`).join('')}
+$('#hourBars').innerHTML=barsHTML([12,20,52,78,36,20,30,64,96,110,72,40]);
+const STORES={
+ huake:{name:'花柯店',amt:'¥18,240',delta:'+15.6%',note:'晚市占比最高（51%），套餐拉动客单价；今日毛利率 61.2%，三店第一。',
+   rows:[['营业额','¥18,240'],['较昨日','+15.6%'],['客单价','¥86'],['翻台率','3.1 次'],['毛利率','61.2%']],
+   dishes:[['精品毛肚火锅','¥6,240'],['鲜虾滑','¥3,180'],['招牌冰粉','¥1,460']],bars:[8,14,38,62,30,18,26,55,88,100,64,34]},
+ chelifang:{name:'车立方店',amt:'¥16,840',delta:'+8.2%',note:'午市翻台率较上周下降 6%（见 AI 分析）；晚市稳定，今日毛利率 59.8%。',
+   rows:[['营业额','¥16,840'],['较昨日','+8.2%'],['客单价','¥79'],['翻台率','2.8 次'],['毛利率','59.8%']],
+   dishes:[['江湖毛血旺','¥4,860'],['干锅排骨','¥2,940'],['酸梅汤','¥1,120']],bars:[10,18,44,58,26,16,24,50,80,92,58,30]},
+ xiaoman:{name:'小满 · 汇泰新天地',amt:'¥13,540',delta:'+11.8%',note:'招牌菜毛利下滑 2.1 个百分点待复核；家庭客群占比上升，今日毛利率 60.5%。',
+   rows:[['营业额','¥13,540'],['较昨日','+11.8%'],['客单价','¥92'],['翻台率','2.4 次'],['毛利率','60.5%']],
+   dishes:[['小满招牌牛肉','¥3,980'],['桂花糯米藕','¥1,760'],['时令鲜蔬拼盘','¥1,240']],bars:[6,12,30,48,24,14,20,44,72,86,52,28]},
+};
+function openStore(k){
+  const s=STORES[k]; if(!s)return;
+  $('#stName').textContent=s.name+' · 单店分析';
+  $('#stAmt').innerHTML=`今日营业额 ${s.amt} <span class="up">较昨日 ${s.delta}</span>`;
+  $('#stBars').innerHTML=barsHTML(s.bars);
+  $('#stNote').textContent=s.note;
+  $('#stTable').innerHTML=s.rows.map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('');
+  $('#stDishes').innerHTML=s.dishes.map((d,i)=>`<tr><td>${i+1}. ${d[0]}</td><td class="r">${d[1]}</td></tr>`).join('');
+  go('v-store');
+}
+$('#revCard').onclick=()=>go('v-detail');
+$$('.store').forEach(b=>b.onclick=e=>{e.stopPropagation(); openStore(b.dataset.store);});
+$$('#storeList [data-store]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.store==='kitchen'){
+    openSheet(`<b style="font-size:18px;display:block;margin-bottom:6px">中央厨房</b>
+      <div class="p"><span class="dot"></span>今日出货 15 单（已出 9 · 待出 6）<small>09:00 发车</small></div>
+      <div class="p"><span class="dot"></span>今日盘点差 −¥126 待核对<small>待处理</small></div>
+      <div class="p"><span class="dot"></span>在岗 9 人 · 独立核算<small></small></div>
+      <button class="ghostbtn press" id="shClose3">关闭</button>`);
+    $('#shClose3').onclick=closeSheet;
+  } else openStore(b.dataset.store);
+});
+$('#invRisk').onclick=()=>go('v-risk');
+
+/* ---------- v5 新增类入口：新增员工 / 添加品类 / 添加品项（超级端） ---------- */
+$('#staffAdd').onclick=()=>{
+  openSheet(`<b style="font-size:18px;display:block;margin-bottom:10px">新增员工（演示）</b>
+    <div class="fld"><label>姓名</label><input id="saName" placeholder="如：小赵"></div>
+    <div class="fld"><label>门店</label><select id="saStore"><option>花柯店</option><option>车立方店</option><option>小满 · 汇泰</option><option>中央厨房</option></select></div>
+    <div class="fld"><label>岗位</label><input id="saJob" placeholder="如：服务员"></div>
+    <button class="bigbtn press" id="saSubmit">保存员工</button>
+    <button class="ghostbtn press" id="saClose">取消</button>`);
+  $('#saClose').onclick=closeSheet;
+  $('#saSubmit').onclick=()=>{
+    const n=$('#saName').value.trim(); if(!n){ toast2('请先填写姓名'); return; }
+    const j=$('#saJob').value.trim()||'员工', s=$('#saStore').value;
+    const row=document.createElement('div'); row.className='lrow';
+    row.innerHTML=`<span class="tx"><b>${n} · 刚新增</b><small>${s} · ${j} · 待 HR 发码</small></span><span class="st warn">待发码</span>`;
+    $('#staffDynKv').appendChild(row);
+    closeSheet(); toast2('已新增员工：'+n+'（待 HR 发码）'); vib2(20);
+  };
+};
+$('#invAddCat').onclick=()=>{
+  openSheet(`<b style="font-size:18px;display:block;margin-bottom:10px">添加品类（演示）</b>
+    <div class="fld"><label>品类名称</label><input id="icName" placeholder="如：半成品"></div>
+    <button class="bigbtn press" id="icSubmit">添加品类</button>
+    <button class="ghostbtn press" id="icClose">取消</button>`);
+  $('#icClose').onclick=closeSheet;
+  $('#icSubmit').onclick=()=>{
+    const n=$('#icName').value.trim(); if(!n){ toast2('请先填写品类名称'); return; }
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${n}（新品类）</td><td class="r">—</td><td class="r">—</td><td class="r">—</td>`;
+    $('#invTable').appendChild(tr);
+    Object.values(window.PKREG||{}).forEach(m=>{ if(m&&!(n in m)) m[n]=[]; });
+    closeSheet(); toast2('已添加品类：'+n+'（下单品类已同步）'); vib2(20);
+  };
+};
+$('#invAddItem').onclick=()=>{
+  const cats=Object.keys((window.PKREG||{}).manager||{});
+  openSheet(`<b style="font-size:18px;display:block;margin-bottom:10px">添加品项（演示）</b>
+    <div class="fld"><label>所属品类</label><select id="iiCat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
+    <div class="fld"><label>品项名称</label><input id="iiName" placeholder="如：鲜鸭肠"></div>
+    <button class="bigbtn press" id="iiSubmit">添加品项</button>
+    <button class="ghostbtn press" id="iiClose">取消</button>`);
+  $('#iiClose').onclick=closeSheet;
+  $('#iiSubmit').onclick=()=>{
+    const n=$('#iiName').value.trim(), c=$('#iiCat').value;
+    if(!n){ toast2('请先填写品项名称'); return; }
+    Object.values(window.PKREG||{}).forEach(m=>{ if(m&&m[c]&&!m[c].includes(n)) m[c].push(n); });
+    const row=document.createElement('div'); row.className='lrow';
+    row.innerHTML=`<span class="tx"><b>${n}</b><small>${c} · 刚添加</small></span><span class="st info">${c}</span>`;
+    $('#invItems').appendChild(row);
+    closeSheet(); toast2('已添加品项：'+n+'（下单滚选可选）'); vib2(20);
+  };
+};
+
+/* ---------- 待办处理（状态真变） ---------- */
+const doneSet=new Set();
+function refreshBadges(){
+  const n=3-doneSet.size, badge=$('#navBadge');
+  badge.textContent=n; badge.style.display=n?'grid':'none';
+  $('#todoCount').textContent = n? `${n} 项待处理（演示数据）` : '全部处理完毕';
+}
+function markDone(key,label){
+  if(doneSet.has(key)) return; doneSet.add(key);
+  $$(`[data-todo="${key}"]`).forEach(row=>{
+    const tag=row.querySelector('.tag'); tag.className='tag done'; tag.textContent='已完成';
+    const btn=row.querySelector('[data-act]'); if(btn){ btn.disabled=true; btn.textContent='已完成'; btn.classList.remove('hot'); }
+  });
+  refreshBadges(); toast2(label);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#role-super [data-act]'); if(!b||b.disabled) return;
+  if(b.dataset.act==='stock') go('v-risk');
+  else if(b.dataset.act==='hire'){ openHireCase(); }
+  else if(b.dataset.act==='patrol') go('v-patrol');
+});
+$('#allTodos').onclick=()=>go('v-todos');
+$$('#role-super [data-set]').forEach(b=>b.onclick=()=>{ b.classList.toggle('on'); toast2('设置已'+(b.classList.contains('on')?'开启':'关闭')+'（演示）'); vib2(10); });
+$('#allFuncs').onclick=()=>go('v-allfunc');
+
+/* ---------- 风险预警 ---------- */
+let riskDone=false;
+$('#riskCard').onclick=()=>{ if(!riskDone) go('v-risk'); };
+$('#riskMore').onclick=e=>{ e.stopPropagation(); if(!riskDone) go('v-risk'); };
+$('#riskHandle').onclick=()=>{
+  riskDone=true;
+  const hb=$('#riskHandle'); hb.disabled=true; hb.textContent='已生成补货任务';
+  $('#riskCard').classList.add('ok');
+  $('#riskTitle').textContent='暂无风险预警';
+  $('#riskDesc').textContent='花柯店补货任务已生成，中央厨房待接单';
+  $('#riskMore').style.display='none';
+  markDone('stock','已生成花柯店补货任务'); vib2(20);
+};
+$('#riskIgnore').onclick=()=>{ toast2('已暂缓，可在风险详情中再次处理'); back(); };
+
+/* ---------- 巡店检查 ---------- */
+const pchecks=$$('#patrolList .chk');
+function patrolUpd(){
+  const n=pchecks.filter(c=>c.classList.contains('on')).length;
+  $('#patrolCnt').textContent=`已完成 ${n} / ${pchecks.length}`;
+  $('#patrolDone').disabled = n<pchecks.length;
+}
+pchecks.forEach(c=>c.onclick=()=>{ c.classList.toggle('on'); patrolUpd(); });
+patrolUpd();
+$('#patrolDone').onclick=()=>{ markDone('patrol','今日巡店检查已完成'); back(); };
+
+/* ---------- 通知 / 扫码弹层 ---------- */
+const sheetEl=$('#sheet');
+function openSheet(html){ $('#panel').innerHTML=html; sheetEl.classList.add('open'); }
+function closeSheet(){ sheetEl.classList.remove('open'); }
+$('#mask').onclick=closeSheet;
+$('#btnBell').onclick=()=>{
+  openSheet(`<b style="font-size:18px;display:block;margin-bottom:6px">通知</b>
+    <div class="p njump" data-snjump="0"><span class="dot"></span>花柯店食材库存低于安全线<small>09:30</small></div>
+    <div class="p njump" data-snjump="1"><span class="dot"></span>张三入职申请待审批<small>10:00</small></div>
+    <div class="p njump" data-snjump="2"><span class="dot"></span>本周经营周报已生成<small>昨日</small></div>
+    <button class="ghostbtn press" id="shClose">关闭</button>`);
+  $('#shClose').onclick=closeSheet;
+  $('#bellBadge').style.display='none';
+  const mn=$('#meNotify'); if(mn) mn.textContent='全部已读';
+};
+$('#btnScan').onclick=()=>{
+  openSheet(`<b style="font-size:18px;display:block;margin-bottom:6px">扫码绑定设备</b>
+    <p class="note">演示环境：正式版将调用摄像头扫描门店设备二维码（打印机 / 云音箱 / 巡检点位）完成绑定。此处为入口流程占位，弹窗可正常关闭。</p>
+    <button class="ghostbtn press" id="shClose2">知道了</button>`);
+  $('#shClose2').onclick=closeSheet;
+};
+
+/* ---------- 我的 ---------- */
+const MEACT={
+  stores:()=>go('v-stores'),
+  notify:()=>$('#btnBell').click(),
+  bill:()=>toast2('管理费合计 ¥12,000/月，三店分账规则已生效（演示）'),
+  gear:()=>toast2('系统设置（原型）：账号与门店参数即将开放'),
+  logout:()=>{ if(window.__logout) window.__logout(); },
+};
+$$('#v-me [data-me]').forEach(b=>b.onclick=()=>{ const f=MEACT[b.dataset.me]; if(f) f(); });
+
+/* ---------- 人事总览（超级端直接办 HR 的活 · v4 反馈 4） ---------- */
+const HRDET={
+  luo:`<b style="font-size:18px;display:block;margin-bottom:6px">罗 · 考察进度</b>
+    <div class="p"><span class="dot"></span>岗位：花柯店服务员<small>考察第 2 周</small></div>
+    <div class="p"><span class="dot"></span>出勤：缺勤 1 天（事假）<small></small></div>
+    <div class="p"><span class="dot"></span>带训评价：良<small></small></div>
+    <div class="p"><span class="dot"></span>技能考核：待安排（下周三午市前）<small>待办</small></div>
+    <button class="ghostbtn press" id="shCloseHr1">关闭</button>`,
+  chen:`<b style="font-size:18px;display:block;margin-bottom:6px">陈 · 离职流转</b>
+    <div class="p"><span class="dot"></span>离职批准：已完成<small></small></div>
+    <div class="p"><span class="dot"></span>到期转受限：11-30 自动执行<small></small></div>
+    <div class="p"><span class="dot"></span>转停用：受限后自动执行<small></small></div>
+    <div class="p"><span class="dot"></span>HR 只收通知，不做最后确认；全程留痕可查<small></small></div>
+    <button class="ghostbtn press" id="shCloseHr2">关闭</button>`
+};
+/* ---------- v6 超级端三级详情窗（与五端同一套案件窗结构与样式） ---------- */
+let csCtxS=null;
+function csSecs(o){
+  const meta=(o.meta||[]).map(r=>`<div class="cs-kv"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
+  const ops=(o.ops||[]).map(p=>`<div class="cs-op"><b>${p[0]}</b><small>${p[1]||''}</small><p>${p[2]}</p></div>`).join('');
+  const recs=(o.recs||[]).map(r=>`<div class="cs-rec"><span>${r[0]}</span><div>${r[1]}</div></div>`).join('');
+  return `<div class="cs-sec"><h5>明细</h5>${meta}</div>`
+    +(ops?`<div class="cs-sec"><h5>意见链</h5>${ops}</div>`:'')
+    +`<div class="cs-sec"><h5>附件</h5>${o.att?`<div class="cs-att"><svg class="i"><use href="#file"/></svg><span>${o.att}</span></div>`:'<div class="cs-none">无附件</div>'}</div>`
+    +(recs?`<div class="cs-sec"><h5>处理记录</h5>${recs}</div>`:'');
+}
+function openCaseS(o){
+  csCtxS=o;
+  let act='';
+  if(o.kind==='approval'){
+    act=`<div class="fld" style="margin-top:14px"><label>批复意见</label><textarea id="csOpS" placeholder="填写批复意见（驳回必填）"></textarea></div>
+    <div class="cs-foot"><button class="csrej press" id="csRejS">驳回</button><button class="bigbtn press" id="csOkS">批准</button></div>`;
+  }else if(o.kind==='attend'){
+    act=`<div class="cs-sec"><h5>处理方式（必选）</h5>${['登记说明 · 计入月度考勤汇总','按异常计 · 扣当月全勤','补卡通过 · 不计异常'].map(w=>`<label class="csradio"><input type="radio" name="csattS" value="${w}">${w}</label>`).join('')}</div>
+    <button class="bigbtn press" id="csOkS">确认处理</button>`;
+  }else if(o.kind==='issue'){
+    act=`<p class="note" style="margin-top:12px">发码即生成一次性初始码；员工首登绑微信成功后初始码立即作废，此后只能用绑定微信登录。</p><button class="bigbtn press" id="csOkS">确认发码</button>`;
+  }else if(o.kind==='handle'){
+    act=`<div class="fld" style="margin-top:14px"><label>处理说明（选填）</label><textarea id="csOpS" placeholder="如：已电话确认"></textarea></div><button class="bigbtn press" id="csOkS">${o.okLabel||'确认处理'}</button>`;
+  }
+  openSheet(`<div class="cs-t">${o.title}</div>${csSecs(o)}${act}<button class="ghostbtn press" id="csCloseS">关闭</button>`);
+  $('#csCloseS').onclick=()=>{ csCtxS=null; closeSheet(); };
+  const okB=$('#csOkS'), rjB=$('#csRejS');
+  if(okB) okB.onclick=()=>finishCaseS('ok');
+  if(rjB) rjB.onclick=()=>finishCaseS('reject');
+}
+function csRowDone(btn,res){
+  const row=btn.closest('.lrow');
+  const st=row&&row.querySelector('.st');
+  if(st){ st.className='st '+(res==='reject'?'rej':'ok'); st.textContent=res==='reject'?'已驳回':'已处理'; }
+  btn.disabled=true; btn.textContent=res==='reject'?'已驳回':'已处理'; btn.classList.remove('hot');
+}
+function finishCaseS(res){
+  if(!csCtxS) return;
+  const o=csCtxS;
+  const opEl=$('#csOpS'); const op=opEl?opEl.value.trim():'';
+  if(res==='reject'&&!op){ toast2('驳回必须填写批复意见'); if(opEl){ opEl.classList.remove('shake'); void opEl.offsetWidth; opEl.classList.add('shake'); opEl.focus(); } return; }
+  if(o.kind==='attend'&&!document.querySelector('input[name="csattS"]:checked')){ toast2('请先选择处理方式'); return; }
+  csCtxS=null; closeSheet(); vib2(20);
+  if(o.onDone){ o.onDone(res,op); return; }
+  if(o.btn) csRowDone(o.btn,res);
+  toast2(res==='reject'?'已驳回，已通知申请人':(o.okMsg||'已处理'));
+}
+function attMetaS(title){
+  if(title.indexOf('迟到')>=0) return [['应打卡','06:00（早班）'],['实际打卡','06:12 · 迟到 12 分钟'],['打卡定位','中央厨房围栏内']];
+  if(title.indexOf('未打卡')>=0) return [['应打卡','06:00（早班）'],['实际打卡','未打卡'],['打卡定位','—']];
+  if(title.indexOf('缺卡')>=0) return [['应打卡','晚班 16:30 / 23:00'],['实际打卡','上班卡已打 · 缺下班卡'],['打卡定位','车立方店围栏内']];
+  return [['事项',title]];
+}
+function openHireCase(){
+  openCaseS({kind:'approval',title:'入职申请 · 张三',
+    meta:[['申请人','张三'],['应聘门店','车立方店'],['岗位','服务员（试岗 3 天）'],['提交时间','今日 10:00'],['资料','身份证 / 健康证 已收齐']],
+    ops:[['门店意见 · 丁一（店长）','今日 09:50','晚市缺 1 名服务员，面试通过，建议录用。'],['HR 意见','今日 09:55','资料初审齐全，待超级终审。']],
+    att:null,
+    recs:[['今日 09:40','张三提交入职申请'],['今日 09:55','HR 初审通过，流转至超级端']],
+    onDone:(res)=>{
+      markDone('hire',res==='reject'?'已驳回张三的入职申请':'已批准张三的入职申请');
+      if(res==='reject'){ $$('[data-todo="hire"]').forEach(row=>{ const tag=row.querySelector('.tag'); if(tag){ tag.className='tag rej'; tag.textContent='已驳回'; } const btn=row.querySelector('[data-act]'); if(btn) btn.textContent='已驳回'; }); }
+    }});
+}
+document.addEventListener('click',e=>{
+  const nj=e.target.closest('[data-snjump]');
+  if(nj){ const i=nj.dataset.snjump; closeSheet(); if(i==='0') go('v-risk'); else if(i==='1') openHireCase(); else go('v-reports'); return; }
+  const b=e.target.closest('#v-hr [data-hract]');
+  if(b&&!b.disabled){
+    const row=b.closest('.lrow');
+    const title=row.querySelector('.tx b').textContent;
+    const sub=row.querySelector('.tx small')?row.querySelector('.tx small').textContent:'';
+    const act=b.textContent.trim();
+    let o;
+    if(act==='发码') o={kind:'issue',title,meta:[['事项',title],['说明',sub],['发码规则','一次性初始码；首登绑微信后作废']],ops:[['HR 初审','今日','资料已初审齐全。']],recs:[['今日','入职资料提交，HR 初审通过']],btn:b,okMsg:b.dataset.hract};
+    else if(act==='转正终审') o={kind:'approval',title:'转正终审 · 禾',meta:[['员工','禾 · 车立方店服务员'],['考察周期','第 1–4 周（11-03 起）'],['技能考核','通过 · 85 分'],['带训评价','优（带训人：林晚晴）'],['出勤','考察期全勤']],ops:[['门店意见 · 丁一（店长）','昨日','服务主动、翻台配合好，建议按期转正。'],['HR 意见','今日','考察材料齐全，提交超级终审。']],recs:[['11-24','HR 提交转正终审']],btn:b,okMsg:b.dataset.hract};
+    else if(act==='处理') o={kind:'attend',title,meta:attMetaS(title),ops:[['员工说明','今日','已提交情况说明（见明细）。']],recs:[['今日','考勤异常生成，待处理']],btn:b,okMsg:b.dataset.hract};
+    else o={kind:'handle',title,meta:[['事项',title],['说明',sub]],ops:[],recs:[['今日','事项提交，等待处理']],btn:b,okMsg:b.dataset.hract,okLabel:act};
+    openCaseS(o);
+    return;
+  }
+  const d=e.target.closest('#v-hr [data-hrdet]');
+  if(d){
+    if(d.dataset.hrdet==='luo') openCaseS({kind:'info',title:'罗 · 考察进度',meta:[['岗位','花柯店服务员'],['考察进度','第 2 周'],['出勤','缺勤 1 天（事假）'],['带训评价','良'],['技能考核','待安排（下周三午市前）']],ops:[['带训人意见','本周','基础流程已上手，技能考核通过后可按期转正。']],recs:[['11-13','入职考察开始']]});
+    else openCaseS({kind:'info',title:'陈 · 离职流转',meta:[['离职批准','已完成'],['到期转受限','11-30 自动执行'],['转停用','受限后自动执行'],['HR 角色','只收通知，不做最后确认']],ops:[],recs:[['11-25','离职申请批准'],['11-30','到期自动转受限（待执行）']]});
+  }
+});
+
+/* ---------- AI 助手 ---------- */
+$('#aiGo').onclick=()=>go('v-ai');
+$$('#v-ai [data-gen]').forEach(b=>b.onclick=()=>{
+  b.disabled=true; b.textContent='已生成任务';
+  const row=document.createElement('div'); row.className='todo';
+  row.innerHTML=`<span class="tag task">AI</span><span class="tx"></span><span class="tm">新建</span><button class="act" disabled>已生成</button>`;
+  row.querySelector('.tx').textContent=b.dataset.gen;
+  $('#todoList').appendChild(row);
+  toast2('已生成任务：'+b.dataset.gen); vib2(20);
+});
+$$('#v-ai [data-ign]').forEach(b=>b.onclick=()=>{
+  const card=b.closest('.anom'); card.style.opacity='.45';
+  b.disabled=true; b.textContent='已忽略'; toast2('已忽略该建议');
+});
+/* TODO(真实 AI 接入)：把 askAI() 换成后端接口调用，例如
+   const r = await fetch('/api/ai/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:q, scope:'super'})});
+   const data = await r.json(); return data.answer;
+   当前实现为本地模拟回复，保证原型可独立演示，不伪造真实接口。 */
+function askAI(q){
+  if(/库存|补货/.test(q)) return '花柯店冻品库存仅够 1.2 天，建议今天内向中央厨房下加急单，或从车立方店调拨 2 箱（其冻品库存够 6.5 天）。可以在上方第一条建议里直接生成补货任务。';
+  if(/毛利|利润/.test(q)) return '三店今日毛利率：花柯 61.2% 最高、小满 60.5%、车立方 59.8% 最低。车立方主要受午市翻台率下降拖累，建议先处理切配支援排班。';
+  if(/排班|翻台/.test(q)) return '车立方店午市 12:00–13:00 切配岗缺 1 人，出餐时长约 +4 分钟。建议从备餐岗临时调 1 人支援，预计翻台率回升 4–5 个百分点。';
+  if(/营收|营业额|销售/.test(q)) return '今日三店合计 ¥48,620，较昨日 +12.5%，目标达成 112%。花柯店贡献最高：¥18,240（+15.6%）。';
+  return '（模拟回复）已记录你的问题。当前演示数据下三店经营正常，仅花柯店库存 1 项预警待处理。可以试试问：库存、毛利、排班、营收。';
+}
+function sendChat(){
+  const inp=$('#chatIn'), q=inp.value.trim(); if(!q) return;
+  const box=$('#chatBox');
+  box.insertAdjacentHTML('beforeend','<div class="msg me"></div>');
+  box.lastElementChild.textContent=q;
+  inp.value='';
+  setTimeout(()=>{
+    box.insertAdjacentHTML('beforeend','<div class="msg ai"></div>');
+    box.lastElementChild.textContent=askAI(q);
+  },550);
+}
+$('#chatSend').onclick=sendChat;
+$('#chatIn').addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
+</script>
+</body>
+</html>
