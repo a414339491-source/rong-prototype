@@ -33,8 +33,9 @@ input[type=number],input[inputmode]{font-variant-numeric:tabular-nums}
 .switchbar{position:sticky;top:0;z-index:90;background:rgba(23,19,16,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
 .switchbar .in{max-width:430px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:8px}
 .switchbar .brand{font-size:12px;font-weight:700;color:var(--org);white-space:nowrap}
-.switchbar .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.switchbar .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent 98%);mask-image:linear-gradient(90deg,#000 82%,transparent 98%);padding-right:14px}
 .switchbar .row::-webkit-scrollbar{display:none}
+.swhint{flex:none;color:var(--sub);font-size:18px;font-weight:700;margin-left:-16px;pointer-events:none;position:relative;z-index:2}
 .sw{flex:none;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;color:var(--sub);background:var(--inset);border:1px solid var(--ln)}
 .sw.on{background:var(--org);color:#fff;border-color:var(--org)}
 .ident{display:none;gap:6px}
@@ -62,8 +63,8 @@ input[type=number],input[inputmode]{font-variant-numeric:tabular-nums}
 .navbar .nbadge{position:absolute;top:6px;right:calc(50% - 20px);min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;padding:0 4px}
 
 /* ---------- 通用组件 ---------- */
-.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:12px}
-.bigcard{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px;margin-top:12px;width:100%;text-align:left}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 2px 12px rgba(0,0,0,.28)}
+.bigcard{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px;margin-top:12px;width:100%;text-align:left;box-shadow:0 2px 12px rgba(0,0,0,.28)}
 .bigcard .bt{font-size:16px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
 .bigcard .bnum{font-size:20px;font-weight:700}
 .bigcard .bs{font-size:12px;color:var(--sub);margin-top:4px}
@@ -86,16 +87,16 @@ input[type=number],input[inputmode]{font-variant-numeric:tabular-nums}
 .gitem .gi{position:relative;color:var(--ink)}
 .gitem .gbadge{position:absolute;top:-4px;right:-10px;min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;padding:0 4px}
 .keynum{font-size:28px;font-weight:700;line-height:1.3}
-.keynum .unit{font-size:12px;font-weight:400;color:var(--sub)}
-.money{font-size:16px;font-weight:600}.money .unit{font-size:12px;font-weight:400;color:var(--sub)}
+.keynum .unit{font-size:14px;font-weight:500;color:var(--sub);display:inline-block;transform:translateY(-3px);margin-left:2px}
+.money{font-size:16px;font-weight:600}.money .unit{font-size:12px;font-weight:400;color:var(--sub);display:inline-block;transform:translateY(-1px);margin-left:1px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:24px;background:var(--org);color:#fff;font-size:16px;font-weight:600;line-height:1.4}
 .btn:disabled{background:var(--disbg);color:var(--dis)}
 .btn2{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:12px;background:var(--inset);color:var(--ink);font-size:15px;font-weight:600}
 .btnS{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:12px;background:var(--inset);color:var(--ink);font-size:13px;font-weight:600;flex:none}
 .btnDanger{color:var(--red);font-size:15px;font-weight:600;height:40px;display:inline-flex;align-items:center}
 .footbar{position:sticky;bottom:84px;margin-top:16px}
-.seg{display:flex;background:var(--inset);border-radius:18px;height:36px;padding:3px;margin-top:12px}
-.seg button{flex:1;border-radius:14px;font-size:13px;font-weight:600;color:var(--sub)}
+.seg{display:flex;background:var(--inset);border-radius:18px;height:36px;padding:3px;margin-top:12px;width:100%}
+.seg button{flex:1 1 0;min-width:0;border-radius:14px;font-size:13px;font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .seg button.on{background:var(--org);color:#fff}
 .remind{height:40px;border-radius:12px;background:var(--inset);color:var(--sub);font-size:13px;display:flex;align-items:center;gap:8px;padding:0 12px;margin-top:12px;width:100%;text-align:left}
 .remind.red{background:rgba(217,95,75,.15);color:var(--red)}
@@ -114,20 +115,20 @@ textarea.inp{height:96px;padding:10px 12px;line-height:1.5;resize:none}
 .ferr{display:none;font-size:12px;color:var(--red);margin-top:4px}
 .ferr.on{display:block}
 .selrow{display:flex;align-items:center;width:100%;min-height:48px;padding:6px 0;border-bottom:1px solid var(--ln)}
-.selrow .fl{font-size:13px;font-weight:600;width:96px;flex:none}
+.selrow .fl{font-size:13px;font-weight:600;width:96px;flex:none;white-space:nowrap}
 .selrow .fv{flex:1;text-align:right;font-size:14px;color:var(--ink)}
 .selrow .fv.ph{color:var(--sub)}.selrow .fv.bad{color:var(--red)}
 .failbar{display:none;margin-top:12px;height:40px;border-radius:12px;background:rgba(217,95,75,.15);color:var(--red);font-size:13px;align-items:center;gap:8px;padding:0 12px}
 .failbar.on{display:flex}
 .failbar button{margin-left:auto;color:var(--red);font-weight:600;font-size:13px;padding:10px 4px}
 table.dt{width:100%;border-collapse:collapse}
-.dt th{font-size:12px;font-weight:600;color:var(--sub);background:var(--inset);height:36px;text-align:left;padding:0 12px}
-.dt td{font-size:14px;height:44px;padding:0 12px;border-bottom:1px solid var(--ln)}
+.dt th{font-size:12px;font-weight:600;color:var(--sub);background:var(--inset);height:36px;text-align:left;padding:0 6px;white-space:nowrap}
+.dt td{font-size:13px;height:44px;padding:0 6px;border-bottom:1px solid var(--ln);white-space:nowrap}
 .dt td.num,.dt th.num{text-align:right;font-weight:600}
 .dt td.money{font-size:16px}
 .kv{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-bottom:1px solid var(--ln);font-size:14px}
 .kv:last-child{border-bottom:0}
-.kv .k{font-size:13px;color:var(--sub)}
+.kv .k{font-size:13px;color:var(--sub);white-space:nowrap;margin-right:12px}
 .tl{position:relative;margin-top:8px;padding-left:18px}
 .tl:before{content:"";position:absolute;left:3px;top:8px;bottom:8px;width:1px;background:var(--ln)}
 .tl .ti{position:relative;padding:6px 0}
@@ -144,14 +145,16 @@ table.dt{width:100%;border-collapse:collapse}
 .readline{display:flex;justify-content:space-between;align-items:baseline}
 .readline .rt2{font-size:13px;color:var(--sub)}
 .stepper{display:inline-flex;align-items:center;gap:6px}
-.stepper button{width:36px;height:36px;border-radius:8px;background:var(--inset);display:grid;place-items:center;position:relative}
-.stepper button:after{content:"";position:absolute;inset:-4px}
+.stepper button{width:40px;height:40px;border-radius:10px;background:var(--inset);display:grid;place-items:center;position:relative;color:var(--ink)}
+.stepper button:after{content:"";position:absolute;inset:-2px}
 .stepper .val{width:48px;text-align:center;font-size:15px;font-weight:600}
 .chk{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--sub);flex:none;display:grid;place-items:center;color:#fff}
 .chk.on{background:var(--org);border-color:var(--org)}
 .chkrow{display:flex;align-items:center;gap:10px;min-height:52px;font-size:14px;width:100%;text-align:left;border-bottom:1px solid var(--ln)}
 .chkrow:last-child{border-bottom:0}
 .photo72{width:72px;height:72px;border-radius:12px;border:1.5px dashed var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--sub);font-size:11px;flex:none;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.photo72>span:first-child{white-space:nowrap;max-width:68px;overflow:hidden;text-overflow:ellipsis}
+.photobig>span:first-child{white-space:nowrap}
 .photo72.err{border-color:var(--red)}
 .photo72 .del{position:absolute;top:0;right:0;width:20px;height:20px;border-radius:50%;background:rgba(10,8,6,.65);color:#fff;display:grid;place-items:center;font-size:12px}
 .photo72 .del:after{content:"";position:absolute;inset:-12px}
@@ -189,9 +192,11 @@ table.dt{width:100%;border-collapse:collapse}
 .mask.on{display:block}
 .drawer{position:fixed;left:50%;transform:translateX(-50%) translateY(12px);bottom:0;width:min(430px,100vw);max-height:80dvh;background:var(--card);border-radius:20px 20px 0 0;z-index:101;display:none;flex-direction:column;box-shadow:0 -8px 24px rgba(0,0,0,.45);opacity:0;transition:.18s}
 .drawer.on{display:flex;opacity:1;transform:translateX(-50%)}
-.drawer .dh{height:52px;display:flex;align-items:center;padding:0 16px;font-size:16px;font-weight:600;border-bottom:1px solid var(--ln)}
-.drawer .db{overflow-y:auto;padding:8px 16px 16px}
-.drawer .df{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.drawer .dh{height:52px;display:flex;align-items:center;padding:0 8px 0 16px;font-size:16px;font-weight:600;border-bottom:1px solid var(--ln);flex:none}
+.drawer .dh .drt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer .drx{width:44px;height:44px;display:grid;place-items:center;color:var(--sub);flex:none}
+.drawer .db{overflow-y:auto;padding:8px 16px 16px;min-height:0}
+.drawer .df{padding:12px 16px calc(12px + env(safe-area-inset-bottom));flex:none}
 .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(min(430px,100vw) - 64px);background:var(--card);border-radius:20px;z-index:102;display:none;padding:20px}
 .modal.on{display:block}
 .modal h3{margin:0 0 8px;font-size:16px;font-weight:600}
@@ -202,7 +207,9 @@ table.dt{width:100%;border-collapse:collapse}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;width:min(398px,calc(100vw - 32px));height:44px;border-radius:22px;background:var(--inset);border:1px solid var(--ln);z-index:120;display:none;align-items:center;justify-content:center;gap:8px;font-size:13px;padding:0 16px;text-align:center}
 #toast.on{display:flex}
 #toast .okic{color:var(--ok);display:grid;place-items:center}
-.pickrow{display:flex;align-items:center;min-height:52px;font-size:14px;border-bottom:1px solid var(--ln);width:100%;text-align:left;gap:8px}
+.pickrow{display:flex;align-items:center;min-height:52px;font-size:14px;border-bottom:1px solid var(--ln);width:100%;text-align:left;gap:10px;padding:6px 0}
+.pickrow .pj{font-size:12px;color:var(--sub);display:block;margin-top:1px}
+.pickrow.on{background:rgba(232,130,58,.08)}
 .pickrow:last-child{border-bottom:0}
 .pickrow .tick{margin-left:auto;color:var(--org);display:none}
 .pickrow.on .tick{display:block}
@@ -213,6 +220,9 @@ table.dt{width:100%;border-collapse:collapse}
 .hint{font-size:12px;color:var(--sub);line-height:1.6}
 .loginwrap{padding:32px 16px 40px}
 .loginlogo{width:64px;height:64px;border-radius:18px;background:var(--org);display:grid;place-items:center;color:#fff;margin:24px auto 12px}
+.lggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.lgchip{padding:9px 2px;border-radius:12px;background:var(--inset);border:1px solid var(--ln);font-size:13px;font-weight:600;color:var(--sub);text-align:center;white-space:nowrap}
+.lgchip.on{background:var(--org);color:#fff;border-color:var(--org)}
 </style>
 </head>
 <body>
@@ -220,7 +230,7 @@ table.dt{width:100%;border-collapse:collapse}
 
 <div class="switchbar"><div class="in">
   <span class="brand">荣小助手 v9</span>
-  <div class="row" id="swrow"></div>
+  <div class="row" id="swrow"></div><span class="swhint">›</span>
   <div class="ident" id="identSw"><button data-ident="tom" class="on press">Tom</button><button data-ident="boss" class="press">老板</button></div>
 </div></div>
 
@@ -233,9 +243,17 @@ table.dt{width:100%;border-collapse:collapse}
     <div class="card">
       <div class="field" style="margin-top:0"><label>账号</label><input class="inp" id="lgUser" placeholder="输入账号" autocomplete="off"></div>
       <div class="field"><label>密码</label><input class="inp" id="lgPass" type="password" placeholder="输入密码"></div>
-      <div class="field"><label>进入端</label><div class="hint" id="lgRoleHint" style="margin-top:8px">当前选中：超级端（点顶部切换条换端）</div></div>
+      <div class="field"><label>进入端</label><div class="hint" id="lgRoleHint" style="margin-top:8px">当前选中：超级端（点下方或顶部切换条换端）</div>
+      <div class="lggrid" id="lgRoles"></div></div>
       <button class="btn press" id="lgBtn" style="margin-top:20px">登录</button>
       <div class="hint" style="margin-top:12px;text-align:center">演示原型：任意账号密码可登录，数据均为示例</div>
+    </div>
+    <div class="card">
+      <div class="secttl" style="margin-top:0">今日概况（演示数据）</div>
+      <div class="kv"><span class="k">今日营业额（3 店合计）</span><span class="money">¥32,480</span></div>
+      <div class="kv"><span class="k">今日出勤</span><span>已到 36 / 应到 40 人</span></div>
+      <div class="kv"><span class="k">待处理事项</span><span>报账审批 · 入职发码 · 盘点复核</span></div>
+      <div class="hint" style="margin-top:8px">登录后从首页宫格进入各功能，二级、三级页面逐层点穿。</div>
     </div>
   </div></div>
 
@@ -250,7 +268,7 @@ table.dt{width:100%;border-collapse:collapse}
 <nav class="navbar" id="navbar"></nav>
 <button class="demoFAB press" id="demoFAB">演示开关</button>
 <div class="mask" id="mask"></div>
-<div class="drawer" id="drawer"><div class="dh" id="drTitle"></div><div class="db" id="drBody"></div><div class="df" id="drFoot" style="display:none"></div></div>
+<div class="drawer" id="drawer"><div class="dh"><span class="drt" id="drTitle"></span><button class="drx press" id="drClose" aria-label="关闭"></button></div><div class="db" id="drBody"></div><div class="df" id="drFoot" style="display:none"></div></div>
 <div class="modal" id="modal"><h3 id="moTitle"></h3><p id="moBody"></p><div class="mrow"><button class="btn2 press" id="moCancel">取消</button><button class="mDanger press" id="moOk">确认</button></div></div>
 <div id="toast"></div>
 <input type="file" id="filepick" accept="image/*" style="display:none">
@@ -306,6 +324,7 @@ const S={
   role:'super', ident:'tom', logged:false, nav:'home', page:null, stack:[],
   scrollMem:{}, clocked:{}, clockTime:{}, todos:{}, notes:{}, bellRead:{},
   offline:false, queue:[], submitted:{}, settlePaid:false, identName:'Tom',
+  pageArg:null, duty:{}, cover:{}, restDone:{}, recvVerdict:null, received:false,
 };
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -328,19 +347,23 @@ function confirmDlg(title,body,okLabel,cb){
 }
 $('#moCancel').onclick=()=>{closeDrawer()};
 $('#moOk').onclick=()=>{const cb=_confirmCb; closeDrawer(); if(cb)cb()};
-$('#mask').onclick=()=>{
+function drawerDismiss(){
   if($('#modal').classList.contains('on')){ closeDrawer(); return }
   if(window._drawerDirty){ confirmDlg('内容还没提交，确定离开？','放弃后已填写的内容不会保存。','放弃',()=>{window._drawerDirty=false;closeDrawer()}); return }
   closeDrawer();
-};
+}
+$('#mask').onclick=drawerDismiss;
+$('#drClose').innerHTML=ic('x','i20');
+$('#drClose').onclick=drawerDismiss;
 function tag(txt,kind){return '<span class="tag '+(kind||'sub')+'">'+esc(txt)+'</span>'}
 function avatar(name,color,size){return '<span class="avatar '+(size===28?'av28':'av36')+'" style="background:'+color+'">'+esc(name.slice(0,1))+'</span>'}
 function rowItem(o){
-  return '<button class="rowitem press" data-act="'+(o.act||'')+'" data-arg="'+esc(o.arg||'')+'">'
-    +(o.avatar?avatar(o.avatar,o.color):'')+(o.icon?'<span style="color:var(--sub)">'+ic(o.icon,'i22')+'</span>':'')
+  const inner=(o.avatar?avatar(o.avatar,o.color):'')+(o.icon?'<span style="color:var(--sub)">'+ic(o.icon,'i22')+'</span>':'')
     +'<span class="rt"><b>'+esc(o.title)+'</b>'+(o.sub?'<span>'+esc(o.sub)+'</span>':'')+'</span>'
     +(o.tag?tag(o.tag,o.tagKind):'')+(o.right?'<span style="font-size:14px;font-weight:600">'+esc(o.right)+'</span>':'')
-    +(o.chev===false?'':ic('chevR','i16'))+'</button>';
+    +(o.chev===false?'':ic('chevR','i16'));
+  if(!o.act && o.chev===false) return '<div class="rowitem">'+inner+'</div>'; /* 纯展示行不做按钮，杜绝死点击 */
+  return '<button class="rowitem press" data-act="'+(o.act||'')+'" data-arg="'+esc(o.arg||'')+'"'+(o.arg2?' data-arg2="'+esc(o.arg2)+'"':'')+'>'+inner+'</button>';
 }
 function secttl(t){return '<div class="secttl">'+esc(t)+'</div>'}
 function emptyState(txt,btn){
@@ -354,7 +377,7 @@ function showFail(id,msg){const f=document.getElementById(id); if(!f)return; f.q
 function submitFail(msg){ /* 附17：整单级失败保留内容 */ const id='topfail'; let f=document.getElementById(id); if(f){showFail(id,msg)} }
 function photoSlot(label,idx,big){
   const cls=big?'photobig':'photo72';
-  return '<button class="'+cls+' press" data-photo="'+idx+'" data-label="'+esc(label)+'"><span>'+esc(label)+'</span>'+ic('plus','i20')+'<input type="file" accept="image/*" style="display:none"></button>';
+  return '<button class="'+cls+' press" data-photo="'+idx+'" data-label="'+esc(label)+'"><span>'+esc(label)+'</span>'+ic('camera','i20')+'<input type="file" accept="image/*" style="display:none"></button>';
 }
 function photoGrid(labels,big){
   if(big) return '<div class="photogrid">'+labels.map((l,i)=>photoSlot(l,i,true)).join('')+'</div>';
@@ -382,7 +405,7 @@ function bindPhotos(root){
 }
 function resetPhoto(b){
   const label=b.dataset.label; b.dataset.done=''; b.style.backgroundImage='';
-  b.innerHTML='<span>'+esc(label)+'</span>'+ic('plus','i20')+'<input type="file" accept="image/*" style="display:none">';
+  b.innerHTML='<span>'+esc(label)+'</span>'+ic('camera','i20')+'<input type="file" accept="image/*" style="display:none">';
   bindPhotos(b.parentElement);
 }
 function previewPhoto(b){
@@ -402,7 +425,10 @@ function fieldSel(id,label,opts,req,cur){
 }
 function openPick(btn){
   const opts=btn.dataset.opts.split('|'); const cur=btn.textContent.trim();
-  openDrawer('请选择','<div>'+opts.map(o=>'<button class="pickrow press'+(o===cur?' on':'')+'" data-pickval="'+esc(o)+'"><span>'+esc(o)+'</span><span class="tick">'+ic('check','i16')+'</span></button>').join('')+'</div>');
+  openDrawer('请选择','<div>'+opts.map(o=>{ const p=((window.__V9&&window.__V9.PEOPLE)||[]).find(x=>x.n===o);
+    return '<button class="pickrow press'+(o===cur?' on':'')+'" data-pickval="'+esc(o)+'">'
+    +(p?avatar(p.n,p.c,36)+'<span><span>'+esc(o)+'</span><span class="pj">'+esc(p.job)+' · '+esc(p.u)+'</span></span>':'<span>'+esc(o)+'</span>')
+    +'<span class="tick">'+ic('check','i16')+'</span></button>' }).join('')+'</div>');
   $$('#drBody [data-pickval]').forEach(r=>r.onclick=()=>{
     btn.textContent=''; btn.innerHTML=esc(r.dataset.pickval)+ic('chevR','i16'); btn.classList.remove('ph','bad');
     const err=document.getElementById(btn.dataset.pick+'_err'); if(err)err.classList.remove('on');
@@ -515,6 +541,73 @@ const REPORTS={
    {rev:37,cost:2,profit:0,orders:1,note:'上月：出勤 37 人 · 休息 2 · 未到 0 · 迟到/缺卡 1'},
    {rev:35,cost:4,profit:1,orders:3,note:'上上月：出勤 35 人 · 休息 4 · 未到 1 · 迟到/缺卡 3'}]},
 };
+/* ================= 经营一本账（全站唯一数据源：分店和＝总计，任何页任何次打开一致） ================= */
+const FINREP={ /* 报表中心逐期分店营业额（与 REPORTS 总额逐期对齐，分店和＝总额） */
+ day:[[11860,12480,8140],[11020,11680,7425],[10580,11230,7130]],
+ week:[[72400,76900,49350],[68300,72500,46520],[65400,69480,44600]],
+ month:[[296800,318500,197100],[287200,308100,191000],[275800,295900,183200]],
+};
+const FINATT=[ /* 考勤报表逐期分单位 [已到,休息,未到]（与 DIST/REPORTS att 对齐） */
+ [{a:11,r:1,x:0},{a:11,r:0,x:1},{a:6,r:1,x:0},{a:8,r:1,x:0}],
+ [{a:12,r:0,x:0},{a:11,r:1,x:0},{a:6,r:1,x:0},{a:8,r:0,x:0}],
+ [{a:10,r:2,x:0},{a:11,r:0,x:1},{a:6,r:1,x:0},{a:8,r:1,x:0}],
+];
+const STORED={ /* 单店分析逐店明细（今日与 FINREP day[0] 对齐；客单价由 营业额÷订单 现算） */
+ '花柯店':{margin:'30.1%',yRev:11020,yOrders:141,yMargin:'29.9%',
+   week:{rev:72400,orders:912,margin:'29.6%'},month:{rev:296800,orders:3740,margin:'29.9%'},
+   bars:[[9860],[10420],[11230],[10850],[11540],[11720],[11860]].map((v,i)=>({x:'11/'+(21+i),lab:'11月'+(21+i)+'日',v:v[0]})),
+   wkBars:[[67200],[68900],[70600],[72400]].map((v,i)=>({x:'第'+(i+1)+'周',lab:'第'+(i+1)+'周',v:v[0]})),
+   moBars:[[275800],[287200],[296800]].map((v,i)=>({x:(9+i)+'月',lab:(9+i)+'月',v:v[0]})),
+   dishes:[['回锅肉',42,55],['蒜泥白肉',35,55],['土鸡汤',29,58]]},
+ '车立方店':{margin:'29.4%',yRev:11680,yOrders:149,yMargin:'29.2%',
+   week:{rev:76900,orders:975,margin:'29.1%'},month:{rev:318500,orders:4010,margin:'29.3%'},
+   bars:[[10240],[11860],[10980],[11320],[12060],[11980],[12480]].map((v,i)=>({x:'11/'+(21+i),lab:'11月'+(21+i)+'日',v:v[0]})),
+   wkBars:[[71800],[73900],[75400],[76900]].map((v,i)=>({x:'第'+(i+1)+'周',lab:'第'+(i+1)+'周',v:v[0]})),
+   moBars:[[295900],[308100],[318500]].map((v,i)=>({x:(9+i)+'月',lab:(9+i)+'月',v:v[0]})),
+   dishes:[['红烧肉',46,58],['土鸡汤',38,58],['水煮牛肉',31,58]]},
+ '小满餐厅':{margin:'31.2%',yRev:7425,yOrders:101,yMargin:'30.6%',
+   week:{rev:49350,orders:623,margin:'30.4%'},month:{rev:197100,orders:2490,margin:'30.8%'},
+   bars:[[6980],[7420],[7150],[7680],[7890],[8010],[8140]].map((v,i)=>({x:'11/'+(21+i),lab:'11月'+(21+i)+'日',v:v[0]})),
+   wkBars:[[45600],[47100],[48250],[49350]].map((v,i)=>({x:'第'+(i+1)+'周',lab:'第'+(i+1)+'周',v:v[0]})),
+   moBars:[[183200],[191000],[197100]].map((v,i)=>({x:(9+i)+'月',lab:(9+i)+'月',v:v[0]})),
+   dishes:[['辣子鸡',33,55],['水煮牛肉',27,58],['回锅肉',24,55]]},
+};
+const DISHD={ /* 菜品详情（单价与单店分析售量互洽） */
+ '红烧肉':{price:58,unit:'份',from:'央厨深加工成品',note:'招牌菜 · 央厨统一出品，门店复热上桌'},
+ '回锅肉':{price:55,unit:'份',from:'门店后厨现炒',note:'五花肉回锅 · 下饭菜'},
+ '土鸡汤':{price:58,unit:'份',from:'央厨深加工成品',note:'土鸡慢炖 · 每日限量'},
+ '水煮牛肉':{price:58,unit:'份',from:'门店后厨现炒',note:'鲜牛肉现切现煮'},
+ '蒜泥白肉':{price:55,unit:'份',from:'门店后厨现做',note:'凉菜 · 蒜泥红油'},
+ '辣子鸡':{price:55,unit:'份',from:'门店后厨现炒',note:'干辣椒煸炒 · 香辣口'},
+};
+const STORESTOCK={ /* 库存总览逐单位：预警（品项/仅够天数）＋全部品项（库存量） */
+ '花柯店':{warn:[['五花肉',2],['土鸡',1],['雪花啤酒',3]],all:[['五花肉','16 份'],['鲜牛肉','8 份'],['豆瓣酱','27 kg']]},
+ '车立方店':{warn:[['鲜牛肉',2],['可口可乐',3]],all:[['鲜牛肉','8 份'],['排骨','7 份'],['可口可乐','35 瓶']]},
+ '小满餐厅':{warn:[['排骨',2]],all:[['排骨','7 份'],['土鸡','5 份'],['王老吉','32 罐']]},
+ '中央厨房':{warn:[['红烧肉成品',1],['冻鸡腿',3],['豆瓣酱',4],['干辣椒',5]],all:[['红烧肉成品','13 份'],['冻鸡腿','48 kg'],['豆瓣酱','27 kg'],['干辣椒','17 kg']]},
+};
+const ITEMD={ /* 品项详情（与盘点四公式行互洽） */
+ '五花肉':{stock:'16 份',recv:'40 份',sold:'30 份',meal:'6 份',avg:'17 份',flow:[['入库 · 采购复称登记','厨师长 郑 · 今天 09:20'],['出库 · 门店销售','系统 · 今天']]},
+ '土鸡':{stock:'5 份',recv:'20 份',sold:'15 份',meal:'4 份',avg:'7 份',flow:[['入库 · 采购复称登记','厨师长 郑 · 今天 09:20'],['出库 · 门店销售','系统 · 今天']]},
+ '雪花啤酒':{stock:'44 瓶',recv:'本周进货 96 瓶',sold:'本周销售 110 瓶',meal:'—',avg:'16 瓶',flow:[['入库 · 本周进货','采购员 杨军 · 周一'],['出库 · 门店销售','系统 · 本周']]},
+ '鲜牛肉':{stock:'8 份',recv:'15 份',sold:'12 份',meal:'3 份',avg:'6 份',flow:[['入库 · 采购复称登记','厨师长 郑 · 今天 09:20'],['出库 · 门店销售','系统 · 今天']]},
+ '可口可乐':{stock:'35 瓶',recv:'本周进货 72 瓶',sold:'本周销售 85 瓶',meal:'—',avg:'13 瓶',flow:[['入库 · 本周进货','采购员 杨军 · 周一'],['出库 · 门店销售','系统 · 本周']]},
+ '排骨':{stock:'7 份',recv:'24 份',sold:'18 份',meal:'5 份',avg:'8 份',flow:[['入库 · 采购复称登记','厨师长 郑 · 今天 09:20'],['出库 · 门店销售','系统 · 今天']]},
+ '红烧肉成品':{stock:'13 份',recv:'加工产出 42 份',sold:'出货 47 份',meal:'—',avg:'45 份',flow:[['入库 · 加工登记产出','央厨员工 王军 · 今天'],['出库 · 出货单','系统 · 今天']]},
+ '冻鸡腿':{stock:'48 kg',recv:'本月入库 120 kg',sold:'本月领用 150 kg',meal:'—',avg:'5 kg',flow:[['入库 · 本月采购入库','采购员 杨军'],['出库 · 厨房领用','系统 · 本月']]},
+ '豆瓣酱':{stock:'27 kg',recv:'本月入库 40 kg',sold:'本月领用 38 kg',meal:'—',avg:'1.3 kg',flow:[['入库 · 本月采购入库','采购员 杨军'],['出库 · 厨房领用','系统 · 本月']]},
+ '干辣椒':{stock:'17 kg',recv:'本月入库 20 kg',sold:'本月领用 18 kg',meal:'—',avg:'0.6 kg',flow:[['入库 · 本月采购入库','采购员 杨军'],['出库 · 厨房领用','系统 · 本月']]},
+ '王老吉':{stock:'32 罐',recv:'本周进货 48 罐',sold:'本周销售 52 罐',meal:'—',avg:'8 罐',flow:[['入库 · 本周进货','采购员 杨军 · 周一'],['出库 · 门店销售','系统 · 本周']]},
+};
+function personDetail(p){ /* 员工档案逐人派生（工资标准一律查附 B WAGES，处处一致） */
+  const w=(WAGES.find(x=>x[0]===p.job)||['',4500])[1];
+  let h1=0; for(const ch of p.n)h1=(h1*7+ch.charCodeAt(0))%89;
+  const hire='2026-'+String(3+(h1%7)).padStart(2,'0')+'-'+String(5+(h1%20)).padStart(2,'0');
+  return {wage:w,hire:hire,attend:17+(h1%5),health:p.health?'待补':'有效',
+    items:p.n==='麦'?'对讲机 ×1、工作服 ×2':'工作服 ×2',
+    abn:p.late?('迟到 '+p.late+' 次'):(p.st==='缺卡'?'缺卡 1 次':'无'),
+    sub2:p.st==='实到'?'今日实到':('今日'+p.st)};
+}
 /* 盘点四公式示例行：[品项, 量A, 量B, 量C, 量D(员工餐/出货), 实盘] —— 应有由公式算 */
 const STOCK_A=[ /* 公式A: 收到+昨余-销售-员工餐=应有 */
  ['五花肉（份）',40,12,30,6,16],['土鸡（份）',20,5,15,4,5],['鲜牛肉（份）',15,8,12,3,8],['排骨（份）',24,6,18,5,7]];
@@ -617,6 +710,7 @@ function renderSwitch(){
   $$('#identSw [data-ident]').forEach(b=>b.onclick=()=>{ S.ident=b.dataset.ident; S.identName=b.dataset.ident==='tom'?'Tom':'老板'; $$('#identSw [data-ident]').forEach(x=>x.classList.toggle('on',x===b)); if(S.page)renderPage(); else renderNav(); toast('已切换身份：'+S.identName) });
 }
 function switchRole(r){
+  if(!S.logged){ S.role=r; renderSwitch(); renderLoginRoles(); return }
   saveScroll(); S.role=r; S.nav='home'; S.page=null; S.stack=[];
   renderSwitch(); renderNavBar(); renderNav();
 }
@@ -638,9 +732,9 @@ function setTop(title,back){
   if(back){ if(!bk){ bk=document.createElement('button'); bk.id='tbBack'; bk.className='bk press'; bk.innerHTML=ic('back'); bk.onclick=goBack; $('#topbar').prepend(bk) } bk.style.display='grid' }
   else if(bk){ bk.style.display='none' }
 }
-function openPage(id){
+function openPage(id,arg){
   const p=pageOf(S.role,id); if(!p)return;
-  saveScroll(); S.stack.push(S.page); S.page=id; renderNavBar(); renderPage(); window.scrollTo(0,0);
+  saveScroll(); S.stack.push(S.page); S.page=id; S.pageArg=(arg===undefined?null:arg); renderNavBar(); renderPage(); window.scrollTo(0,0);
 }
 function goBack(){
   S.page=S.stack.pop()||null; renderNavBar();
@@ -665,12 +759,19 @@ function renderNav(){
 }
 function afterRender(){
   const body=$('#appbody');
-  body.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));
+  body.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page,b.dataset.arg2));
   body.querySelectorAll('[data-act]').forEach(b=>{ if(!b.dataset.bound){ b.dataset.bound='1'; b.addEventListener('click',()=>doAct(b.dataset.act,b.dataset.arg,b)) } });
+  body.querySelectorAll('.stepper').forEach(sp=>{ /* 无自带绑定的步进器统一兜底：点按真改数 */
+    const btns=[...sp.querySelectorAll('button')]; if(btns.length<2||btns[0].dataset.step!==undefined)return;
+    const val=sp.querySelector('.val'); if(!val||sp.dataset.sbound)return; sp.dataset.sbound='1';
+    btns[0].addEventListener('click',()=>{ val.textContent=Math.max(0,+val.textContent-1) });
+    btns[btns.length-1].addEventListener('click',()=>{ val.textContent=+val.textContent+1 });
+  });
+  body.querySelectorAll('[data-chk]').forEach(c=>{ if(c.dataset.cbound)return; c.dataset.cbound='1'; c.addEventListener('click',()=>{ c.classList.toggle('on'); c.innerHTML=c.classList.contains('on')?ic('check','i16'):'' }) });
   body.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>openPick(b));
   body.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>segSwitch(b));
   body.querySelectorAll('script').forEach(s=>{ if(s.dataset.done)return; s.dataset.done='1'; try{ new Function(s.textContent)() }catch(e){ console.warn(e) } });
-  const hk=window.PAGEHOOKS&&S.page&&window.PAGEHOOKS[S.page]; if(hk){ try{ hk(body) }catch(e){ console.warn(e) } }
+  const hk=window.PAGEHOOKS&&S.page&&window.PAGEHOOKS[S.page]; if(hk&&!window._inHook){ window._inHook=true; try{ hk(body) }catch(e){ console.warn(e) } window._inHook=false }
   bindPhotos(body);
   if(window._afterPage)window._afterPage(body);
 }
@@ -726,7 +827,11 @@ function renderTodoList(role){
   const list=S.todos[role]||[];
   const pend=list.filter(t=>t.status==='待处理'||t.status==='待确认');
   const done=list.filter(t=>t.status==='已完成'||t.status==='已确认');
-  let h='<div class="searchrow">'+ic('search','i16')+'<input placeholder="搜索" data-search="todo"><button class="clr" data-act="clrsearch">'+ic('x','i16')+'</button></div>';
+  let h='<div class="card"><div class="readline"><span style="font-size:16px;font-weight:600">'+ROLE(role).col2+'概览</span><span class="hint">'+new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'})+'</span></div>'
+   +'<div class="kv"><span class="k">待'+(ROLE(role).col2==='待确认'?'确认':'处理')+'</span><span>'+pend.length+' 项</span></div>'
+   +'<div class="kv"><span class="k">已完成</span><span>'+done.length+' 项（点开可只读回看全过程）</span></div>'
+   +'<div class="hint" style="margin-top:8px">处理结果实时回写提交人；新到的事项会自动出现在本列并同步铃铛提醒。</div></div>';
+  h+='<div class="searchrow">'+ic('search','i16')+'<input placeholder="搜索" data-search="todo"><button class="clr" data-act="clrsearch">'+ic('x','i16')+'</button></div>';
   h+=failbar('todofail');
   if(!pend.length&&!done.length)h+=emptyState('今天没有'+ROLE(role).col2);
   if(pend.length){ h+=secttl('待处理（'+pend.length+'）'); h+='<div class="card" style="padding:0 16px" id="todoPend">'+pend.map(t=>rowItem({title:t.title,sub:t.sub,tag:t.status,tagKind:'warn',act:'todo',arg:t.id})).join('')+'</div>' }
@@ -765,6 +870,7 @@ function renderMe(role){
   if(['super','manager','buyer'].includes(role))items.push(['mysettle','报账到账确认','check']);
   if(role==='super')items.push(['settings','系统设置','set']);
   h+='<div class="card" style="padding:0 16px">'+items.map(x=>rowItem({title:x[1],icon:x[2],act:'gopage',arg:x[0]})).join('')+'</div>';
+  h+='<div class="card" style="padding:0 16px">'+rowItem({title:'退出登录',icon:'back',act:'logout'})+'</div>';
   h+='<div class="hint" style="margin-top:16px;text-align:center">荣小助手 v9 原型 · 演示数据</div>';
   return h;
 }
@@ -776,7 +882,8 @@ function personJob(role){ return {hr:'HR',manager:'店长',chef:'厨师长',lead
 /* ================= 动作与跨端链路 ================= */
 const APPROVER={waiter:'manager',leader:'manager',prep:'chef',dahuo:'manager',wash:'chef',wok:'chef',kstaff:'chef',buyer:'chef',hr:'super',manager:'super',chef:'super'};
 window.ACTS={
- gopage:(arg)=>openPage(arg),
+ gopage:(arg,btn)=>openPage(arg,btn&&btn.dataset?btn.dataset.arg2:null),
+ logout:()=>{ S.logged=false; S.page=null; S.stack=[]; $('#v-app').classList.remove('on'); $('#v-login').classList.add('on'); $('#navbar').classList.remove('on'); $('#demoFAB').classList.remove('on'); renderSwitch(); renderLoginRoles(); toast('已退出登录') },
  retry:(arg)=>{ const f=document.getElementById(arg); if(f)f.classList.remove('on'); toast('已重新加载') },
  closefail:(arg)=>{ const f=document.getElementById(arg); if(f)f.classList.remove('on') },
  clrsearch:(arg,btn)=>{ const inp=btn.closest('.searchrow').querySelector('input'); inp.value=''; btn.classList.remove('on'); inp.dispatchEvent(new Event('input')) },
@@ -956,10 +1063,11 @@ function defMeal(role){
   defPage(role,{id:'meal',lvl:2,title:'员工餐登记',icon:'heart',render(){
     return '<div class="card"><div class="secttl" style="margin-top:0">员工餐照片（必传）</div>'+photoGrid(['员工餐照片'],false)
      +fieldSel('mealDish','荤菜菜名（滚轮选）',['红烧肉','回锅肉','土鸡汤','水煮牛肉','蒜泥白肉','辣子鸡'],true)
-     +'<div class="field"><label><span class="req"></span>份数</label><div style="margin-top:8px"><span class="stepper"><button class="press" data-step="-1">−</button><span class="val" id="mealQty">1</span><button class="press" data-step="1">＋</button></span></div></div>'
+     +'<div class="field"><label><span class="req"></span>份数</label><div style="margin-top:8px"><span class="stepper"><button class="press" data-step="-1">'+ic('minus','i16')+'</button><span class="val" id="mealQty">1</span><button class="press" data-step="1">'+ic('plus','i16')+'</button></span></div></div>'
      +fieldSel('mealSeg','餐段',['早午餐','晚餐'],true)
      +'<div class="hint" style="margin-top:8px">只记荤菜：选本店荤菜菜名＋份数，素菜不登记；份数进盘点公式 A 对账（到货＝卖出＋员工餐）。</div></div>'
      +'<div class="footbar"><button class="btn press" id="mealSubmit">提交</button></div>'
+     +secttl('今日已登记')+'<div class="card" style="padding:0 16px">'+rowItem({title:'回锅肉 ×2 份 · 早午餐',sub:'11:42 登记 · 已进盘点公式 A',tag:'已登记',tagKind:'ok',chev:false})+'</div>'
      +'<script>(()=>{let q=1;$$("#appbody [data-step]").forEach(b=>b.onclick=()=>{q=Math.max(1,q+ +b.dataset.step);document.getElementById("mealQty").textContent=q});'
      +'document.getElementById("mealSubmit").onclick=e=>{ if(photosDone(document.getElementById("appbody"))<1){toast("请先拍员工餐照片",false);return} const d=document.querySelector("[data-pick=mealDish]"); if(!d.dataset.value){d.classList.add("bad");return} lockSubmit(e.target); goBack(); toast("员工餐已登记 · "+d.dataset.value+" ×"+q+" 份，进盘点对账") }})()<\/script>';
   }});
@@ -1004,38 +1112,58 @@ function defSuper(){
  defPage(R,{id:'biz',lvl:2,title:'经营明细',icon:'chart',render(){
    let h=seg('bizseg',[{v:'day',t:'日'},{v:'week',t:'周'},{v:'month',t:'月'}],'day');
    h+='<div id="bizBody"></div>';
-   h+='<script>(function(){const sets={day:{k:"今日营业额",v:32480,bars:[["08时",1200],["10时",3400],["12时",8600],["14时",4200],["17时",3800],["19时",7900],["21时",3380]].map(x=>({x:x[0],lab:x[0]+" 营业额",v:x[1]})),rows:[["花柯店","¥11,860","30.1%"],["车立方店","¥12,480","29.4%"],["小满餐厅","¥8,140","31.2%"]]},'
-   +'week:{k:"本周营业额",v:198650,bars:[["周一",24100],["周二",25800],["周三",26900],["周四",28350],["周五",32480],["周六",33800],["周日",27220]].map(x=>({x:x[0],lab:x[0]+" 营业额",v:x[1]})),rows:[["花柯店","¥72,400","29.6%"],["车立方店","¥76,900","29.1%"],["小满餐厅","¥49,350","30.4%"]]},'
-   +'month:{k:"本月营业额",v:812400,bars:[["1周",186200],["2周",198650],["3周",204300],["4周",223250]].map(x=>({x:x[0],lab:"第"+x[0]+" 营业额",v:x[1]})),rows:[["花柯店","¥296,800","29.9%"],["车立方店","¥318,500","29.3%"],["小满餐厅","¥197,100","30.8%"]]}};'
-   +'function draw(k){const d=sets[k];document.getElementById("bizBody").innerHTML=\'<div class="card"><div style="font-size:13px;color:var(--sub)">\'+d.k+\'</div><div class="keynum odo">¥\'+d.v.toLocaleString()+\'<span class="unit">元</span></div></div><div class="card">\'+chartHTML("bizc",d.bars)+\'</div><div class="card" style="padding:0 16px">\'+d.rows.map(r=>rowItem({title:r[0],sub:"毛利率 "+r[2],right:r[1],act:"gopage",arg:"storeanalysis"})).join("")+\'</div><div class="card"><div class="secttl" style="margin-top:0">班次成本（只读呈现 · 测算在网页后台）</div><div class="kv"><span class="k">花柯店班次人力成本</span><span>¥1,240 / 日</span></div><div class="kv"><span class="k">车立方店</span><span>¥1,310 / 日</span></div><div class="kv"><span class="k">小满餐厅</span><span>¥860 / 日</span></div></div>\'; bindChart("bizc",d.bars); afterRender()}'
+   h+='<script>(function(){const BARS={day:[["08时",1200],["10时",3400],["12时",8600],["14时",4200],["17时",3800],["19时",7900],["21时",3380]],week:[["周一",24100],["周二",25800],["周三",26900],["周四",28350],["周五",32480],["周六",33800],["周日",27220]],month:[["1周",186200],["2周",198650],["3周",204300],["4周",223250]]};'
+   +'const K={day:"今日营业额",week:"本周营业额",month:"本月营业额"}; const M={day:["30.1%","29.4%","31.2%"],week:["29.6%","29.1%","30.4%"],month:["29.9%","29.3%","30.8%"]};'
+   +'function draw(k){const bars=BARS[k].map(x=>({x:x[0],lab:x[0]+" 营业额",v:x[1]})); const tot=REPORTS[k==="day"?"day":k==="week"?"week":"month"].data[0].rev; const rows=FINREP[k][0].map((v,i)=>({u:UNITS[i],v:v,m:M[k][i]}));'
+   +'document.getElementById("bizBody").innerHTML=\'<div class="card"><div style="font-size:13px;color:var(--sub)">\'+K[k]+\'</div><div class="keynum odo">¥\'+tot.toLocaleString()+\'<span class="unit">元</span></div></div><div class="card">\'+chartHTML("bizc",bars)+\'</div><div class="card" style="padding:0 16px">\'+rows.map(r=>rowItem({title:r.u,sub:"毛利率 "+r.m,right:"¥"+r.v.toLocaleString(),act:"gopage",arg:"storeanalysis",arg2:r.u})).join("")+\'</div><div class="card"><div class="secttl" style="margin-top:0">班次成本（只读呈现 · 测算在网页后台）</div><div class="kv"><span class="k">花柯店班次人力成本</span><span>¥1,240 / 日</span></div><div class="kv"><span class="k">车立方店</span><span>¥1,310 / 日</span></div><div class="kv"><span class="k">小满餐厅</span><span>¥860 / 日</span></div></div>\'; bindChart("bizc",bars); afterRender()}'
    +'draw("day"); window._segHandlers=window._segHandlers||{}; window._segHandlers.bizseg=v=>draw(v); })()<\/script>';
    return h;
  }});
  defPage(R,{id:'storeanalysis',lvl:3,title:'单店分析',icon:'chart',render(){
-   const bars=[{x:'11/21',lab:'11月21日',v:10240},{x:'11/22',lab:'11月22日',v:11860},{x:'11/23',lab:'11月23日',v:10980},{x:'11/24',lab:'11月24日',v:11320},{x:'11/25',lab:'11月25日',v:12060},{x:'11/26',lab:'11月26日',v:11980},{x:'11/27',lab:'11月27日',v:12480}];
-   return seg('saseg',[{v:'d',t:'日'},{v:'w',t:'周'},{v:'m',t:'月'}],'d')
-    +'<div class="card"><div style="font-size:13px;color:var(--sub)">车立方店 · 今日营业额</div><div class="keynum odo">¥12,480<span class="unit">元</span></div></div>'
-    +'<div class="card">'+chartHTML('sac',bars)+'</div>'
-    +'<div class="card">'+tableHTML([{t:'指标'},{t:'今日',num:1},{t:'昨日',num:1}],[['订单数','412','388'],['客单价','¥86','¥82'],['毛利率','29.4%','29.1%']])+'</div>'
-    +secttl('热销菜品')+'<div class="card" style="padding:0 16px">'+rowItem({title:'红烧肉',sub:'今日售 46 份',right:'¥2,668',chev:false})+rowItem({title:'土鸡汤',sub:'今日售 38 份',right:'¥2,204',chev:false})+rowItem({title:'水煮牛肉',sub:'今日售 31 份',right:'¥1,798',chev:false})+'</div>'
-    +'<script>bindChart("sac",'+JSON.stringify(bars)+')<\/script>';
+   return seg('saseg',[{v:'d',t:'日'},{v:'w',t:'周'},{v:'m',t:'月'}],'d')+'<div id="saBody"></div>';
  }});
+ defPage(R,{id:'dishdetail',lvl:3,counted:false,title:'菜品详情',icon:'star',render(){
+   const parts=(S.pageArg||'车立方店|红烧肉').split('|'); const unit=parts[0], dn=parts[1]||'红烧肉';
+   const sd=STORED[unit]||STORED['车立方店']; const drow=(sd.dishes||[]).find(x=>x[0]===dn);
+   const dd=DISHD[dn]||{price:55,unit:'份',from:'门店后厨',note:''};
+   const sold=drow?drow[1]:0;
+   return '<div class="bigcard"><div class="bt"><span>'+esc(dn)+'</span><span class="bnum">¥'+dd.price+' / '+dd.unit+'</span></div><div class="bs">'+esc(unit)+' · 今日售 '+sold+' 份 · ¥'+(sold*dd.price).toLocaleString()+'</div></div>'
+    +'<div class="card"><div class="kv"><span class="k">出品来源</span><span>'+esc(dd.from)+'</span></div><div class="kv"><span class="k">所属门店今日排名</span><span>热销第 '+((sd.dishes||[]).findIndex(x=>x[0]===dn)+1||1)+' 位</span></div><div class="kv"><span class="k">备注</span><span>'+esc(dd.note)+'</span></div></div>'
+    +'<div class="hint" style="margin-top:12px">销量与单店分析同源（演示数据）；菜品上下架与定价在基础信息维护办。</div>';
+ }});
+ window.PAGEHOOKS=window.PAGEHOOKS||{};
+ window.PAGEHOOKS.storeanalysis=function(){
+   const unit=(S.pageArg&&STORED[S.pageArg])?S.pageArg:'车立方店'; const sd=STORED[unit];
+   const dayRev=FINREP.day[0][UNITS.indexOf(unit)];
+   const D={ d:{lab:'今日营业额',rev:dayRev,orders:unit==='花柯店'?148:unit==='车立方店'?156:108,margin:sd.margin,bars:sd.bars},
+             w:{lab:'本周营业额',rev:sd.week.rev,orders:sd.week.orders,margin:sd.week.margin,bars:sd.wkBars},
+             m:{lab:'本月营业额',rev:sd.month.rev,orders:sd.month.orders,margin:sd.month.margin,bars:sd.moBars} };
+   function draw(v){ const d=D[v]; const el=document.getElementById('saBody'); if(!el)return;
+     el.innerHTML='<div class="card"><div style="font-size:13px;color:var(--sub)">'+unit+' · '+d.lab+'</div><div class="keynum odo">¥'+d.rev.toLocaleString()+'<span class="unit">元</span></div></div>'
+      +'<div class="card">'+chartHTML('sac',d.bars)+'</div>'
+      +'<div class="card">'+tableHTML([{t:'指标'},{t:'本期',num:1},{t:'昨日',num:1}],[['订单数',String(d.orders),String(sd.yOrders)],['客单价','¥'+Math.round(d.rev/d.orders),'¥'+Math.round(sd.yRev/sd.yOrders)],['毛利率',d.margin,sd.yMargin]])+'</div>'
+      +secttl('热销菜品（点开看菜品详情）')+'<div class="card" style="padding:0 16px">'+sd.dishes.map(x=>rowItem({title:x[0],sub:'今日售 '+x[1]+' 份',right:'¥'+(x[1]*x[2]).toLocaleString(),act:'gopage',arg:'dishdetail',arg2:unit+'|'+x[0]})).join('')+'</div>';
+     bindChart('sac',d.bars); afterRender(); }
+   draw('d'); window._segHandlers=window._segHandlers||{}; window._segHandlers.saseg=v=>draw(v);
+ };
  defPage(R,{id:'hroverview',lvl:2,title:'人事总览',icon:'users',render(){
    let h='<div class="card"><div class="readline"><span style="font-size:16px;font-weight:600">今日出勤</span><span class="keynum odo" style="font-size:28px">36<span class="unit">/ 应到 40 人</span></span></div><div class="hint">休息 3 · 未到 1（赵，车立方店服务员）</div></div>';
    h+=secttl('分单位汇总（点行看详细版）');
-   h+='<div class="card" style="padding:0 16px">'+DIST.map(d=>rowItem({title:d.u,sub:'应到 '+d.due+' · 已到 '+d.arr+' · 休息 '+d.rest+' · 未到 '+d.abs,act:'gopage',arg:'unitdetail'})).join('')+'</div>';
+   h+='<div class="card" style="padding:0 16px">'+DIST.map(d=>rowItem({title:d.u,sub:'应到 '+d.due+' · 已到 '+d.arr+' · 休息 '+d.rest+' · 未到 '+d.abs,act:'gopage',arg:'unitdetail',arg2:d.u})).join('')+'</div>';
    h+='<div style="display:flex;gap:8px;margin-top:12px"><button class="btn2 press" data-page="arrivedboard" style="flex:1">实到看板（36）</button><button class="btn2 press" data-page="restboard" style="flex:1">休息看板（3）</button><button class="btn2 press" data-page="restcoord" style="flex:1">三店统筹</button></div>';
-   h+=secttl('编制预警')+'<div class="card" style="padding:0 16px">'+rowItem({title:'车立方店 · 11月29日缺 1 人',sub:'因请假造成 · 服务员岗低于下限',tag:'预警',tagKind:'warn',act:'gopage',arg:'unitdetail'})+'</div>';
+   h+=secttl('编制预警')+'<div class="card" style="padding:0 16px">'+rowItem({title:'车立方店 · 11月29日缺 1 人',sub:'因请假造成 · 服务员岗低于下限',tag:'预警',tagKind:'warn',act:'gopage',arg:'unitdetail',arg2:'车立方店'})+'</div>';
    h+=secttl('工资核算跟进（核算在 HR 端办）');
    h+='<div class="card"><div class="kv"><span class="k">花柯店</span><span>'+tag('复核中','warn')+'</span></div><div class="kv"><span class="k">车立方店</span><span>'+tag('未核算','sub')+'</span></div><div class="kv"><span class="k">小满餐厅</span><span>'+tag('已确认','ok')+'</span></div><div class="kv"><span class="k">中央厨房</span><span>'+tag('复核中','warn')+'</span></div><div class="hint" style="margin-top:8px">工资分摊（只读）：已确认单位按店分摊总额与核算确认总额一致，分摊操作在网页后台。</div></div>';
    h+=secttl('考勤异常')+'<div class="card" style="padding:0 16px">'+rowItem({title:'考勤异常（已自动计入）',sub:'迟到 1 · 缺卡 1 · 未到 1，点开修正',act:'gopage',arg:'attendfix'})+'</div>';
    return h;
  }});
  defPage(R,{id:'unitdetail',lvl:3,title:'单位详细版',icon:'users',render(){
+   const unit=(S.pageArg&&DIST.some(d=>d.u===S.pageArg))?S.pageArg:'车立方店';
+   const dist=DIST.find(d=>d.u===unit);
    const groups={};
-   PEOPLE.filter(p=>p.u==='车立方店').forEach(p=>{ (groups[p.job]=groups[p.job]||[]).push(p) });
-   let h='<div class="card"><div class="readline"><b style="font-size:16px">车立方店</b><span>应到 12 · 已到 11 · 未到 1</span></div></div>';
-   Object.keys(groups).forEach(j=>{ h+=secttl(j); h+='<div class="card" style="padding:0 16px">'+groups[j].map(p=>rowItem({title:p.n,avatar:p.n,color:p.c,sub:p.job+' · 车立方店',tag:p.st,tagKind:p.st==='实到'?'ok':(p.st==='未到'?'red':'warn'),chev:false})).join('')+'</div>' });
+   PEOPLE.filter(p=>p.u===unit).forEach(p=>{ (groups[p.job]=groups[p.job]||[]).push(p) });
+   let h='<div class="card"><div class="readline"><b style="font-size:16px">'+unit+'</b><span>应到 '+dist.due+' · 已到 '+dist.arr+' · 休息 '+dist.rest+' · 未到 '+dist.abs+'</span></div></div>';
+   Object.keys(groups).forEach(j=>{ h+=secttl(j); h+='<div class="card" style="padding:0 16px">'+groups[j].map(p=>rowItem({title:p.n,avatar:p.n,color:p.c,sub:p.job+' · '+unit,tag:p.st,tagKind:p.st==='实到'?'ok':(p.st==='未到'?'red':'warn'),chev:false})).join('')+'</div>' });
    return h;
  }});
  defPage(R,{id:'arrivedboard',lvl:3,title:'实到看板',icon:'users',render(){
@@ -1064,13 +1192,14 @@ function defSuper(){
     +'<div class="hint" style="margin-top:12px">异常自动上报、自动计入；这里只看和改错，修正留痕三端可见。</div>';
  }});
  window.ACTS.fixopen=(arg)=>{
-   openDrawer('修正窗口 · '+arg,'<div class="card" style="margin-top:0"><div class="kv"><span class="k">异常</span><span>见考勤异常记录</span></div></div>'
+   const p=PEOPLE.find(x=>x.n===arg); const ab=p?(p.st+(p.late?' '+p.late+' 分钟':'')+' · '+p.job+' · '+p.u):'见考勤异常记录';
+   openDrawer('修正窗口 · '+arg,'<div class="card" style="margin-top:0"><div class="kv"><span class="k">异常</span><span>'+esc(ab)+'</span></div></div>'
     +fieldSel('fxAct','修正动作',['补卡','改判正常','改判请假'],true)+fieldArea('fxWhy','修正原因','必填，留痕三端可见',true),
     '<button class="btn press" id="fxGo">提交修正</button>');
    $('#fxGo').onclick=()=>{ if(!checkReq(['fxWhy']))return; closeDrawer(); toast('修正已提交，全端生效并留痕') };
  };
  defPage(R,{id:'staff',lvl:2,title:'员工管理',icon:'users',render(){
-   let h='<div style="display:flex;gap:8px;margin-top:12px"><button class="btn press" data-page="onboardform" style="flex:1;width:auto">＋ 新员工入职</button></div>';
+   let h='<div style="display:flex;gap:8px;margin-top:12px"><button class="btn press" data-page="onboardform" style="flex:1;width:auto">新员工入职</button></div>';
    h+='<div class="card"><div class="readline"><span style="font-size:16px;font-weight:600">在职 40 人</span><span class="hint">点人数看名单</span></div><div class="hint" style="margin-top:4px">花柯店 12 · 车立方店 12 · 小满餐厅 7 · 中央厨房 9</div></div>';
    h+=secttl('待入职（发码）')+'<div class="card" style="padding:0 16px">'
     +rowItem({title:'王 · 服务员（车立方店）',avatar:'王',color:'#D9703E',sub:'资料已齐',tag:'待发码',tagKind:'warn',act:'issuecode',arg:'王'})
@@ -1080,7 +1209,7 @@ function defSuper(){
    h+=secttl('离职流转')+'<div class="card" style="padding:0 16px">'
     +rowItem({title:'暂无进行中的离职流转',sub:'批准后系统自动转受限→停用，HR 只收通知',chev:false})+'</div>';
    h+=secttl('员工名单')+'<div class="card" style="padding:0 16px">'
-    +PEOPLE.slice(0,8).map(p=>rowItem({title:p.n,avatar:p.n,color:p.c,sub:p.job+' · '+p.u,act:'gopage',arg:'staffprofile'})).join('')+'</div>';
+    +PEOPLE.slice(0,8).map(p=>rowItem({title:p.n,avatar:p.n,color:p.c,sub:p.job+' · '+p.u,act:'gopage',arg:'staffprofile',arg2:p.n})).join('')+'</div>';
    h+=secttl('员工调动')+'<div class="card"><div class="hint">发起跨店/跨岗调动在本页办：选员工、目标店/岗、生效日 → 超级审批 → 到期自动落位。本月已生效 1 条（留痕可查）。</div><button class="btn2 press" data-act="commonsubmit" data-arg="调动发起页为演示呈现，流程口径见图" style="margin-top:10px">发起调动</button></div>';
    return h;
  }});
@@ -1095,10 +1224,11 @@ function defSuper(){
     +'<script>(()=>{document.getElementById("obSubmit").onclick=e=>{ if(!checkReq(["obName","obTel","obEmer"]))return; if(photosDone(document.getElementById("appbody"))<1){toast("请先上传身份证照片",false);return} lockSubmit(e.target); pushTodo("hr",{kind:"onboard",title:"入职发码 · "+document.getElementById("obName").value,sub:"资料待核",from:"超级端"}); goBack(); toast("已提交，进 HR 待办") }})()<\/script>';
  }});
  defPage(R,{id:'staffprofile',lvl:3,title:'员工档案',icon:'user',render(){
-   return '<div class="bigcard"><div class="bt"><span>麦 · 服务员</span><span class="bnum">在职</span></div><div class="bs">车立方店 · 2026-08-12 入职</div></div>'
-    +'<div class="card"><div class="kv"><span class="k">岗位</span><span>服务员</span></div><div class="kv"><span class="k">工资标准（附 B）</span><span>¥4,500 / 月</span></div><div class="kv"><span class="k">健康证</span><span>有效</span></div><div class="kv"><span class="k">未退物品</span><span>对讲机 ×1、工作服 ×2</span></div></div>'
-    +secttl('岗位明细（个人级）')+'<div class="card"><div class="kv"><span class="k">岗位补贴</span><span>¥0</span></div><div class="kv"><span class="k">生效期</span><span>2026-08 起</span></div><div class="hint">个人明细以本段为准、变更留痕；与基础信息维护的岗位级目录是两层。</div></div>'
-    +'<div class="tl"><div class="ti new"><b>入职发码并绑微信</b><span>HR · 2026-08-12</span></div><div class="ti"><b>档案建立</b><span>超级端入职登记 · 2026-08-12</span></div></div>';
+   const p=PEOPLE.find(x=>x.n===S.pageArg)||PEOPLE.find(x=>x.n==='麦'); const d=personDetail(p);
+   return '<div class="bigcard"><div class="bt"><span>'+esc(p.n)+' · '+esc(p.job)+'</span><span class="bnum">'+(p.prob?'考察期':'在职')+'</span></div><div class="bs">'+esc(p.u)+' · '+d.hire+' 入职</div></div>'
+    +'<div class="card"><div class="kv"><span class="k">岗位</span><span>'+esc(p.job)+'</span></div><div class="kv"><span class="k">工资标准（附 B）</span><span>¥'+d.wage.toLocaleString()+' / 月</span></div><div class="kv"><span class="k">健康证</span><span>'+d.health+'</span></div><div class="kv"><span class="k">未退物品</span><span>'+esc(d.items)+'</span></div><div class="kv"><span class="k">今日状态</span><span>'+esc(d.sub2)+'</span></div></div>'
+    +secttl('岗位明细（个人级）')+'<div class="card"><div class="kv"><span class="k">岗位补贴</span><span>¥0</span></div><div class="kv"><span class="k">生效期</span><span>'+d.hire.slice(0,7)+' 起</span></div><div class="hint">个人明细以本段为准、变更留痕；与基础信息维护的岗位级目录是两层。</div></div>'
+    +'<div class="tl"><div class="ti new"><b>入职发码并绑微信</b><span>HR · '+d.hire+'</span></div><div class="ti"><b>档案建立</b><span>超级端入职登记 · '+d.hire+'</span></div></div>';
  }});
  defPage(R,{id:'tasksend',lvl:2,title:'下发任务',icon:'send',render(){
    return '<div class="card">'+fieldArea('tsBody','任务内容','写清要办什么',true)+fieldSel('tsJobs','接收岗位（多选）',['服务员','领班','店长','厨师长','切配','采购员','全部岗位（全选）'],true)
@@ -1119,8 +1249,9 @@ function defSuper(){
  defPage(R,{id:'reportdetail',lvl:3,title:'报表详情',icon:'file',render(){
    const rep=REPORTS[S._report||'day'];
    const att=(S._report==='att');
+   const rk=S._report||'day';
    return seg('repseg',rep.periods.map((p,i)=>({v:String(i),t:p})),'0')+'<div id="repBody"></div>'
-    +'<script>(function(){const rep='+JSON.stringify(rep)+'; const att='+(att?'true':'false')+'; function draw(i){const d=rep.data[i]; const mid= att ? \'<div class="kv"><span class="k">出勤人数</span><span>\'+d.rev+\' 人</span></div><div class="kv"><span class="k">休息</span><span>\'+d.cost+\' 人</span></div><div class="kv"><span class="k">未到</span><span>\'+d.profit+\' 人</span></div>\' : \'<div class="kv"><span class="k">营业额</span><span class="money">¥\'+d.rev.toLocaleString()+\'</span></div><div class="kv"><span class="k">成本</span><span>¥\'+d.cost.toLocaleString()+\'</span></div><div class="kv"><span class="k">毛利</span><span>¥\'+d.profit.toLocaleString()+\'</span></div><div class="kv"><span class="k">订单数</span><span>\'+d.orders+\'</span></div>\'; document.getElementById("repBody").innerHTML=\'<div class="card"><div class="readline"><span style="font-size:16px;font-weight:600">\'+rep.periods[i]+\' · \'+rep.name+\'</span></div>\'+mid+\'<div class="hint" style="margin-top:8px">\'+d.note+\'</div></div><div class="card"><div class="secttl" style="margin-top:0">单位明细（同页下钻）</div><div class="kv"><span class="k">花柯店</span><span>¥\'+Math.round(d.rev*0.365).toLocaleString()+\'</span></div><div class="kv"><span class="k">车立方店</span><span>¥\'+Math.round(d.rev*0.385).toLocaleString()+\'</span></div><div class="kv"><span class="k">小满餐厅</span><span>¥\'+Math.round(d.rev*0.25).toLocaleString()+\'</span></div></div>\'; } draw(0); window._segHandlers=window._segHandlers||{}; window._segHandlers.repseg=v=>draw(+v); })()<\/script>';
+    +'<script>(function(){const rep='+JSON.stringify(rep)+'; const rk='+JSON.stringify(rk)+'; const att='+(att?'true':'false')+'; function draw(i){const d=rep.data[i]; const mid= att ? \'<div class="kv"><span class="k">出勤人数</span><span>\'+d.rev+\' 人</span></div><div class="kv"><span class="k">休息</span><span>\'+d.cost+\' 人</span></div><div class="kv"><span class="k">未到</span><span>\'+d.profit+\' 人</span></div>\' : \'<div class="kv"><span class="k">营业额</span><span class="money">¥\'+d.rev.toLocaleString()+\'</span></div><div class="kv"><span class="k">成本</span><span>¥\'+d.cost.toLocaleString()+\'</span></div><div class="kv"><span class="k">毛利</span><span>¥\'+d.profit.toLocaleString()+\'</span></div><div class="kv"><span class="k">订单数</span><span>\'+d.orders+\'</span></div>\'; const split= att ? FINATT[i].map((s,j)=>\'<div class="kv"><span class="k">\'+UNITS[j]+\'</span><span>已到 \'+s.a+\' · 休息 \'+s.r+\' · 未到 \'+s.x+\'</span></div>\').join("") : FINREP[rk][i].map((v,j)=>\'<div class="kv"><span class="k">\'+UNITS[j]+\'</span><span>¥\'+v.toLocaleString()+\'</span></div>\').join(""); document.getElementById("repBody").innerHTML=\'<div class="card"><div class="readline"><span style="font-size:16px;font-weight:600">\'+rep.periods[i]+\' · \'+rep.name+\'</span></div>\'+mid+\'<div class="hint" style="margin-top:8px">\'+d.note+\'</div></div><div class="card"><div class="secttl" style="margin-top:0">单位明细（同页下钻 · 与经营明细一本账）</div>\'+split+\'</div>\'; } draw(0); window._segHandlers=window._segHandlers||{}; window._segHandlers.repseg=v=>draw(+v); })()<\/script>';
  }});
  defPage(R,{id:'stockreview',lvl:2,title:'盘点结果复核',icon:'scale',render(){
    return '<div class="card" style="padding:0 16px">'
@@ -1131,20 +1262,23 @@ function defSuper(){
  }});
  window.ACTS.stockok=(arg)=>{ toast(arg+' 已确认，盘亏同步 HR 工资核算') };
  defPage(R,{id:'inventory',lvl:2,title:'库存总览',icon:'box',render(){
-   return [['花柯店',3],['车立方店',2],['小满餐厅',1],['中央厨房',4]].map(x=>'<button class="bigcard press" data-page="storestock"><span class="bt"><span>'+x[0]+'</span><span class="bnum">'+x[1]+' 条预警</span></span><span class="bs">点卡进该单位品项库存</span></button>').join('');
+   return UNITS.map(u=>'<button class="bigcard press" data-page="storestock" data-arg2="'+u+'"><span class="bt"><span>'+u+'</span><span class="bnum">'+STORESTOCK[u].warn.length+' 条预警</span></span><span class="bs">点卡进该单位品项库存</span></button>').join('');
  }});
  defPage(R,{id:'storestock',lvl:3,title:'门店品项库存',icon:'box',render(){
-   return secttl('预警（只标品项＋门店＋仅够几天）')+'<div class="card" style="padding:0 16px">'
-    +rowItem({title:'五花肉 · 花柯店',sub:'仅够 2 天',tag:'预警',tagKind:'red',act:'gopage',arg:'itemdetail'})
-    +rowItem({title:'土鸡 · 花柯店',sub:'仅够 1 天',tag:'预警',tagKind:'red',act:'gopage',arg:'itemdetail'})
-    +rowItem({title:'雪花啤酒 · 花柯店',sub:'仅够 3 天',tag:'预警',tagKind:'warn',act:'gopage',arg:'itemdetail'})+'</div>'
+   const unit=(S.pageArg&&STORESTOCK[S.pageArg])?S.pageArg:'花柯店'; const ss=STORESTOCK[unit];
+   return '<div class="card"><div class="readline"><b style="font-size:16px">'+unit+'</b><span class="hint">'+ss.warn.length+' 条预警</span></div></div>'
+    +secttl('预警（只标品项＋门店＋仅够几天）')+'<div class="card" style="padding:0 16px">'
+    +ss.warn.map(w=>rowItem({title:w[0]+' · '+unit,sub:'仅够 '+w[1]+' 天',tag:'预警',tagKind:w[1]<=2?'red':'warn',act:'gopage',arg:'itemdetail',arg2:unit+'|'+w[0]})).join('')+'</div>'
     +secttl('全部品项')+'<div class="card" style="padding:0 16px">'
-    +rowItem({title:'五花肉',sub:'库存 16 份',chev:false})+rowItem({title:'鲜牛肉',sub:'库存 8 份',chev:false})+rowItem({title:'豆瓣酱',sub:'库存 27 kg',chev:false})+'</div>';
+    +ss.all.map(a=>rowItem({title:a[0],sub:'库存 '+a[1],act:'gopage',arg:'itemdetail',arg2:unit+'|'+a[0]})).join('')+'</div>';
  }});
  defPage(R,{id:'itemdetail',lvl:3,title:'品项详情',icon:'box',render(){
-   return '<div class="bigcard"><div class="bt"><span>五花肉 · 花柯店</span><span class="bnum">16 份</span></div><div class="bs">预警：仅够 2 天</div></div>'
-    +'<div class="card"><div class="kv"><span class="k">今日收到</span><span>40 份</span></div><div class="kv"><span class="k">今日销售</span><span>30 份</span></div><div class="kv"><span class="k">员工餐消耗</span><span>6 份</span></div><div class="kv"><span class="k">日均消耗</span><span>17 份</span></div></div>'
-    +'<div class="tl"><div class="ti new"><b>入库 · 采购复称登记</b><span>厨师长 郑 · 今天 09:20</span></div><div class="ti"><b>出库 · 门店销售</b><span>系统 · 今天</span></div></div>';
+   const parts=(S.pageArg||'花柯店|五花肉').split('|'); const unit=parts[0], item=parts[1]||'五花肉';
+   const d=ITEMD[item]||{stock:'—',recv:'—',sold:'—',meal:'—',avg:'—',flow:[]};
+   const wrow=((STORESTOCK[unit]||{}).warn||[]).find(w=>w[0]===item);
+   return '<div class="bigcard"><div class="bt"><span>'+esc(item)+' · '+esc(unit)+'</span><span class="bnum">'+esc(d.stock)+'</span></div><div class="bs">'+(wrow?('预警：仅够 '+wrow[1]+' 天'):'库存正常')+'</div></div>'
+    +'<div class="card"><div class="kv"><span class="k">收到 / 进货</span><span>'+esc(d.recv)+'</span></div><div class="kv"><span class="k">销售 / 出货领用</span><span>'+esc(d.sold)+'</span></div><div class="kv"><span class="k">员工餐消耗</span><span>'+esc(d.meal)+'</span></div><div class="kv"><span class="k">日均消耗</span><span>'+esc(d.avg)+'</span></div></div>'
+    +'<div class="tl">'+d.flow.map((f,i)=>'<div class="ti'+(i===0?' new':'')+'"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('')+'</div>';
  }});
  defPage(R,{id:'leaveapprove',lvl:2,title:'请假审批',icon:'check',render(){
    return '<div class="card" style="padding:0 16px">'+(S.todos.super||[]).filter(t=>t.kind==='leave').map(t=>rowItem({title:t.title,sub:t.sub,tag:t.status,tagKind:'warn',act:'todo',arg:t.id})).join('')+rowItem({title:'员工请假升级专批',sub:'满 3 天或覆盖周五/六/日 · HR 复核后上送',tag:'待处理',tagKind:'warn',act:'todo2x'})+'</div>';
@@ -1154,15 +1288,16 @@ function defSuper(){
    return '<div class="card" style="padding:0 16px">'
     +rowItem({title:'经营单位',sub:'门店单位增删改选',act:'gopage',arg:'unitadmin'})
     +rowItem({title:'超级管理员',sub:'超级账号增删改选',act:'gopage',arg:'superadmin'})
-    +rowItem({title:'基础信息维护',sub:'品类/品项、岗位/工资、桌台目录式维护',act:'gopage',arg:'baseinfo'})+'</div>'
+    +rowItem({title:'基础信息维护',sub:'品类/品项、岗位/工资、桌台目录式维护',act:'gopage',arg:'baseinfo'})
+    +rowItem({title:'退出登录',sub:'退出当前超级账号',act:'logout'})+'</div>'
     +'<div class="hint" style="margin-top:12px">门店坐标（打卡围栏中心）在网页后台维护，小程序不配围栏维护入口。</div>';
  }});
  defPage(R,{id:'unitadmin',lvl:3,title:'经营单位管理',icon:'set',render(){
-   return '<div class="card" style="padding:0 16px">'+UNITS.map(u=>rowItem({title:u,sub:'启用中',tag:'启用',tagKind:'ok',act:'unitact',arg:u})).join('')+'</div><div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="新增单位入口为演示呈现">＋ 新增单位</button></div>';
+   return '<div class="card" style="padding:0 16px">'+UNITS.map(u=>rowItem({title:u,sub:'启用中',tag:'启用',tagKind:'ok',act:'unitact',arg:u})).join('')+'</div><div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="新增单位入口为演示呈现">新增单位</button></div>';
  }});
  window.ACTS.unitact=(u)=>{ openDrawer('经营单位 · '+u,'<div class="card" style="margin-top:0"><div class="kv"><span class="k">名称</span><span>'+u+'</span></div><div class="kv"><span class="k">状态</span><span>启用</span></div></div>','<button class="btnDanger press" id="unitStop">停用该单位</button>'); $('#unitStop').onclick=()=>confirmDlg('停用 '+u+'？','停用后各处不再可选，历史单据照常显示。','停用',()=>{closeDrawer(); toast('已停用（演示）')}) };
  defPage(R,{id:'superadmin',lvl:3,title:'超级管理员管理',icon:'set',render(){
-   return '<div class="card" style="padding:0 16px">'+rowItem({title:'Tom（启帆）',avatar:'T',color:'#5B7DB1',sub:'超级管理员',tag:'启用',tagKind:'ok',chev:false})+rowItem({title:'老板',avatar:'老',color:'#B0576B',sub:'超级管理员',tag:'启用',tagKind:'ok',chev:false})+'</div><div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="新增超级管理员入口为演示呈现">＋ 新增超级管理员</button></div>';
+   return '<div class="card" style="padding:0 16px">'+rowItem({title:'Tom（启帆）',avatar:'T',color:'#5B7DB1',sub:'超级管理员',tag:'启用',tagKind:'ok',chev:false})+rowItem({title:'老板',avatar:'老',color:'#B0576B',sub:'超级管理员',tag:'启用',tagKind:'ok',chev:false})+'</div><div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="新增超级管理员入口为演示呈现">新增超级管理员</button></div>';
  }});
  defPage(R,{id:'baseinfo',lvl:3,title:'基础信息维护',icon:'layers',render(){
    let h='<div class="card" style="padding:0 16px">'
@@ -1214,21 +1349,22 @@ defPage(R,{id:'expensesettle',lvl:2,title:'报账月末结算',icon:'money',rend
  defPage(R,{id:'cashsign',lvl:2,title:'现金单签收与结算',icon:'money',render(){
    return '<div class="card" style="padding:0 16px">'
     +rowItem({title:'车立方店 · 本周现金单',sub:'交接人 林晚晴 · ¥9,860',tag:'待签收',tagKind:'warn',act:'cashact',arg:'车立方店'})
-    +rowItem({title:'花柯店 · 本周现金单',sub:'金额对不上 ¥120，进差异复核',tag:'差异复核',tagKind:'red',act:'cashact',arg:'花柯店'})
+    +rowItem({title:'花柯店 · 本周现金单',sub:'应交 ¥9,240 · 实交 ¥9,120 · 差 ¥120',tag:'差异复核',tagKind:'red',act:'cashact',arg:'花柯店'})
     +rowItem({title:'小满餐厅 · 上周现金单',sub:'已签收已结算',tag:'已结算',tagKind:'ok',chev:false})+'</div>';
  }});
- window.ACTS.cashact=(u)=>{ openDrawer('现金单 · '+u,'<div class="card" style="margin-top:0"><div class="kv"><span class="k">应交金额</span><span>¥9,860</span></div><div class="kv"><span class="k">实交金额</span><span>¥9,860</span></div></div>','<div style="display:flex;gap:12px"><button class="btn2 press" id="cashDiff" style="flex:1">差异复核</button><button class="btn press" id="cashOk" style="flex:1;width:auto">签收并结算</button></div>');
+ window.ACTS.cashact=(u)=>{ const amt={'车立方店':[9860,9860],'花柯店':[9240,9120]}[u]||[9860,9860];
+   openDrawer('现金单 · '+u,'<div class="card" style="margin-top:0"><div class="kv"><span class="k">应交金额</span><span>¥'+amt[0].toLocaleString()+'</span></div><div class="kv"><span class="k">实交金额</span><span>¥'+amt[1].toLocaleString()+'</span></div>'+(amt[0]!==amt[1]?'<div class="kv"><span class="k">差额</span><span style="color:var(--red)">¥'+(amt[0]-amt[1])+'</span></div>':'')+'</div>','<div style="display:flex;gap:12px"><button class="btn2 press" id="cashDiff" style="flex:1">差异复核</button><button class="btn press" id="cashOk" style="flex:1;width:auto">签收并结算</button></div>');
    $('#cashOk').onclick=()=>{ closeDrawer(); toast('已签收并结算，结果回写店长端') };
    $('#cashDiff').onclick=()=>{ closeDrawer(); toast('已进差异复核，复核留痕',false) }; };
  defPage(R,{id:'meetings',lvl:2,title:'会议',icon:'users',render(){
    return '<div class="card" style="padding:0 16px">'
-    +rowItem({title:'11月经营例会',sub:'决议 4 条 · 进行中跟进',tag:'进行中',tagKind:'warn',act:'meetopen'})
-    +rowItem({title:'10月经营例会',sub:'决议 5 条 · 全部落实',tag:'已结束',tagKind:'ok',act:'meetopen'})+'</div>'
+    +rowItem({title:'11月经营例会',sub:'决议 4 条 · 进行中跟进',tag:'进行中',tagKind:'warn',act:'meetopen',arg:'nov'})
+    +rowItem({title:'10月经营例会',sub:'决议 5 条 · 全部落实',tag:'已结束',tagKind:'ok',act:'meetopen',arg:'oct'})+'</div>'
     +'<div class="hint" style="margin-top:12px">只读呈现：建会、议程、决议录入与转任务在网页后台办。</div>';
  }});
- window.ACTS.meetopen=()=>{ openDrawer('会议决议','<div class="card" style="padding:0 16px;margin-top:0">'
-   +rowItem({title:'决议 1：花柯店增补 1 名服务员',sub:'负责人 HR · 状态 跟进中',tag:'跟进中',tagKind:'warn',chev:false})
-   +rowItem({title:'决议 2：央厨月盘提前到 28 日',sub:'负责人 郑 · 已转任务',tag:'已落实',tagKind:'ok',chev:false})+'</div>') };
+ window.ACTS.meetopen=(k)=>{ const M={nov:{t:'11月经营例会 · 决议',rows:[['决议 1：花柯店增补 1 名服务员','负责人 HR · 状态 跟进中','跟进中','warn'],['决议 2：央厨月盘提前到 28 日','负责人 郑 · 已转任务','已落实','ok'],['决议 3：三店统一员工餐荤菜口径','负责人 方 · 跟进中','跟进中','warn'],['决议 4：报账附件必传全端执行','负责人 Tom · 已落实','已落实','ok']]},
+   oct:{t:'10月经营例会 · 决议',rows:[['决议 1：车立方店晚市加开一档','负责人 方 · 已落实','已落实','ok'],['决议 2：盘点四公式全店执行','负责人 郑 · 已落实','已落实','ok'],['决议 3：小满餐厅团购套餐调整','负责人 王强 · 已落实','已落实','ok'],['决议 4：央厨出成率月度复盘','负责人 郑 · 已落实','已落实','ok'],['决议 5：离职自动流转上线','负责人 HR · 已落实','已落实','ok']]}}[k]||{t:'会议决议',rows:[]};
+   openDrawer(M.t,'<div class="card" style="padding:0 16px;margin-top:0">'+M.rows.map(r=>rowItem({title:r[0],sub:r[1],tag:r[2],tagKind:r[3],chev:false})).join('')+'</div>') };
  defPage(R,{id:'payables',lvl:2,title:'应付账款',icon:'money',render(){
    return '<div class="card" style="padding:0 16px">'
     +rowItem({title:'城南生鲜批发',sub:'应付 ¥23,480 · 来源：采购收货落账（量×复称价）',tag:'待结算',tagKind:'warn',chev:false})
@@ -1243,14 +1379,17 @@ function defHR(){
  defClock(R);
  defPage(R,{id:'onboardhandle',lvl:2,title:'入职办理',icon:'clip',render(){
    return '<div class="card" style="padding:0 16px">'
-    +rowItem({title:'王 · 服务员（车立方店）',avatar:'王',color:'#D9703E',sub:'资料已齐',tag:'待发码',tagKind:'warn',act:'gopage',arg:'onboarddetail'})
-    +rowItem({title:'刘 · 后厨（花柯店）',avatar:'刘',color:'#5E9456',sub:'健康证待补',tag:'待确认',tagKind:'warn',act:'gopage',arg:'onboarddetail'})+'</div>'
-    +'<div class="hint" style="margin-top:12px">发出的初始登录码由 HR 交付本人；本人首登绑微信后初始码即作废。</div>';
+    +rowItem({title:'王 · 服务员（车立方店）',avatar:'王',color:'#D9703E',sub:'资料已齐',tag:'待发码',tagKind:'warn',act:'gopage',arg:'onboarddetail',arg2:'王'})
+    +rowItem({title:'刘 · 后厨（花柯店）',avatar:'刘',color:'#5E9456',sub:'健康证待补',tag:'待确认',tagKind:'warn',act:'gopage',arg:'onboarddetail',arg2:'刘'})+'</div>'
+    +'<div class="hint" style="margin-top:12px">发出的初始登录码由 HR 交付本人；本人首登绑微信后初始码即作废。</div>'
+    +secttl('本月已办结')+'<div class="card" style="padding:0 16px">'+rowItem({title:'赵 · 服务员（车立方店）',sub:'11月18日发码 · 已首登绑微信',tag:'已办结',tagKind:'ok',chev:false})+rowItem({title:'钱 · 洗捡（中央厨房）',sub:'11月12日发码 · 已首登绑微信',tag:'已办结',tagKind:'ok',chev:false})+'</div>'
+    +'<div class="card"><div class="kv"><span class="k">办理流程</span><span>店长提交 → HR 核对发码 → 本人首登绑微信</span></div></div>';
  }});
  defPage(R,{id:'onboarddetail',lvl:3,title:'入职资料详情',icon:'clip',render(){
-   return '<div class="bigcard"><div class="bt"><span>刘 · 后厨</span><span class="bnum">待发码</span></div><div class="bs">花柯店 · 店长提交</div></div>'
-    +'<div class="card"><div class="kv"><span class="k">电话</span><span>138****6621</span></div><div class="kv"><span class="k">紧急联系人</span><span>已填</span></div><div class="kv"><span class="k">身份证照片</span><span>已上传</span></div><div class="kv"><span class="k">健康证</span><span>'+tag('待补','warn')+'</span></div></div>'
-    +'<div class="footbar" style="display:flex;gap:12px"><button class="btn2 press" data-act="commonsubmit" data-arg="已代传健康证，待本人确认" style="flex:1">代传健康证</button><button class="btn press" data-act="issuecode" data-arg="刘" style="flex:1;width:auto">核对通过 · 发码</button></div>';
+   const who=S.pageArg==='王'?{n:'王',job:'服务员',u:'车立方店',c:'#D9703E',tel:'137****2085',health:'已有',hk:'ok'}:{n:'刘',job:'后厨',u:'花柯店',c:'#5E9456',tel:'138****6621',health:'待补',hk:'warn'};
+   return '<div class="bigcard"><div class="bt"><span>'+who.n+' · '+who.job+'</span><span class="bnum">待发码</span></div><div class="bs">'+who.u+' · 店长提交</div></div>'
+    +'<div class="card"><div class="kv"><span class="k">电话</span><span>'+who.tel+'</span></div><div class="kv"><span class="k">紧急联系人</span><span>已填</span></div><div class="kv"><span class="k">身份证照片</span><span>已上传</span></div><div class="kv"><span class="k">健康证</span><span>'+tag(who.health,who.hk)+'</span></div><div class="kv"><span class="k">提交人</span><span>'+(who.n==='王'?'店长 · 林晚晴':'店长 · 方')+'</span></div><div class="kv"><span class="k">提交时间</span><span>今日 09:12</span></div></div><div class="hint" style="margin-top:10px">发码后：本人首登绑微信，初始码立即作废；换设备找管理员重置重绑。</div>'
+    +'<div class="footbar" style="display:flex;gap:12px"><button class="btn2 press" data-act="commonsubmit" data-arg="已代传健康证，待本人确认" style="flex:1">代传健康证</button><button class="btn press" data-act="issuecode" data-arg="'+who.n+'" style="flex:1;width:auto">核对通过 · 发码</button></div>';
  }});
  defPage(R,{id:'onboardform',lvl:2,title:'入职登记',icon:'edit',render(){
    return '<div class="card">'+fieldText('hobName','姓名','必填',true)+fieldSel('hobJob','岗位（固定选择）',['店长','领班','服务员','切配','打荷','洗捡','炒锅','后厨','收银','保洁','迎宾','央厨员工','采购员'],true)+fieldText('hobTel','电话','11 位手机号',true)+fieldText('hobEmer','紧急联系人','姓名＋电话',true)
@@ -1274,14 +1413,16 @@ function defHR(){
     +'<div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="考察意见已提交，终审在超级端">提交考察意见</button></div>';
  }});
  defPage(R,{id:'leaveflow',lvl:2,title:'离职流转',icon:'refresh',render(){
-   return emptyState('暂无进行中的离职流转','')+'<div class="hint" style="margin-top:8px;text-align:center">批准后系统自动转受限→停用，HR 只跟进与收通知；物品退回在本页逐项销账。</div>';
+   return emptyState('暂无进行中的离职流转','')+'<div class="hint" style="margin-top:8px;text-align:center">批准后系统自动转受限→停用，HR 只跟进与收通知；物品退回在本页逐项销账。</div>'
+    +secttl('最近已闭环')+'<div class="card" style="padding:0 16px">'+rowItem({title:'孙某 · 服务员（花柯店）',sub:'10月离职 · 物品已全退 · 账号已停用',tag:'已闭环',tagKind:'ok',act:'gopage',arg:'leaveflowdetail'})+rowItem({title:'周某 · 打荷（车立方店）',sub:'9月离职 · 自动转受限→停用全程留痕',tag:'已闭环',tagKind:'ok',act:'gopage',arg:'leaveflowdetail'})+'</div>';
  }});
  defPage(R,{id:'leaveflowdetail',lvl:3,title:'流转详情',icon:'refresh',render(){
    return '<div class="card"><div class="kv"><span class="k">阶段</span><span>已批准 · 待离职日自动转受限</span></div><div class="kv"><span class="k">任务转交</span><span>2 条已自动转交（标「离职转交」）</span></div><div class="kv"><span class="k">物品退回</span><span>对讲机 ×1 待退回（卡点）</span></div></div>'
     +'<div class="tl"><div class="ti new"><b>离职单批准</b><span>超级 · 今天</span></div><div class="ti"><b>任务自动转交</b><span>系统 · 今天</span></div></div>';
  }});
  defPage(R,{id:'itemsissue',lvl:2,title:'物品领用发放',icon:'box',render(){
-   return '<div class="card" style="padding:0 16px">'+rowItem({title:'领用发放 · 麦 对讲机 ×1',sub:'门店日常发放以店长端为主，HR 可代办全单位',tag:'待发放',tagKind:'warn',act:'issueok'})+'</div>';
+   return '<div class="card" style="padding:0 16px">'+rowItem({title:'领用发放 · 麦 对讲机 ×1',sub:'门店日常发放以店长端为主，HR 可代办全单位',tag:'待发放',tagKind:'warn',act:'issueok'})+'</div>'
+    +secttl('已发放（待签收/已签收）')+'<div class="card" style="padding:0 16px">'+rowItem({title:'工作服 ×2 · 禾',sub:'昨日发放 · 已签收进未退清单',tag:'已签收',tagKind:'ok',chev:false})+rowItem({title:'厨师服 ×2 · 李明',sub:'今日发放 · 待本人签收',tag:'待签收',tagKind:'warn',chev:false})+'</div>';
  }});
  window.ACTS.issueok=()=>toast('已确认发放，员工确认签收后进未退清单');
  defPage(R,{id:'leaveapprove',lvl:2,title:'请假审批',icon:'check',render(){
@@ -1311,32 +1452,43 @@ function defManager(){
  const R='manager';
  defClock(R);
  defPage(R,{id:'dutycal',lvl:2,title:'值班排班',icon:'cal',render(){
-   const names={3:'林晚晴',10:'林晚晴',17:'麦',24:'林晚晴',27:'林晚晴'};
+   const base={3:'林晚晴',10:'林晚晴',17:'麦',24:'林晚晴',27:'林晚晴'};
+   const names=Object.assign({},base); if(S.duty.manager)names[27]=S.duty.manager[0];
    return '<div class="card" style="margin-top:12px">'+calHTML(2026,11,{tall:true,names:names,todayMark:true,sel:27})+'</div>'
-    +'<div class="card"><div class="kv"><span class="k">11月27日值班</span><span>林晚晴（闭店拍照归她）</span></div><div class="hint">点日期弹本店员工名单选 1–2 人；当天休息者置灰不可选，排休被封锁者按上班日算、可选。</div><button class="btn2 press" data-act="pickduty" style="margin-top:10px">选值班人</button></div>';
+    +'<div class="card"><div class="kv"><span class="k">11月27日值班</span><span>'+(S.duty.manager?esc(S.duty.manager.join('、'))+'（已确定 · 已发送员工各端）':'林晚晴（闭店拍照归她）')+'</span></div><div class="hint">点「选值班人」从本店员工名单选 1–2 人；当天休息者置灰不可选，排休被封锁者按上班日算、可选。确定后名字落到日历与本卡。</div><button class="btn2 press" data-act="pickduty" style="margin-top:10px">选值班人</button></div>';
  }});
  window.ACTS.pickduty=()=>{
-   const folks=PEOPLE.filter(p=>p.u==='车立方店');
-   openDrawer('选值班人（最多 2 人）','<div>'+folks.map(p=>'<button class="pickrow press'+(p.st==='休息'?' dis':'')+'" '+(p.st==='休息'?'disabled':'')+'><span>'+esc(p.n)+' · '+esc(p.job)+(p.st==='休息'?'（今日休息，不可选）':'')+'</span><span class="tick">'+ic('check','i16')+'</span></button>').join('')+'</div>',
-    '<button class="btn press" onclick="closeDrawer();toast(\'值班人已确定，名字落日期下并发送员工各端\')">确定</button>');
-   $$('#drBody .pickrow:not(.dis)').forEach(r=>r.onclick=()=>r.classList.toggle('on'));
+   const unit=S.role==='chef'?'中央厨房':'车立方店';
+   const folks=PEOPLE.filter(p=>p.u===unit);
+   const cur=S.duty[S.role]||[];
+   openDrawer('选值班人（1–2 人）','<div>'+folks.map(p=>'<button class="pickrow press'+(p.st==='休息'?' dis':'')+(cur.includes(p.n)?' on':'')+'" data-pname="'+esc(p.n)+'" '+(p.st==='休息'?'disabled':'')+'>'+avatar(p.n,p.c,36)+'<span><span>'+esc(p.n)+'</span><span class="pj">'+esc(p.job)+(p.st==='休息'?' · 今日休息，不可选':' · '+p.st)+'</span></span><span class="tick">'+ic('check','i16')+'</span></button>').join('')+'</div>',
+    '<button class="btn press" id="pdGo">确定</button>');
+   $$('#drBody .pickrow:not(.dis)').forEach(r=>r.onclick=()=>{ if(!r.classList.contains('on')&&$$('#drBody .pickrow.on').length>=2){ toast('值班最多选 2 人',false); return } r.classList.toggle('on') });
+   $('#pdGo').onclick=()=>{ const sel=$$('#drBody .pickrow.on').map(r=>r.dataset.pname); if(!sel.length){ toast('请至少选 1 名值班人',false); return } S.duty[S.role]=sel; closeDrawer(); toast('值班人已确定：'+sel.join('、')+'，已落日历并发送员工各端'); renderPage() };
  };
  defPage(R,{id:'restmgr',lvl:2,title:'排休管理',icon:'users',render(){
+   const doneRow=(rid,title,sub)=>{ const st=S.restDone[rid]; return st?rowItem({title:title,sub:sub+' · 结果已回写申请人',tag:st,tagKind:st==='已批准'?'ok':'red',chev:false}):null };
    let h='<div class="card" style="padding:0 16px">'
     +rowItem({title:'下月预选意愿（终审展示）',sub:'麦预选 1月6日、13日 · 禾预选 1月20日',tag:'排班参考',tagKind:'sub',chev:false})
-    +rowItem({title:'调班申请 · 张磊 ↔ 刘洋',sub:'被调对方已在待确认列确认，待你受理',tag:'待受理',tagKind:'warn',act:'restact'})
-    +rowItem({title:'三店统筹调解 · 小满餐厅请求支援',sub:'来自超级端统筹，点接受/拒绝',tag:'待处理',tagKind:'warn',act:'restact'})+'</div>';
+    +(doneRow('mgrswap','调班申请 · 张磊 ↔ 刘洋','被调对方已在待确认列确认')||rowItem({title:'调班申请 · 张磊 ↔ 刘洋',sub:'被调对方已在待确认列确认，待你受理',tag:'待受理',tagKind:'warn',act:'restact',arg:'mgrswap'}))
+    +(doneRow('mgrcoord','三店统筹调解 · 小满餐厅请求支援','来自超级端统筹')||rowItem({title:'三店统筹调解 · 小满餐厅请求支援',sub:'来自超级端统筹，点接受/拒绝',tag:'待处理',tagKind:'warn',act:'restact',arg:'mgrcoord'}))+'</div>';
    h+=secttl('请假顶岗')+'<div class="card" style="padding:0 16px">'
-    +rowItem({title:'缺口：11月29日 服务员岗',sub:'因请假造成 · 待指派顶岗人',tag:'待指派',tagKind:'warn',act:'coveract'})+'</div>';
+    +(S.cover.mgr?rowItem({title:'缺口：11月29日 服务员岗',sub:'已指派：'+S.cover.mgr+' · 双方排班页已同步',tag:'已指派',tagKind:'ok',chev:false}):rowItem({title:'缺口：11月29日 服务员岗',sub:'因请假造成 · 待指派顶岗人',tag:'待指派',tagKind:'warn',act:'coveract',arg:'mgr'}))+'</div>';
    h+='<div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="排休已提交，超级端三店统筹可见">选人选日期 · 提交休息</button></div>';
    return h;
  }});
- window.ACTS.restact=()=>{ openDrawer('受理','<div class="hint">批准/驳回结果回写申请人待确认列；批准后双方排班页与值班表同步更新。</div>','<div style="display:flex;gap:12px"><button class="btn2 press" style="flex:1" onclick="closeDrawer();toast(\'已驳回，结果已回写\')">驳回</button><button class="btn press" style="flex:1;width:auto" onclick="closeDrawer();toast(\'已批准，排班已同步更新\')">批准</button></div>') };
- window.ACTS.coveract=()=>{ openDrawer('指派顶岗人','<div>'+['麦 · 服务员','李强 · 服务员','陈静 · 服务员'].map(n=>'<button class="pickrow press"><span>'+n+'</span><span class="tick">'+ic('check','i16')+'</span></button>').join('')+'</div>','<button class="btn press" onclick="closeDrawer();toast(\'顶岗已指派，回写双方排班页\')">确定指派</button>'); $$('#drBody .pickrow').forEach(r=>r.onclick=()=>{ $$('#drBody .pickrow').forEach(x=>x.classList.remove('on')); r.classList.add('on') }) };
+ window.ACTS.restact=(rid)=>{ openDrawer('受理','<div class="hint">批准/驳回结果回写申请人待确认列；批准后双方排班页与值班表同步更新，本行状态随之落定。</div>','<div style="display:flex;gap:12px"><button class="btn2 press" id="raRej" style="flex:1">驳回</button><button class="btn press" id="raOk" style="flex:1;width:auto">批准</button></div>');
+   $('#raOk').onclick=()=>{ S.restDone[rid]='已批准'; closeDrawer(); toast('已批准，排班已同步更新'); renderPage() };
+   $('#raRej').onclick=()=>{ S.restDone[rid]='已驳回'; closeDrawer(); toast('已驳回，结果已回写'); renderPage() }; };
+ window.ACTS.coveract=(key)=>{ const unit=key==='chef'?'中央厨房':'车立方店';
+   const folks=PEOPLE.filter(p=>p.u===unit&&(p.job==='服务员'||p.job==='央厨员工'));
+   openDrawer('指派顶岗人','<div>'+folks.map(p=>'<button class="pickrow press" data-pname="'+esc(p.n)+'">'+avatar(p.n,p.c,36)+'<span><span>'+esc(p.n)+'</span><span class="pj">'+esc(p.job)+' · '+esc(p.u)+'</span></span><span class="tick">'+ic('check','i16')+'</span></button>').join('')+'</div>','<button class="btn press" id="cvGo">确定指派</button>');
+   $$('#drBody .pickrow').forEach(r=>r.onclick=()=>{ $$('#drBody .pickrow').forEach(x=>x.classList.remove('on')); r.classList.add('on') });
+   $('#cvGo').onclick=()=>{ const on=$('#drBody .pickrow.on'); if(!on){ toast('请先选顶岗人',false); return } S.cover[key]=on.dataset.pname; closeDrawer(); toast('顶岗已指派：'+on.dataset.pname+'，回写双方排班页'); renderPage() }; };
  defPage(R,{id:'receive',lvl:2,title:'收货确认',icon:'truck',render(){
    let h='<div class="card"><div class="hint">只管央厨出货单的收货确认（门店申购转来的外部采购单由采购员在采购工作台收货段登记，两条线不重叠）。分批到货按批确认。</div></div>';
    h+=secttl('待收订单（昨晚本店下单）');
-   h+='<div class="card">'+[['五花肉',40,40],['土鸡',20,20],['鲜牛肉',15,13],['排骨',24,24]].map((x,i)=>'<div class="chkrow"><span class="chk'+(i<2?' on':'')+'" data-chk>'+(i<2?ic('check','i16'):'')+'</span><span style="flex:1">'+x[0]+' · 应收 '+x[1]+' 份</span><span class="stepper"><button class="press">−</button><span class="val">'+x[2]+'</span><button class="press">＋</button></span></div>').join('')
+   h+='<div class="card">'+[['五花肉',40,40],['土鸡',20,20],['鲜牛肉',15,13],['排骨',24,24]].map((x,i)=>'<div class="chkrow"><span class="chk'+(i<2?' on':'')+'" data-chk>'+(i<2?ic('check','i16'):'')+'</span><span style="flex:1">'+x[0]+' · 应收 '+x[1]+' 份</span><span class="stepper"><button class="press">'+ic('minus','i16')+'</button><span class="val">'+x[2]+'</span><button class="press">'+ic('plus','i16')+'</button></span></div>').join('')
     +'<div class="hint" style="margin-top:8px">鲜牛肉实收 13 ≠ 应收 15：须三裁决——驳回／接受差异（责任归央厨、按实收落账）／接受并报损（转报损单进厨师长审核）。四量挂账：应到/实到/合格/隔离分开，短少不许改小原单。</div>'
     +'<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btnS press" data-act="recv3" data-arg="驳回">驳回</button><button class="btnS press" data-act="recv3" data-arg="接受差异">接受差异</button><button class="btnS press" data-act="recv3" data-arg="接受并报损">接受并报损</button></div></div>';
    h+='<div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="收货已确认，回写央厨出货单">确认收货</button></div>';
@@ -1354,7 +1506,7 @@ function defManager(){
    let h=seg('dbseg',[{v:'att',t:'考勤'},{v:'site',t:'现场记录'},{v:'staff',t:'员工名单'}],'att')+'<div id="dbBody"></div>';
    h+='<script>(function(){function draw(v){let h=""; if(v==="att"){ const arr=PEOPLE.filter(p=>p.u==="车立方店"); h=\'<div class="card"><div class="readline"><b style="font-size:16px">本店今日考勤</b><span>应到 12 · 已到 11 · 未到 1</span></div></div><div class="card" style="padding:0 16px">\'+arr.map(p=>rowItem({title:p.n,avatar:p.n,color:p.c,sub:p.job,tag:p.st,tagKind:p.st==="实到"?"ok":(p.st==="未到"?"red":"warn"),act:"fixopen",arg:p.n})).join("")+\'</div>\' }'
    +' else if(v==="site"){ h=\'<div class="card" style="padding:0 16px">\'+rowItem({title:"闭店拍照 · 林晚晴",sub:"昨晚 22:41 提交 · 4 位齐",tag:"已提交",tagKind:"ok",chev:false})+rowItem({title:"卫生检查 · 林晚晴",sub:"今日 16:20 提交",tag:"已提交",tagKind:"ok",chev:false})+rowItem({title:"收台拍照 · 麦",sub:"今日 15:12 提交 · 领班已确认",tag:"已确认",tagKind:"ok",chev:false})+\'</div>\' }'
-   +' else { const arr=PEOPLE.filter(p=>p.u==="车立方店"); h=\'<div class="card" style="padding:0 16px">\'+arr.map(p=>rowItem({title:p.n,avatar:p.n,color:p.c,sub:p.job+" · 车立方店",act:"gopage",arg:"staffprofile"})).join("")+\'</div>\' }'
+   +' else { const arr=PEOPLE.filter(p=>p.u==="车立方店"); h=\'<div class="card" style="padding:0 16px">\'+arr.map(p=>rowItem({title:p.n,avatar:p.n,color:p.c,sub:p.job+" · 车立方店",act:"gopage",arg:"staffprofile",arg2:p.n})).join("")+\'</div>\' }'
    +' document.getElementById("dbBody").innerHTML=h; afterRender() } draw("att"); window._segHandlers=window._segHandlers||{}; window._segHandlers.dbseg=v=>draw(v); })()<\/script>';
    return h;
  }});
@@ -1362,14 +1514,15 @@ function defManager(){
    return '<div class="card"><div class="kv"><span class="k">异常</span><span>赵 · 未到（已自动计入）</span></div><div class="kv"><span class="k">处理</span><span>只看和改错，修正走修正窗口</span></div></div><div class="footbar"><button class="btn2 press" style="width:100%" data-act="fixopen" data-arg="赵">打开修正窗口</button></div>';
  }});
  defPage(R,{id:'staffprofile',lvl:3,title:'员工档案摘要',icon:'user',render(){
-   return '<div class="bigcard"><div class="bt"><span>麦 · 服务员</span><span class="bnum">在职</span></div><div class="bs">车立方店 · 今日实到</div></div><div class="card"><div class="kv"><span class="k">工资标准（附 B）</span><span>¥4,500 / 月</span></div><div class="kv"><span class="k">本月出勤</span><span>19 天</span></div></div>';
+   const p=PEOPLE.find(x=>x.n===S.pageArg)||PEOPLE.find(x=>x.n==='麦'); const d=personDetail(p);
+   return '<div class="bigcard"><div class="bt"><span>'+esc(p.n)+' · '+esc(p.job)+'</span><span class="bnum">在职</span></div><div class="bs">'+esc(p.u)+' · '+esc(d.sub2)+'</div></div><div class="card"><div class="kv"><span class="k">工资标准（附 B）</span><span>¥'+d.wage.toLocaleString()+' / 月</span></div><div class="kv"><span class="k">本月出勤</span><span>'+d.attend+' 天</span></div><div class="kv"><span class="k">入职日期</span><span>'+d.hire+'</span></div><div class="kv"><span class="k">未退物品</span><span>'+d.items+'</span></div><div class="kv"><span class="k">本月考勤异常</span><span>'+d.abn+'</span></div></div>';
  }});
  defPage(R,{id:'stock',lvl:2,title:'盘点',icon:'scale',render(){ return stockTabsHTML('mgr') }});
  defPage(R,{id:'expense',lvl:2,title:'报账审批/提交',icon:'money',render(){
    let h=secttl('待我审批（≤¥500 本店批）');
    h+='<div class="card" style="padding:0 16px">'+rowItem({title:'报账 · 麦 餐盒采购 ¥180',sub:'本店 · 店长额度内',tag:'待审批',tagKind:'warn',act:'expapprove',arg:'180'})
     +rowItem({title:'报账 · 林晚晴 市内交通 ¥96',sub:'本店 · 店长额度内',tag:'待审批',tagKind:'warn',act:'expapprove',arg:'96'})+'</div>';
-   h+=secttl('我提交的')+'<div class="card"><div class="hint">店长本人提交的报账单按禁止自审自批自动上送超级端，由 Tom/老板审批。自采单笔满 ¥2,000 须转申购。</div><button class="btn2 press" data-act="expform" style="margin-top:10px">＋ 新建报账</button></div>';
+   h+=secttl('我提交的')+'<div class="card"><div class="hint">店长本人提交的报账单按禁止自审自批自动上送超级端，由 Tom/老板审批。自采单笔满 ¥2,000 须转申购。</div><button class="btn2 press" data-act="expform" style="margin-top:10px">新建报账</button></div>';
    h+=secttl('记录')+'<div class="card" style="padding:0 16px">'+rowItem({title:'报账 ¥450 · 已批',sub:'超级端已批（本人单上送）',tag:'已批准',tagKind:'ok',chev:false})+'</div>';
    return h;
  }});
@@ -1408,10 +1561,11 @@ function defManager(){
     +'<div style="display:flex;gap:12px;margin-top:16px"><button class="btn2 press" data-act="commonsubmit" data-arg="已派单给维修方" style="flex:1">派单</button><button class="btn press" data-act="commonsubmit" data-arg="已确认完工，单据关闭" style="flex:1;width:auto">确认完工</button></div>';
  }});
  defPage(R,{id:'itemsissue',lvl:2,title:'物品领用发放',icon:'box',render(){
-   return '<div class="card" style="padding:0 16px">'+rowItem({title:'领用发放 · 禾 工作服 ×2',sub:'本店员工领用',tag:'待发放',tagKind:'warn',act:'issueok'})+'</div>';
+   return '<div class="card" style="padding:0 16px">'+rowItem({title:'领用发放 · 禾 工作服 ×2',sub:'本店员工领用',tag:'待发放',tagKind:'warn',act:'issueok'})+'</div>'
+    +secttl('已发放')+'<div class="card" style="padding:0 16px">'+rowItem({title:'对讲机 ×1 · 麦',sub:'上周发放 · 已签收进未退清单',tag:'已签收',tagKind:'ok',chev:false})+'</div>';
  }});
  defPage(R,{id:'tables',lvl:2,title:'桌台管理',icon:'layers',render(){
-   return '<div class="card" style="padding:0 16px">'+['1 号桌','2 号桌','3 号桌','4 号桌','包间 A','包间 B'].map(t=>rowItem({title:t,sub:'车立方店 · 启用中 · 与超级端同一份档案',chev:false})).join('')+'</div><div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="新增桌台入口为演示呈现">＋ 新增桌台</button></div>';
+   return '<div class="card" style="padding:0 16px">'+['1 号桌','2 号桌','3 号桌','4 号桌','包间 A','包间 B'].map(t=>rowItem({title:t,sub:'车立方店 · 启用中 · 与超级端同一份档案',chev:false})).join('')+'</div><div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="新增桌台入口为演示呈现">新增桌台</button></div>';
  }});
  defPage(R,{id:'onboardform',lvl:2,title:'新员工入职登记',icon:'edit',render(){
    return '<div class="card">'+fieldText('mobName','姓名','必填',true)+fieldText('mobTel','电话','11 位手机号',true)+fieldText('mobEmer','紧急联系人','姓名＋电话',true)
@@ -1432,11 +1586,16 @@ function repairFormHTML(){
 }
 function orderFormHTML(role){
  const cats={'荤菜':['五花肉','土鸡','鲜牛肉','排骨'],'素菜':['白菜','土豆','青椒','豆芽'],'饮料酒水':['可口可乐','雪花啤酒']};
- let h='<div class="card"><div class="hint">先选品类 → 点选品项填量（带后端预估量参考、可改）→ 整单预览 → 提交。</div>';
- Object.keys(cats).forEach(c=>{ h+=secttl(c); h+='<div style="padding:0 4px">'+cats[c].map((it,i)=>'<div class="chkrow"><span style="flex:1">'+it+'<span style="color:var(--sub);font-size:12px"> · 预估 '+(6+i*3)+' 份</span></span><span class="stepper"><button class="press" data-step="-1">−</button><span class="val">0</span><button class="press" data-step="1">＋</button></span></div>').join('')+'</div>' });
+ const est={}; Object.values(cats).flat().forEach((it,i)=>est[it]=6+i*3);
+ let h='<div class="card"><div class="hint">先选品类 → 点选品项填量（带后端预估量参考、可改）→ 整单预览 → 提交。预览按你实际填的量生成。</div>';
+ Object.keys(cats).forEach(c=>{ h+=secttl(c); h+='<div style="padding:0 4px">'+cats[c].map(it=>'<div class="chkrow" data-oi="'+it+'" data-est="'+est[it]+'"><span style="flex:1">'+it+'<span style="color:var(--sub);font-size:12px"> · 预估 '+est[it]+' 份</span></span><span class="stepper"><button class="press" data-step="-1">'+ic('minus','i16')+'</button><span class="val">0</span><button class="press" data-step="1">'+ic('plus','i16')+'</button></span></div>').join('')+'</div>' });
  h+='</div><div class="footbar"><button class="btn press" id="ordPreview">整单预览</button></div>';
  h+='<script>(()=>{ $$("#appbody [data-step]").forEach(b=>b.onclick=()=>{ const v=b.parentElement.querySelector(".val"); v.textContent=Math.max(0,+v.textContent+ +b.dataset.step) });'
-  +' document.getElementById("ordPreview").onclick=()=>{ openDrawer("整单预览",\'<div class="card" style="padding:0 16px;margin-top:0">\'+rowItem({title:"五花肉 ×6 份",sub:"预估 6 · 已确认",chev:false})+rowItem({title:"土鸡 ×3 份",sub:"预估 9 · 已改量",chev:false})+\'</div><div class="hint" style="margin-top:8px">提交后央厨端出货单生成、本店可见状态。</div>\',\'<button class="btn press" onclick="closeDrawer();toast(\\\'已提交，央厨端出货单已生成\\\')">确认提交</button>\') } })()<\/script>';
+  +' document.getElementById("ordPreview").onclick=()=>{ const rows=$$("#appbody [data-oi]").map(r=>({n:r.dataset.oi,est:+r.dataset.est,q:+r.querySelector(".val").textContent})).filter(x=>x.q>0);'
+  +' if(!rows.length){ toast("还没选任何品项，先填量再预览",false); return }'
+  +' const tot=rows.reduce((a,x)=>a+x.q,0);'
+  +' openDrawer("整单预览",\'<div class="card" style="padding:0 16px;margin-top:0">\'+rows.map(x=>rowItem({title:x.n+" ×"+x.q+" 份",sub:"预估 "+x.est+(x.q===x.est?" · 按预估":" · 已改量"),chev:false})).join("")+\'</div><div class="hint" style="margin-top:8px">共 \'+rows.length+\' 个品项 · \'+tot+\' 份。提交后央厨端出货单生成、本店可见状态。</div>\',\'<button class="btn press" id="ordGo">确认提交</button>\');'
+  +' document.getElementById("ordGo").onclick=()=>{ closeDrawer(); pushTodo("chef",{kind:"generic",title:"门店下单 · 新订单 "+tot+" 份",sub:rows.map(x=>x.n+" ×"+x.q).join("、"),from:"门店下单"}); pushNote("chef","收到新的门店下单","门店下单"); toast("已提交，央厨端出货单已生成") } } })()<\/script>';
  return h;
 }
 function stockTabsHTML(kind){
@@ -1477,12 +1636,14 @@ function defChef(){
    const list=(S.todos.chef||[]).filter(t=>t.kind==='loss');
    let h='<div class="card" style="padding:0 16px">'+list.map(t=>rowItem({title:t.title,sub:t.sub,tag:t.status,tagKind:'warn',act:'todo',arg:t.id})).join('')+'</div>';
    h+='<div class="hint" style="margin-top:12px">审核带原因编码统计（变质单独成列）；处理意见为「扣工资」的生成 fine 扣款单进 HR 工资核算。盘点账差不在本列办；生产损耗单列统计。厨师长本人单由超级兜底审核。</div>';
+   h+=secttl('本月已审核')+'<div class="card" style="padding:0 16px">'+rowItem({title:'报损 · 土豆发芽 4 份',sub:'原因：储存不当 · 处理：仅记录',tag:'已结案',tagKind:'ok',chev:false})+rowItem({title:'报损 · 餐具破损 2 件',sub:'原因：操作破损 · 处理：仅记录',tag:'已结案',tagKind:'ok',chev:false})+'</div>';
    return h;
  }});
  defPage(R,{id:'stock',lvl:2,title:'盘点',icon:'scale',render(){ return stockTabsHTML('chef')+'<div class="hint" style="margin-top:8px">栏一「今天加工产出」来自央厨员工端加工登记，可点开看当日加工单与实测出成率。</div>' }});
  defPage(R,{id:'dutycals',lvl:2,title:'值班排班',icon:'cal',render(){
-   const names={5:'王军',12:'李明',19:'王军',26:'李明'};
-   return '<div class="card" style="margin-top:12px">'+calHTML(2026,11,{tall:true,names:names,todayMark:true,sel:27})+'</div><div class="card"><div class="kv"><span class="k">今日值班</span><span>王军（央厨闭店拍照归他，落厨师长任务列确认）</span></div><button class="btn2 press" data-act="pickduty" style="margin-top:10px">选值班人</button></div>';
+   const base={5:'王军',12:'李明',19:'王军',26:'李明'};
+   const names=Object.assign({},base); if(S.duty.chef)names[27]=S.duty.chef[0];
+   return '<div class="card" style="margin-top:12px">'+calHTML(2026,11,{tall:true,names:names,todayMark:true,sel:27})+'</div><div class="card"><div class="kv"><span class="k">今日值班</span><span>'+(S.duty.chef?esc(S.duty.chef.join('、'))+'（已确定 · 已发送员工各端）':'王军（央厨闭店拍照归他，落厨师长任务列确认）')+'</span></div><button class="btn2 press" data-act="pickduty" style="margin-top:10px">选值班人</button></div>';
  }});
  defPage(R,{id:'siterecords',lvl:2,title:'现场记录查看',icon:'clip',render(){
    return '<div class="card" style="padding:0 16px">'
@@ -1492,12 +1653,13 @@ function defChef(){
  }});
  defPage(R,{id:'resthandle',lvl:2,title:'排休/调班受理',icon:'users',render(){
    return '<div class="card" style="padding:0 16px">'
-    +rowItem({title:'调班申请 · 李明 ↔ 王军',sub:'被调对方已确认，待你受理',tag:'待受理',tagKind:'warn',act:'restact'})
-    +rowItem({title:'三店统筹调解 · 涉及央厨',sub:'来自超级端统筹',tag:'待处理',tagKind:'warn',act:'restact'})+'</div>'
-    +secttl('请假顶岗')+'<div class="card" style="padding:0 16px">'+rowItem({title:'缺口：冯请假期间 央厨员工岗',sub:'待指派顶岗人',tag:'待指派',tagKind:'warn',act:'coveract'})+'</div>';
+    +(S.restDone.chefswap?rowItem({title:'调班申请 · 李明 ↔ 王军',sub:'结果已回写申请人',tag:S.restDone.chefswap,tagKind:S.restDone.chefswap==='已批准'?'ok':'red',chev:false}):rowItem({title:'调班申请 · 李明 ↔ 王军',sub:'被调对方已确认，待你受理',tag:'待受理',tagKind:'warn',act:'restact',arg:'chefswap'}))
+    +(S.restDone.chefcoord?rowItem({title:'三店统筹调解 · 涉及央厨',sub:'结果已回写',tag:S.restDone.chefcoord,tagKind:S.restDone.chefcoord==='已批准'?'ok':'red',chev:false}):rowItem({title:'三店统筹调解 · 涉及央厨',sub:'来自超级端统筹',tag:'待处理',tagKind:'warn',act:'restact',arg:'chefcoord'}))+'</div>'
+    +secttl('请假顶岗')+'<div class="card" style="padding:0 16px">'+(S.cover.chef?rowItem({title:'缺口：冯请假期间 央厨员工岗',sub:'已指派：'+S.cover.chef+' · 双方排班页已同步',tag:'已指派',tagKind:'ok',chev:false}):rowItem({title:'缺口：冯请假期间 央厨员工岗',sub:'待指派顶岗人',tag:'待指派',tagKind:'warn',act:'coveract',arg:'chef'}))+'</div>';
  }});
  defPage(R,{id:'itemsissue',lvl:2,title:'物品领用发放',icon:'box',render(){
-   return '<div class="card" style="padding:0 16px">'+rowItem({title:'领用发放 · 李明 厨师服 ×2',sub:'央厨员工领用',tag:'待发放',tagKind:'warn',act:'issueok'})+'</div>';
+   return '<div class="card" style="padding:0 16px">'+rowItem({title:'领用发放 · 李明 厨师服 ×2',sub:'央厨员工领用',tag:'待发放',tagKind:'warn',act:'issueok'})+'</div>'
+    +secttl('已发放')+'<div class="card" style="padding:0 16px">'+rowItem({title:'围裙 ×3 · 王军',sub:'昨日发放 · 已签收进未退清单',tag:'已签收',tagKind:'ok',chev:false})+'</div>';
  }});
  defPage(R,{id:'lateapprove',lvl:2,title:'晚到审批与核对',icon:'clock',render(){
    const list=(S.todos.chef||[]).filter(t=>t.kind==='late');
@@ -1526,7 +1688,7 @@ function defChef(){
  }});
  defPage(R,{id:'reweigh',lvl:2,title:'采购复称登记',icon:'scale',render(){
    let h='<div class="card"><div class="hint">对着今日采购单逐行登记复称数＋当天售卖价（逐行必填）。复称＝收货称重确认，与收市每日盘分开办。复称人不得是本单采购执行人。</div></div>';
-   h+='<div class="card">'+[['五花肉',30,'42.0'],['土鸡',15,'68.0'],['鲜牛肉',10,'96.0']].map((x,i)=>'<div class="chkrow"><span style="flex:1">'+x[0]+'<span style="color:var(--sub);font-size:12px"> · 确认量 '+x[1]+'</span></span><span style="font-size:13px;color:var(--sub)">复称</span><span class="stepper"><button class="press">−</button><span class="val">'+x[1]+'</span><button class="press">＋</button></span><span style="font-size:13px">¥'+x[2]+'/份</span></div>').join('')
+   h+='<div class="card">'+[['五花肉',30,'42.0'],['土鸡',15,'68.0'],['鲜牛肉',10,'96.0']].map((x,i)=>'<div class="chkrow"><span style="flex:1"><span style="white-space:nowrap">'+x[0]+'</span><span style="display:block;color:var(--sub);font-size:12px">确认量 '+x[1]+' 份</span></span><span style="font-size:13px;color:var(--sub)">复称</span><span class="stepper"><button class="press">'+ic('minus','i16')+'</button><span class="val">'+x[1]+'</span><button class="press">'+ic('plus','i16')+'</button></span><span style="font-size:13px">¥'+x[2]+'/份</span></div>').join('')
     +'<div class="chkrow"><span style="flex:1">排骨<span style="color:var(--sub);font-size:12px"> · 确认量 20</span></span><span class="tag red">不合格</span><button class="btnS press" data-act="badrow" data-arg="ret">转退货</button><button class="btnS press" data-act="badrow" data-arg="loss">转报损</button></div>'
     +'<div class="hint" style="margin-top:8px">不合格行：不入库、不计复称量，须拍照留证；由复称人当场二选一落单（转退货生成采购退货单落采购员端／转报损由超级兜底审核）。</div></div>';
    h+='<div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="复称已提交，入库流水已生成（量＝复称量，带售卖价）">提交复称</button></div>';
@@ -1549,7 +1711,7 @@ function defPrepLike(R,isWok){
 window.PAGEHOOKS=window.PAGEHOOKS||{};
 window.PAGEHOOKS.orderpage=function(){
   function draw(v){ const el=document.getElementById('opBody'); if(!el)return;
-    if(v==='today'){ el.innerHTML='<div class="card" style="padding:0 16px">'+rowItem({title:'车立方店 · 五花肉 40 份',sub:'照单干活 · 只看不逐单确认',chev:false})+rowItem({title:'花柯店 · 土鸡 20 份',sub:'照单干活',chev:false})+rowItem({title:'小满餐厅 · 鲜牛肉 15 份',sub:'照单干活',chev:false})+'</div>' }
+    if(v==='today'){ el.innerHTML='<div class="card" style="padding:0 16px">'+rowItem({title:'车立方店 · 五花肉 40 份',sub:'照单干活 · 只看不逐单确认',chev:false})+rowItem({title:'花柯店 · 土鸡 20 份',sub:'照单干活',chev:false})+rowItem({title:'小满餐厅 · 鲜牛肉 15 份',sub:'照单干活',chev:false})+'</div>'+secttl('今日已完成')+'<div class="card" style="padding:0 16px">'+rowItem({title:'车立方店 · 排骨 24 份',sub:'09:20 已出菜',tag:'已完成',tagKind:'ok',chev:false})+rowItem({title:'花柯店 · 五花肉 30 份',sub:'08:47 已出菜',tag:'已完成',tagKind:'ok',chev:false})+'</div>' }
     else { el.innerHTML=orderFormHTML(S.role); afterRender() } }
   draw('today'); window._segHandlers=window._segHandlers||{}; window._segHandlers.opseg=v=>draw(v);
 };
@@ -1561,7 +1723,6 @@ function defLeader(){
    return '<div class="card"><div class="hint">按飞书「检查项目明细表」前厅卫生清洁标准逐项查。</div>'
     +HYGIENE.map(x=>'<div class="chkrow"><span class="chk" data-chk></span><span style="flex:1">'+x+'</span>'+photoSlot('拍照',x)+'</div>').join('')+'</div>'
     +'<div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="卫生检查已提交留档，店长可见">提交</button></div>'
-    +'<script>(()=>{ $$("#appbody [data-chk]").forEach(c=>c.onclick=()=>{ c.classList.toggle("on"); c.innerHTML=c.classList.contains("on")?"'+ic('check','i16')+'":"" }) })()<\/script>';
  }});
  defPage(R,{id:'tablephoto',lvl:2,title:'收台拍照',icon:'camera',render(){ return tablePhotoHTML() }});
  defPage(R,{id:'closephoto',lvl:2,title:'闭店拍照',icon:'camera',render(){ return closePhotoHTML(CLOSE_STORE) }});
@@ -1591,15 +1752,20 @@ function defLeader(){
  window.ACTS.complaintact=()=>{ openDrawer('客诉处理','<div class="hint">3 号桌 · 菜品偏咸 · 已致歉并重做。</div>','<button class="btn press" onclick="closeDrawer();toast(\'客诉已确认关闭\')">确认关闭</button>') };
 }
 function tablePhotoHTML(){
- return '<div class="card">'+fieldSel('tpTable','桌号（取桌台档案）',['1 号桌','2 号桌','3 号桌','4 号桌','包间 A','包间 B'],true)
-  +'<div class="secttl">逐项照片位</div><div style="display:flex;gap:8px;flex-wrap:wrap">'+photoSlot('桌面收净',0)+photoSlot('地面无杂物',1)+photoSlot('桌椅归位',2)+'</div>'
-  +'<div class="hint" style="margin-top:8px">收台拍照无飞书范本，按逐项照片位＋桌号施工；缺任何一位未拍，提交拦截并指明缺哪项。</div></div>'
+ return '<div class="card">'+fieldSel('tpTable','桌号',['1 号桌','2 号桌','3 号桌','4 号桌','包间 A','包间 B'],true)
+  +'<div class="secttl">逐项照片位（点框拍照，占满卡宽）</div>'+photoGrid(['桌面收净','地面无杂物','桌椅归位'],true)
+  +'<div class="hint" style="margin-top:8px">桌号取桌台档案；收台拍照无飞书范本，按逐项照片位＋桌号施工；缺任何一位未拍，提交拦截并指明缺哪项。</div></div>'
   +'<div class="footbar"><button class="btn press" id="tpGo">提交</button></div>'
+  +secttl('今日已提交（本店）')+'<div class="card" style="padding:0 16px">'
+  +rowItem({title:'5 号桌 · 麦',sub:'今日 14:32 提交 · 3 位齐',tag:'已提交',tagKind:'ok',chev:false})
+  +rowItem({title:'2 号桌 · 李强',sub:'今日 13:15 提交 · 3 位齐',tag:'已提交',tagKind:'ok',chev:false})
+  +rowItem({title:'包间 A · 陈静',sub:'今日 12:48 提交 · 领班已确认',tag:'已确认',tagKind:'ok',chev:false})+'</div>'
   +'<script>(()=>{document.getElementById("tpGo").onclick=e=>{ const total=photosTotal(document.getElementById("appbody")),done=photosDone(document.getElementById("appbody")); if(done<total){ toast("还有 "+(total-done)+" 个照片位未拍",false); return } lockSubmit(e.target); goBack(); toast("收台拍照已提交") }})()<\/script>';
 }
 function closePhotoHTML(labels){
- return '<div class="card"><div class="hint">仅当天值班人出此任务；未提交超时自动挂领班与店长待办标「超时」。</div><div class="secttl">逐项照片位（'+(labels===CLOSE_STORE?'飞书范本 4 位':'央厨自有 4 位')+'）</div>'+photoGrid(labels,true)+'</div>'
+ return '<div class="card"><div class="kv"><span class="k">今日值班</span><span>'+(S.role==='chef'?'王军（央厨）':'林晚晴')+'</span></div><div class="kv"><span class="k">提交状态</span><span>未提交 · 闭店后办，超时挂店长待办</span></div><div class="hint" style="margin-top:8px">仅当天值班人出此任务；未提交超时自动挂领班与店长待办标「超时」。</div><div class="secttl">逐项照片位（'+(labels===CLOSE_STORE?'飞书范本 4 位':'央厨自有 4 位')+'）</div>'+photoGrid(labels,true)+'</div>'
   +'<div class="footbar"><button class="btn press" id="cpGo">提交</button></div>'
+  +secttl('昨日记录')+'<div class="card" style="padding:0 16px">'+rowItem({title:'昨晚闭店拍照',sub:'22:41 提交 · 4 位齐 · 领班已确认',tag:'已确认',tagKind:'ok',chev:false})+'</div>'
   +'<script>(()=>{document.getElementById("cpGo").onclick=e=>{ const total=photosTotal(document.getElementById("appbody")),done=photosDone(document.getElementById("appbody")); if(done<total){ toast("缺照片位未拍：请补齐 "+total+" 位",false); return } lockSubmit(e.target); goBack(); toast("闭店拍照已提交") }})()<\/script>';
 }
 /* ================= 3.7 服务员端 ================= */
@@ -1647,8 +1813,9 @@ function defVeg(R,counted){
  }});
  defPage(R,{id:'vegreweigh',lvl:2,counted:counted,title:'素菜次日复称',icon:'scale',render(){
    return '<div class="card"><div class="hint">昨晚补单逐行预填下单量，逐行填实际到货量（复称数）；短量照实填并选原因。</div></div>'
-    +'<div class="card">'+[['白菜',12],['土豆',8],['青椒',3]].map(x=>'<div class="chkrow"><span style="flex:1">'+x[0]+'<span style="color:var(--sub);font-size:12px"> · 下单量 '+x[1]+' kg</span></span><span class="stepper"><button class="press">−</button><span class="val">'+x[1]+'</span><button class="press">＋</button></span></div>').join('')+'</div>'
-    +'<div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="复称已提交，入库流水已生成，补单闭环">提交复称</button></div>';
+    +'<div class="card">'+[['白菜',12],['土豆',8],['青椒',3]].map(x=>'<div class="chkrow"><span style="flex:1">'+x[0]+'<span style="color:var(--sub);font-size:12px"> · 下单量 '+x[1]+' kg</span></span><span class="stepper"><button class="press">'+ic('minus','i16')+'</button><span class="val">'+x[1]+'</span><button class="press">'+ic('plus','i16')+'</button></span></div>').join('')+'</div>'
+    +'<div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="复称已提交，入库流水已生成，补单闭环">提交复称</button></div>'
+    +secttl('昨日复称记录')+'<div class="card" style="padding:0 16px">'+rowItem({title:'白菜 12 kg · 土豆 8 kg · 青椒 3 kg',sub:'昨日已提交 · 全部足量到货',tag:'已闭环',tagKind:'ok',chev:false})+'</div>';
  }});
 }
 /* ================= 3.8 打荷端 ================= */
@@ -1659,7 +1826,6 @@ function defDahuo(){
    return '<div class="card"><div class="hint">打荷岗本职留档：逐项勾选/拍照，提交后待确认列留回执，直属负责人可抽查。</div>'
     +['荷台清洁','砧板消毒','调料补齐','出餐口整理'].map(x=>'<div class="chkrow"><span class="chk" data-chk></span><span style="flex:1">'+x+'</span>'+photoSlot('拍照',x)+'</div>').join('')+'</div>'
     +'<div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="打荷记录已提交留档">提交</button></div>'
-    +'<script>(()=>{ $$("#appbody [data-chk]").forEach(c=>c.onclick=()=>{ c.classList.toggle("on"); c.innerHTML=c.classList.contains("on")?"'+ic('check','i16')+'":"" }) })()<\/script>';
  }});
 }
 /* ================= 3.9 洗捡端 ================= */
@@ -1670,7 +1836,6 @@ function defWash(){
    return '<div class="card"><div class="hint">洗捡岗本职留档：逐项登记/拍照，提交后待确认列留回执。</div>'
     +['蔬菜清洗','餐具洗消','洗捡区清洁','垃圾分类'].map(x=>'<div class="chkrow"><span class="chk" data-chk></span><span style="flex:1">'+x+'</span>'+photoSlot('拍照',x)+'</div>').join('')+'</div>'
     +'<div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="洗捡记录已提交留档">提交</button></div>'
-    +'<script>(()=>{ $$("#appbody [data-chk]").forEach(c=>c.onclick=()=>{ c.classList.toggle("on"); c.innerHTML=c.classList.contains("on")?"'+ic('check','i16')+'":"" }) })()<\/script>';
  }});
 }
 /* ================= 3.11 央厨员工端 ================= */
@@ -1693,7 +1858,8 @@ function defKstaff(){
  defPage(R,{id:'inneruse',lvl:2,title:'内部领用提交',icon:'clip',render(){
    return '<div class="card">'+fieldSel('iuItem','领用品项',['冻鸡腿','五花肉','豆瓣酱','干辣椒'],true)+fieldText('iuQty','数量','如 5',true)
     +'<div class="hint" style="margin-top:8px">提交后厨师长在厨房内部领用处确认，结果回本人待确认。</div></div>'
-    +'<div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="领用已提交，等厨师长确认">提交</button></div>';
+    +'<div class="footbar"><button class="btn press" data-act="commonsubmit" data-arg="领用已提交，等厨师长确认">提交</button></div>'
+    +secttl('今日已提交')+'<div class="card" style="padding:0 16px">'+rowItem({title:'冻鸡腿 ×5',sub:'09:05 提交 · 厨师长已确认',tag:'已确认',tagKind:'ok',chev:false})+'</div>';
  }});
 }
 /* ================= 3.12 采购员端 ================= */
@@ -1708,7 +1874,7 @@ function defBuyer(){
    +' else if(v==="sug"){ x=\'<div class="card" style="padding:0 16px">\'+rowItem({title:"干辣椒 · 建议 5 kg",sub:"依据：近 7 天日均消耗",chev:false})+rowItem({title:"保鲜膜 · 建议 10 卷",sub:"依据：库存低于安全库存",chev:false})+\'</div><div class="hint" style="margin-top:8px">建议可转下单段带量过去；荤菜日常采购建议消费端在厨师长端下发页。</div>\' }'
    +' else if(v==="recv"){ x=\'<div class="card" style="padding:0 16px">\'+rowItem({title:"门店申购采购单 · 一次性餐盒",sub:"送车立方店 · 逐项勾选登记实收（只登记不写央厨库存）",tag:"待收货",tagKind:"warn",act:"issueok"})+\'</div><div class="hint" style="margin-top:8px">外部采购单到货在本段登记实收即为收货终点，门店侧不再重复确认；今日采购清单的荤菜单归厨师长复称。</div>\' }'
    +' else { x=\'<div class="card" style="padding:0 16px">\'+rowItem({title:"申购 · 一次性餐盒（车立方店）",sub:"状态推进：待采 → 已采 → 已到",tag:"已采",tagKind:"ok",chev:false})+rowItem({title:"自采转申购 · 设备配件 ¥2,300",sub:"来自店长端报账转申购",tag:"待采",tagKind:"warn",chev:false})+\'</div>\' }'
-   +' document.getElementById("wbBody").innerHTML=x; afterRender(); $$("#wbBody [data-chk]").forEach(c=>c.onclick=()=>{ c.classList.toggle("on"); c.innerHTML=c.classList.contains("on")?"'+ic('check','i16')+'":"" }) } draw("list"); window._segHandlers=window._segHandlers||{}; window._segHandlers.wbseg=v=>draw(v); })()<\/script>';
+   +' document.getElementById("wbBody").innerHTML=x; afterRender(); } draw("list"); window._segHandlers=window._segHandlers||{}; window._segHandlers.wbseg=v=>draw(v); })()<\/script>';
    return h;
  }});
  defPage(R,{id:'expense',lvl:2,title:'报账提交',icon:'money',render(){
@@ -1748,6 +1914,13 @@ function renderDemoFab(){ $('#demoFAB').classList.add('on'); $('#demoFAB').textC
 $('#demoFAB').onclick=renderDemoPanel;
 /* ================= 登录与启动 ================= */
 $('#lgLogo').innerHTML=ic('home');
+function renderLoginRoles(){
+  const wrap=$('#lgRoles'); if(!wrap)return;
+  wrap.innerHTML=ROLES.map(r=>'<button class="lgchip press'+(r.id===S.role?' on':'')+'" data-lrole="'+r.id+'">'+r.name.replace('端','')+'</button>').join('');
+  wrap.querySelectorAll('[data-lrole]').forEach(b=>b.onclick=()=>{ S.role=b.dataset.lrole; renderSwitch(); renderLoginRoles() });
+  const hint=$('#lgRoleHint'); if(hint)hint.textContent='当前选中：'+ROLE(S.role).name+'（点下方或顶部切换条换端）';
+}
+renderLoginRoles();
 $('#lgBtn').onclick=()=>{
   if(!$('#lgUser').value.trim()){ $('#lgUser').classList.add('err'); $('#lgUser').focus(); return }
   S.logged=true; $('#v-login').classList.remove('on'); $('#v-app').classList.add('on');
@@ -1764,7 +1937,7 @@ document.addEventListener('click',e=>{
   const nb=e.target.closest('[data-navgo]'); if(nb){ S.nav='col2'; renderNavBar(); renderNav() }
 });
 seedTodos();
-window.__V9={PAGES,ROLES,S,windowCount,totalWindows,PEOPLE,DIST,STOCK_A,STOCK_B,STOCK_C,STOCK_D,REPORTS};
+window.__V9={PAGES,ROLES,S,windowCount,totalWindows,PEOPLE,DIST,STOCK_A,STOCK_B,STOCK_C,STOCK_D,REPORTS,FINREP,FINATT,STORED,STORESTOCK,ITEMD,DISHD};
 </script>
 
 
